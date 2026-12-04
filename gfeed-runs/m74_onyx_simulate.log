@@ -1,0 +1,22 @@
+=== M7.4 Onyx simulate: 2026-12-01 14:11:33 +0100 ===
+== deploy.sh: chain=onyx (onyx-1) mode=simulate rpc=https://rpc.onyx.testnets.gno.land:443 ==
+-- [1/2] simulate: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0
+-- SKIP (already on chain): gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0
+-- [1/2] simulate: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0
+-- SKIP (already on chain): gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0
+-- [1/2] simulate: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0
+-- SKIP (already on chain): gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0
+-- [1/2] simulate: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+-- SKIP (already on chain): gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+-- [1/2] simulate: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v1
+-- SKIP (already on chain): gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v1
+-- [1/2] simulate: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/lendmath/v0
+-- onyx fee per formula: 112490ugnot for gas-wanted 89992174
+   sim: GAS USED:   77915302
+-- dry-run only (not broadcast). gas-wanted would be: 89992174
+-- [1/2] simulate: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v1
+-- onyx fee per formula: 205462ugnot for gas-wanted 164370343
+   sim: GAS USED:   142311985
+-- dry-run only (not broadcast). gas-wanted would be: 164370343
+== deploy.sh done: simulate on onyx ==
+SIMULATE_SCRIPT_DONE

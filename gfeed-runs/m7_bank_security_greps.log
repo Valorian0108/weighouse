@@ -1,0 +1,225 @@
+=== M7.4 bank security greps: 2026-12-01 13:46:44 +0100 ===
+
+== A1. every exported function signature (production files) ==
+bank.gno:367:func Faucet(cur realm, amountMicroWUSD int64) {
+bank.gno:385:func Transfer(cur realm, to address, amount int64) {
+bank.gno:397:func BalanceOf(who address) int64 { return Token.BalanceOf(who) }
+bank.gno:400:func TotalSupply() int64 { return Token.TotalSupply() }
+bank.gno:403:func GetDecimals() int64 { return int64(Token.GetDecimals()) }
+bank.gno:406:func PoolAddress() address { return poolAddr }
+bank.gno:413:func PoolSnapshot() (supplied, borrowed, reserve, cash, shares, collateralUgnot, accruedThrough int64) {
+bank.gno:419:func CurrentRates() (utilPPM, aprPPM, ratePPB int64) {
+bank.gno:427:func SeedSharesLocked() int64 { return seedShares }
+bank.gno:430:func SaverSharesOf(who address) int64 { return saverSharesOf(who) }
+bank.gno:434:func SaverBalanceMicro(who address) int64 {
+bank.gno:443:func CollateralOf(who address) int64 {
+bank.gno:452:func DebtOf(who address) int64 { return debtOf(who) }
+bank.gno:458:func HealthFactorOf(who address) int64 {
+saving.gno:25:func Deposit(cur realm, amountMicroWUSD int64) {
+saving.gno:75:func Withdraw(cur realm, shares int64) {
+borrowing.gno:33:func AddCollateral(cur realm) {
+borrowing.gno:72:func RemoveCollateral(cur realm, amountUgnot int64) {
+borrowing.gno:123:func Borrow(cur realm, amountMicroWUSD int64) {
+borrowing.gno:185:func Repay(cur realm, amountMicroWUSD int64) {
+borrowing.gno:262:func Liquidate(cur realm, borrower address, repayMicroWUSD int64) {
+render.gno:23:func Render(path string) string {
+
+== A2. exported vars ==
+bank.gno:132:var (
+bank.gno:136:	Token  *grc20.Token
+bank.gno:176:	Token, ledger = grc20.NewToken(WUSDName, WUSDSymbol, WUSDDecimals, 0, cur)
+
+== A3. any exported function returning a pointer or tree ==
+(none)
+
+== A4. banker usage (must be fresh-per-call, RealmSend only) ==
+bank.gno:17://     banker.NewBanker(banker.BankerTypeRealmSend, cur) constructed FRESH IN
+bank.gno:18://     EACH CALL and never stored in realm state (banker.gno SECURITY: a
+bank.gno:142:	// nothing like storing a banker.
+bank.gno:211:// HERE, EVERY CALL, and never stored (banker.gno SECURITY note; the package
+bank.gno:217:	b := banker.NewBanker(banker.BankerTypeRealmSend, cur)
+
+== A5. unsafe usage (OriginSend only) ==
+bank.gno:16://     read ONLY from unsafe.OriginSend(); outgoing GNOT goes through a
+bank.gno:235:	sent := unsafe.OriginSend()
+
+== A6. IsUserCall guards (count per file) vs bare IsUser() ==
+bank.gno:2
+feed.gno:0
+saving.gno:2
+borrowing.gno:5
+render.gno:0
+-- bare IsUser() occurrences (must be 0 outside comments):
+(none)
+
+== A7. recover()/revive( in production files (comments only allowed) ==
+feed.gno:6:// recover() does not see it, and revive() is TEST-MODE ONLY (proven the
+feed.gno:7:// hard way by the M7.3 gnodev rehearsal: a bank render died with "revive()
+feed.gno:35:// is a permanently stable marker. Neither recover() nor revive() is
+render.gno:36:// failure modes the hard way: plain recover() cannot catch a cross-realm
+render.gno:38:// unknown asset"), and revive() is TEST-MODE ONLY (run 4: "revive() not
+
+== A8. realm-typed stored state (must be none; address only) ==
+(none)
+143:	poolAddr address
+
+== A9. all imports across production files ==
+--- bank.gno
+import (
+	"strconv"
+
+	"chain"
+	"chain/banker"
+	"chain/runtime"
+	"chain/runtime/unsafe"
+
+	"gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/lendmath/v0"
+	"gno.land/p/nt/avl/v0"
+	"gno.land/p/nt/grc20/v0"
+	"gno.land/r/nt/grc20reg/v0"
+)
+--- feed.gno
+import (
+	"strconv"
+	"strings"
+
+	oracle "gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1"
+
+	"gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/lendmath/v0"
+)
+--- saving.gno
+import (
+	"strconv"
+
+	"chain"
+
+	"gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/lendmath/v0"
+)
+--- borrowing.gno
+import (
+	"strconv"
+
+	"chain"
+
+	"gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/lendmath/v0"
+)
+--- render.gno
+import (
+	"strconv"
+	"strings"
+
+	"chain/runtime"
+
+	"gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0"
+	"gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/lendmath/v0"
+	oracle "gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1"
+)
+
+== A10. cross(cur) / NewBanker / NewToken: everywhere cur leaves the realm ==
+bank.gno:17://     banker.NewBanker(banker.BankerTypeRealmSend, cur) constructed FRESH IN
+bank.gno:175:	// Single-token realm: id 0 cannot collide (grc20 NewToken doc).
+bank.gno:176:	Token, ledger = grc20.NewToken(WUSDName, WUSDSymbol, WUSDDecimals, 0, cur)
+bank.gno:189:	grc20reg.Register(cross(cur), Token, "")
+bank.gno:217:	b := banker.NewBanker(banker.BankerTypeRealmSend, cur)
+
+== A11. Iterate callbacks (all must be our own closures) ==
+render.gno:99:	vaults.Iterate("", "", func(key string, value any) bool {
+
+== A12. ledger (mint authority) touch points ==
+bank.gno:182:	checkErr(ledger.Mint(poolAddr, SeedMicroWUSD))
+bank.gno:228:	checkErr(ledger.Transfer(from, to, amount))
+bank.gno:374:	checkErr(ledger.Mint(who, amountMicroWUSD))
+bank.gno:393:	checkErr(ledger.Transfer(caller.Address(), to, amount))
+
+== A13. grc20.Token exported method surface (v1.8.0 primary source) ==
+139:func (tok *Token) ID() string {
+
+== A14. grc20 Token struct fields (exported fields would alias state) ==
+
+== A15. PrivateLedger surface (who can Mint/Burn) ==
+168:func (led *PrivateLedger) SpendAllowance(owner, spender address, amount int64) error {
+199:func (led *PrivateLedger) Transfer(from, to address, amount int64) error {
+248:func (led *PrivateLedger) TransferFrom(owner, spender, to address, amount int64) error {
+279:func (led *PrivateLedger) Approve(owner, spender address, amount int64) error {
+301:func (led *PrivateLedger) Mint(addr address, amount int64) error {
+332:func (led *PrivateLedger) Burn(addr address, amount int64) error {
+366:func (led PrivateLedger) hasAddr(addr address) bool {
+371:func (led PrivateLedger) balanceOf(addr address) int64 {
+380:func (led PrivateLedger) allowance(owner, spender address) int64 {
+
+== A16. OriginSend semantics (v1.8.0 stdlib source) ==
+gnovm/stdlibs/chain/runtime/unsafe/unsafe.gno:64:func OriginSend() chain.Coins {
+func OriginSend() chain.Coins {
+	den, amt := originSend()
+	coins := make(chain.Coins, len(den))
+	for i := range coins {
+		coins[i] = chain.Coin{Denom: den[i], Amount: amt[i]}
+	}
+	return coins
+}
+
+== A17. banker SECURITY note (persistence rule primary text) ==
+grep: gnovm/stdlibs/banker/banker.gno: No such file or directory
+
+== A18. Onyx prerequisite: grc20reg realm answers ==
+/tmp/x.sh: line 73: gnokey: command not found
+
+== A19. Onyx prerequisite: ale_lend (live) imports prove nt/avl + nt/grc20 deployed ==
+63:	"gno.land/p/nt/grc20/v0"
+64:	"gno.land/r/nt/grc20reg/v0"
+
+== A20. bank test files: banker-never-stored + rounding + custody tests present ==
+custody_test.gno
+bank_test.gno
+bank_test.gno
+borrow_test.gno
+custody_test.gno
+liquidate_test.gno
+SECURITY_GREPS_DONE
+
+=== follow-up probes: 2026-12-01 13:48:05 +0100 ===
+== A13b. grc20.Token full method surface (receiver tok) ==
+139:func (tok *Token) ID() string {
+
+== A14b. Token struct fields (exported fields would alias state) ==
+
+== A17b. banker SECURITY note (primary text) ==
+17-// full cross-realm capability-persistence behavior.
+18-//
+19:// SECURITY: because the struct persists and NewBanker authorizes only at
+20-// construction (SendCoins re-checks nothing but pkgAddr == from), minting
+21-// a banker is an IRREVOCABLE grant of spending authority over that
+22-// address. Passing a realm value to code you do not fully trust is
+23-// therefore equivalent to handing over that authority permanently: the
+24-// callee can mint a banker, keep it in a package-level var, and spend in
+25-// later transactions with no further involvement from you. Unlike the
+26-// realm value itself — which cannot be persisted (refusePersistRealmHIV)
+27-// and cannot be reused once stale — the banker has no expiry, no
+28-// revocation, and no liveness re-check. This applies with equal force to
+29-// sub-realm identities (cur.Sub): the sub token is ephemeral, but a
+
+== A18b. grc20reg realm answers on Onyx ==
+/tmp/x.sh: line 20: gnokey: command not found
+FOLLOWUP_DONE
+
+=== follow-up probes 2: 2026-12-01 13:48:56 +0100 ===
+== A13c. grc20.Token: type decl + ALL methods (any receiver) ==
+122:func (tok Token) GetName() string { return tok.name }
+125:func (tok Token) GetSymbol() string { return tok.symbol }
+128:func (tok Token) GetDecimals() int { return tok.decimals }
+131:func (tok Token) TotalSupply() int64 { return tok.ledger.totalSupply }
+134:func (tok Token) KnownAccounts() int { return tok.ledger.balances.Size() }
+139:func (tok *Token) ID() string {
+144:func (tok Token) HasAddr(addr address) bool {
+149:func (tok Token) BalanceOf(addr address) int64 {
+154:func (tok Token) Allowance(owner, spender address) int64 {
+158:func (tok Token) RenderHome() string {
+
+== A18c. grc20reg realm answers on Onyx ==
+height: 0
+data: - **gSpot AI** - [gno.land/r/demo/defi/grc20factory](/r/demo/defi/grc20factory).GSAI - [info](/r/nt/grc20reg/v0:gno.land/r/demo/defi/grc20factory.GSAI)
+- **Test USD** - [gno.land/r/g14czcnuxrsl9erkuwzh406rc73629rg7swqymqs/tusd](/r/g14czcnuxrsl9erkuwzh406rc73629rg7swqymqs/tusd).tUSD - [info](/r/nt/grc20reg/v0:gno.land/r/g14czcnuxrsl9erkuwzh406rc73629rg7swqymqs/tusd.tUSD)
+- **Tavern Token** - [gno.land/r/g15xk7p2u3q6epjq5kfyew2lku5epakfnat7fj40/tavern/v1](/r/g15xk7p2u3q6epjq5kfyew2lku5epakfnat7fj40/tavern/v1).TAVERN - [info](/r/nt/grc20reg/v0:gno.land/r/g15xk7p2u3q6epjq5kfyew2lku5epakfnat7fj40/tavern/v1.TAVERN)
+- **Drip Demo** - [gno.land/r/g1c4p2qq2l7ndqrn7weez9z53x99mtv5rcxhm7s8/dripdemo](/r/g1c4p2qq2l7ndqrn7weez9z53x99mtv5rcxhm7s8/dripdemo).DRIP - [info](/r/nt/grc20reg/v0:gno.land/r/g1c4p2qq2l7ndqrn7weez9z53x99mtv5rcxhm7s8/dripdemo.DRIP)
+- **Brinewar Gold** - [gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/brinewar/v1](/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/brinewar/v1).BRINEGOLD - [info](/r/nt/grc20reg/v0:gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/brinewar/v1.BRINEGOLD)
+FOLLOWUP2_DONE

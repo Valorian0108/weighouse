@@ -1,0 +1,116 @@
+=== M8.6 unfreeze cycle: 2026-12-03 16:27:55 +0100 ===
+== build feeder ==
+build OK
+
+== dry run first (-simulate only, never broadcasts) ==
+feeder: 2026/12/03 16:28:01 start: interval=1m0s mode=SIMULATE-ONLY (dry run) remote=https://rpc.onyx.testnets.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/12/03 16:28:12 cycle 1 (HEALTHY, 10.986s): kucoin $0.043220 ok | kraken $0.043170 ok | coingecko $0.043290 ok
+
+== REAL cycle: one broadcast per source ==
+feeder: 2026/12/03 16:28:12 start: interval=1m0s mode=BROADCAST remote=https://rpc.onyx.testnets.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/12/03 16:28:29 cycle 1 (HEALTHY, 17.152s): kucoin $0.043170 HEIGHT:     1598823 | kraken $0.043170 HEIGHT:     1598824 | coingecko $0.043290 HEIGHT:     1598826
+
+== wait 2 blocks (~15s) for the median to publish ==
+
+== oracle v1 dashboard after the cycle ==
+--= Error =--
+Data: unable to call RPC method abci_query, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": read tcp 172.22.195.162:57120->104.20.18.193:443: read: connection reset by peer
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/query.go:110 - querying
+--= /Error =--
+
+
+== bank dashboard: expect ANSWERING ==
+height: 0
+data: # The Waag - bank (WUSD money market)
+
+chain height: 1598834
+collateral:   GNOT (real GNOT, held at g1f6pvfwccrpvrdegq2lyh459ny8daxfwj7lra7n)
+debt + savings: WUSD, the bank's own testnet dollar
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+
+## Feed
+
+status: ANSWERING at $0.043170 per GNOT (published at height 1598826, 8 blocks ago)
+
+## Pool
+
+
+== oracle render re-read (attempt 1) ==
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 1598891
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+## GNOT
+
+published median: $0.043170  (43170 raw)
+  published at height 1598826, 65 ago, from 3 source(s)
+GetPrice status:  ANSWERING
+quorum:           3 of 3 sources fresh (3 consistent, needs 2)
+
+
+== oracle render re-read (attempt 1) ==
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 1599284
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+## GNOT
+
+published median: $0.043170  (43170 raw)
+  published at height 1598826, 458 ago, from 3 source(s)
+GetPrice status:  REFUSING (median is stale)
+quorum:           0 of 3 sources fresh (0 consistent, needs 2)
+
+=== M8.6 unfreeze cycle: 2026-12-03 17:04:01 +0100 ===
+== build feeder ==
+build OK
+
+== dry run first (-simulate only, never broadcasts) ==
+feeder: 2026/12/03 17:04:05 start: interval=1m0s mode=SIMULATE-ONLY (dry run) remote=https://rpc.onyx.testnets.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/12/03 17:04:15 cycle 1 (HEALTHY, 9.572s): kucoin $0.043290 ok | kraken $0.042900 ok | coingecko $0.043108 ok
+
+== REAL cycle: one broadcast per source ==
+feeder: 2026/12/03 17:04:15 start: interval=1m0s mode=BROADCAST remote=https://rpc.onyx.testnets.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/12/03 17:04:33 cycle 1 (HEALTHY, 18.402s): kucoin $0.043370 HEIGHT:     1599416 | kraken $0.042900 HEIGHT:     1599417 | coingecko $0.043108 HEIGHT:     1599418
+
+== wait 2 blocks (~15s) for the median to publish ==
+
+== oracle v1 dashboard after the cycle ==
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 1599421
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+## GNOT
+
+published median: $0.043108  (43108 raw)
+  published at height 1599418, 3 ago, from 3 source(s)
+GetPrice status:  ANSWERING
+quorum:           3 of 3 sources fresh (3 consistent, needs 2)
+
+| source | price | age (blocks) | status | key | rejected |
+|--------|-------|--------------|--------|-----|----------|
+
+== bank dashboard: expect ANSWERING ==
+height: 0
+data: # The Waag - bank (WUSD money market)
+
+chain height: 1599421
+collateral:   GNOT (real GNOT, held at g1f6pvfwccrpvrdegq2lyh459ny8daxfwj7lra7n)
+debt + savings: WUSD, the bank's own testnet dollar
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+
+## Feed
+
+status: ANSWERING at $0.043108 per GNOT (published at height 1599418, 3 blocks ago)
+
+## Pool
+

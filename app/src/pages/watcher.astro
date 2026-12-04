@@ -1,0 +1,239 @@
+---
+// Watcher page (M8.4): the enforcement layer in public.
+// Blocks per the stamped content budget: headline + liquidatable chip, vault
+// table with HF bars, rules panel, last-scan line, three-sentence explainer.
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="weighhouse · Watcher" current="watcher">
+  <section class="sec" style="padding-top:44px">
+    <div class="wrap">
+      <div class="reveal" style="display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center">
+        <div style="flex:1; min-width:260px">
+          <p class="eyebrow sec-eyebrow">Watcher</p>
+          <!-- COPY-PROPOSAL (ratified by owner 2026-12-04): watcher headline + sub -->
+          <h2 class="sec-head" style="margin-bottom:6px">Every vault, watched in public</h2>
+          <p class="sec-sub" style="margin-bottom:0">The bank publishes each vault's collateral, debt and health factor on every block. Enforcement needs no permission: the rules below are the whole contract.</p>
+        </div>
+        <span class="chip state-ok" id="liq-chip" data-qa-text="liq-chip">reading chain…</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:26px">
+    <div class="wrap">
+      <div class="panel reveal" data-qa-container="vaults-panel">
+        <p class="p-eyebrow">Vaults · live from chain</p>
+        <table class="table" id="vault-table" aria-label="Vaults and health factors">
+          <thead>
+            <tr><th>Vault</th><th class="num">Collateral</th><th class="num">Debt</th><th>Health factor</th><th>State</th></tr>
+          </thead>
+          <tbody id="vault-rows"></tbody>
+        </table>
+        <p class="tline" id="scan-line">Reading Onyx…</p>
+        <!-- M8.6 live-session addition (owner caught the missing action): the
+             liquidation lane. O35 always meant "red rows with Liquidate";
+             M8.4 shipped the rows without the button. Confirm numbers are
+             exact BigInt mirrors of lendmath.MaxRepayableMicroWUSD and
+             lendmath.SeizeUgnotForRepayMicroWUSD. -->
+        <div id="liq-area" hidden>
+          <!-- COPY-PROPOSAL (ratified by owner 2026-12-04): eyebrow -->
+          <p class="p-eyebrow" style="margin-top:16px">Liquidate · the repair, signed by you</p>
+          <div class="rows">
+            <div class="line"><span>You repay</span><b id="liq-repay">—</b></div>
+            <div class="line"><span>You seize at the live median</span><b id="liq-seize">—</b></div>
+            <div class="line"><span>Vault debt after</span><b id="liq-after">—</b></div>
+          </div>
+          <p class="fine">Adena will ask you to approve one transaction. If you reject it, nothing changes.</p>
+          <p style="margin-top:12px"><button class="btn btn-navy" id="liq-sign" type="button">Sign in Adena</button></p>
+          <div id="liq-msg"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap pool-grid">
+      <div class="panel reveal" data-qa-container="rules-panel">
+        <p class="p-eyebrow">The rules, verbatim</p>
+        <div class="rows">
+          <!-- COPY-PROPOSAL (ratified by owner 2026-12-04): rules lines -->
+          <div class="line"><span>Borrow limit</span><b>70% of collateral value</b></div>
+          <div class="line"><span>Liquidation trigger</span><b>debt over 75%, HF under 1.00</b></div>
+          <div class="line"><span>Liquidator bonus</span><b>collateral worth 110% of repaid debt</b></div>
+          <div class="line"><span>Close factor</span><b>at most 50% of debt per call</b></div>
+        </div>
+        <p class="fine">These four numbers are the entire enforcement layer. They live in the contract, not in anyone's discretion.</p>
+      </div>
+      <div class="panel reveal" style="--d:1" data-qa-container="explainer-panel">
+        <!-- copy specimen context 10, verbatim (eyebrow, heading, paragraph) -->
+        <p class="p-eyebrow">Watcher · how liquidation works</p>
+        <h3 style="margin-top:4px">The emergency repair, paid to whoever arrives</h3>
+        <p class="fine" style="margin-top:6px">Liquidation is the bank's emergency repair. Anyone who repays half of a red vault's debt may take that vault's collateral at a 10% discount. The discount is the wage that keeps strangers patrolling, so no central liquidator is needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { qrender, parseOracleDashboard, parseBankRender, ORACLE_RENDER_PATH, BANK_RENDER_PATH } from "../lib/onyx.js";
+    import { wireTxChecks } from "../lib/txcheck.js";
+    wireTxChecks();
+    import { sendCall } from "../lib/wallet.js";
+
+    const $ = (id) => document.getElementById(id);
+    const state = { oracle: null, bank: null, wallet: window.waagWallet || null, liq: null };
+    window.addEventListener("waag:wallet", (e) => { state.wallet = e.detail; render(); });
+
+    const fmt = (micro) => (Number(micro) / 1e6).toFixed(6);
+
+    // exact BigInt mirrors of lendmath (p/lendmath/v0/lendmath.gno):
+    //   MaxRepayableMicroWUSD: debt * CloseFactorBps / BpsScale  (5000/10000)
+    //   SeizeUgnotForRepayMicroWUSD: seizeValue = repay * (BpsScale +
+    //     LiqBonusBps) / BpsScale (11000/10000); then ceil-div by price:
+    //     (seizeValue * MicroScale + price - 1) / price
+    function maxRepayMicro(debtMicro) {
+      return (BigInt(debtMicro) * 5000n) / 10000n;
+    }
+    function seizeUgnot(repayMicro, priceMicro) {
+      const seizeValue = (BigInt(repayMicro) * 11000n) / 10000n;
+      const p = BigInt(priceMicro);
+      return (seizeValue * 1000000n + p - 1n) / p;
+    }
+
+    function hfNum(hfStr) {
+      const n = Number(hfStr);
+      return isFinite(n) ? n : null;
+    }
+    function render() {
+      const b = state.bank;
+      const tbody = $("vault-rows");
+      if (!b) return;
+      // feed status rail (BaseLayout): liquidation refuses while frozen, so
+      // the watcher must show the rail too. Same flip pattern as home/bank.
+      const banner = $("freeze-banner");
+      if (banner) {
+        if (b.feedFrozen) {
+          if (banner.hidden) { banner.hidden = false; banner.classList.remove("show"); void banner.offsetWidth; banner.classList.add("show"); }
+          const why = $("freeze-reason");
+          if (why) why.textContent = b.feedStatusText ? "(" + b.feedStatusText + ")" : "";
+        } else { banner.hidden = true; banner.classList.remove("show"); }
+      }
+      const liq = b.vaults.filter((v) => v.state === "LIQUIDATABLE").length;
+      const chip = $("liq-chip");
+      chip.textContent = liq === 0 ? "none liquidatable right now" : liq + " liquidatable right now";
+      chip.className = "chip " + (liq === 0 ? "state-ok" : "state-liq");
+      if (!b.vaults.length) {
+        // COPY-PROPOSAL (ratified by owner 2026-12-04): zero-vaults row
+        tbody.innerHTML = '<tr><td colspan="5">No vaults yet. The first borrower writes the first row.</td></tr>';
+      } else {
+        tbody.innerHTML = b.vaults
+          .map((v) => {
+            const hf = hfNum(v.hf);
+            const frozenRow = v.hf === "n/a";
+            const zone = hf == null ? "" : hf < 1.0 ? "z-red" : hf < 1.5 ? "z-orange" : "z-green";
+            const w = hf == null ? 0 : Math.min(100, (hf / 3) * 100);
+            const bar = '<span class="hfb" role="img" aria-label="health factor ' + (hf == null ? "not computed" : hf.toFixed(2)) + '"><i class="' + zone + '" style="width:' + w.toFixed(1) + '%"></i></span>';
+            const hfText = frozenRow ? "n/a (feed frozen)" : hf == null ? "no debt" : hf.toFixed(2);
+            const pill = v.state === "OK" ? '<span class="st vok">OK</span>' : v.state === "LIQUIDATABLE" ? '<span class="st vliq">LIQUIDATABLE</span>' : '<span class="st vfroz">FROZEN</span>';
+            const liqBtn = v.state === "LIQUIDATABLE" && state.wallet
+              ? '<br><button class="btn btn-navy liq-btn" data-liq="' + v.addr + '" type="button">Liquidate</button>'
+              : "";
+            return (
+              "<tr><td>" + v.addr.slice(0, 8) + "…" + v.addr.slice(-4) + "</td>" +
+              '<td class="num">' + v.collateral + " GNOT</td>" +
+              '<td class="num">' + v.debt + " WUSD</td>" +
+              "<td>" + bar + " " + hfText + "</td>" +
+              "<td>" + pill + liqBtn + "</td></tr>"
+            );
+          })
+          .join("");
+      }
+      const o = state.oracle;
+      const when = new Date().toLocaleTimeString();
+      $("scan-line").textContent =
+        "Last scanned " + when +
+        " · chain height " + (b.chainHeight || "—") +
+        " · feed " + (o ? o.getPriceStatus + " (" + o.quorumFresh + " of " + o.quorumNeed + " required fresh)" : "—");
+      refreshLiqConfirm();
+    }
+
+    // ---- liquidation lane (M8.6) ----
+    function liqVault() {
+      if (!state.liq || !state.bank) return null;
+      return state.bank.vaults.find((v) => v.addr === state.liq) || null;
+    }
+    function refreshLiqConfirm() {
+      const area = $("liq-area");
+      const v = liqVault();
+      if (!v || v.state !== "LIQUIDATABLE" || !state.wallet) {
+        area.hidden = true;
+        state.liq = null;
+        return;
+      }
+      const debtMicro = Math.round(Number(v.debt) * 1e6);
+      const priceMicro = state.bank.feedPriceUsd ? Math.round(Number(state.bank.feedPriceUsd) * 1e6) : null;
+      const repay = maxRepayMicro(debtMicro);
+      state.liqRepay = repay;
+      $("liq-repay").textContent = "up to " + fmt(repay) + " WUSD (half of " + fmt(debtMicro) + ")";
+      $("liq-seize").textContent = priceMicro
+        ? "up to " + fmt(seizeUgnot(repay, priceMicro)) + " GNOT"
+        : "price unreadable";
+      $("liq-after").textContent = "about " + fmt(debtMicro - Number(repay)) + " WUSD";
+      area.hidden = false;
+    }
+    document.getElementById("vault-rows").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-liq]");
+      if (!btn) return;
+      state.liq = btn.getAttribute("data-liq");
+      $("liq-msg").innerHTML = "";
+      refreshLiqConfirm();
+      $("liq-area").scrollIntoView({ block: "nearest" });
+    });
+    $("liq-sign").addEventListener("click", async () => {
+      const w = state.wallet;
+      const target = state.liq;
+      const repay = state.liqRepay;
+      if (!w || !target || repay == null) return;
+      const btn = $("liq-sign");
+      btn.disabled = true;
+      const old = btn.textContent;
+      btn.textContent = "Adena is asking…";
+      const res = await sendCall(w.address, "Liquidate", [target, String(repay)], "");
+      btn.textContent = old;
+      btn.disabled = false;
+      const box = $("liq-msg");
+      if (res && res.code === 0 && res.status === "success" && res.data) {
+        const h = String(res.data.hash || "");
+        const tx = '<code class="txhash">' + h + '</code><button type="button" class="txcheck" data-hash="' + h + '">Check on chain</button><span class="txcheck-out" aria-live="polite"></span>';
+        box.innerHTML = '<p class="msg ok">Liquidation signed at block ' + res.data.height + ". Transaction " + tx + " The row updates from the chain in a moment.</p>";
+        // DoContract returns at broadcast; the block lands ~5.7s later (Onyx).
+        setTimeout(poll, 7000);
+      } else {
+        const why = res && res.message ? res.message : "unknown reason";
+        box.innerHTML = '<p class="msg bad">Liquidate refused: ' + why + " Nothing changed.</p>";
+      }
+    });
+
+    async function poll() {
+      try {
+        const [oText, bText] = await Promise.all([qrender(ORACLE_RENDER_PATH), qrender(BANK_RENDER_PATH)]);
+        state.oracle = parseOracleDashboard(oText);
+        state.bank = parseBankRender(bText);
+        render();
+        // Footer status (M8.8 fix, owner-approved): before this the
+        // shared footer sat at "Reading Onyx…" forever on pages other than home.
+        const foot = document.getElementById("foot-status");
+        if (foot) foot.textContent = "Onyx · oracle height " + (state.oracle ? state.oracle.chainHeight : "—") + " · bank height " + (state.bank ? state.bank.chainHeight : "—") + " · checked " + new Date().toLocaleTimeString();
+      } catch (e) {
+        $("scan-line").textContent = "Cannot read Onyx right now: " + String((e && e.message) || e);
+      }
+    }
+    poll();
+    window.setInterval(poll, 12000);
+
+    const io = new IntersectionObserver((es) => {
+      for (const en of es) if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  </script>
+</BaseLayout>

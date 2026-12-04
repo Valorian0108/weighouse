@@ -1,0 +1,36 @@
+-- RegisterSource kucoin
+   sim suggested 4734831 -> gw 5208314 fee 6510ugnot
+OK!
+HEIGHT:     1452576
+TX HASH:    4kHZH8hJTlU7ThlHUUDtS0Y75XR0zjbUq2f0MVRW0O4=
+-- RegisterSource kraken
+   sim suggested 5345799 -> gw 5880378 fee 7350ugnot
+OK!
+HEIGHT:     1452578
+TX HASH:    DlfYGpYvzlkt1Zd3AmRxDNno7Qpp+S1mBbPF35647n0=
+-- RegisterSource coingecko
+   sim suggested 5909346 -> gw 6500280 fee 8125ugnot
+OK!
+HEIGHT:     1452580
+TX HASH:    ncxrQEmK/PkwislDJQK+za+84PAbdkPv9hVomQ7XWHA=
+
+== render after registration ==
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 1452580
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+## GNOT
+
+published median: none yet (waiting for 2 fresh sources)
+GetPrice status:  REFUSING (not enough fresh sources)
+quorum:           0 of 3 sources fresh (0 consistent, needs 2)
+
+| source | price | age (blocks) | status | key | rejected |
+|--------|-------|--------------|--------|-----|----------|
+| coingecko | n/a | n/a | NO DATA | g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw | 0 |
+| kraken | n/a | n/a | NO DATA | g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh | 0 |
+| kucoin | n/a | n/a | NO DATA | g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 | 0 |
+

@@ -1,0 +1,79 @@
+=== RUN   TestRenderBeforeRegistration
+--- PASS: TestRenderBeforeRegistration (0.01s)
+--- GAS:  11237752
+=== RUN   TestSeedLockedAtDeploy
+--- PASS: TestSeedLockedAtDeploy (0.00s)
+--- GAS:  2844258
+=== RUN   TestFaucetMintsCappedToCaller
+--- PASS: TestFaucetMintsCappedToCaller (0.00s)
+--- GAS:  3001991
+=== RUN   TestDepositWithdrawHappy
+--- PASS: TestDepositWithdrawHappy (0.01s)
+--- GAS:  4990153
+=== RUN   TestRoundingAttackIsDead
+--- PASS: TestRoundingAttackIsDead (0.01s)
+--- GAS:  4825483
+=== RUN   TestTransferWrapper
+--- PASS: TestTransferWrapper (0.00s)
+--- GAS:  3238254
+=== RUN   TestNonUserCallRefused
+--- PASS: TestNonUserCallRefused (0.00s)
+--- GAS:  5166424
+=== RUN   TestRenderDashboard
+--- PASS: TestRenderDashboard (0.02s)
+--- GAS:  44453320
+=== RUN   TestRenderFrozenBanner
+--- PASS: TestRenderFrozenBanner (0.01s)
+--- GAS:  14375428
+=== RUN   TestAddRemoveCollateralNoDebt
+--- PASS: TestAddRemoveCollateralNoDebt (0.01s)
+--- GAS:  7421148
+=== RUN   TestBorrowExactCapAndOver
+--- PASS: TestBorrowExactCapAndOver (0.01s)
+--- GAS:  7569817
+=== RUN   TestBorrowGuardsFrozenAndNoCollateral
+--- PASS: TestBorrowGuardsFrozenAndNoCollateral (0.02s)
+--- GAS:  11719839
+=== RUN   TestBorrowCeilings
+--- PASS: TestBorrowCeilings (0.01s)
+--- GAS:  7782305
+=== RUN   TestRemoveCollateralLTVCap
+--- PASS: TestRemoveCollateralLTVCap (0.01s)
+--- GAS:  8311269
+=== RUN   TestHFBoundaryExact
+--- PASS: TestHFBoundaryExact (0.02s)
+--- GAS:  12539222
+=== RUN   TestWithdrawLiquidityHonest
+--- PASS: TestWithdrawLiquidityHonest (0.21s)
+--- GAS:  110518821
+=== RUN   TestUnexpectedCoinsRefused
+--- PASS: TestUnexpectedCoinsRefused (0.34s)
+--- GAS:  91054119
+=== RUN   TestExactInterest
+--- PASS: TestExactInterest (0.02s)
+--- GAS:  7512549
+=== RUN   TestLifecycle
+--- PASS: TestLifecycle (0.05s)
+--- GAS:  9094682
+=== RUN   TestChunkedAccrual
+--- PASS: TestChunkedAccrual (0.00s)
+--- GAS:  2828163
+=== RUN   TestSaturation
+--- PASS: TestSaturation (0.00s)
+--- GAS:  2216935
+=== RUN   TestBankerNeverStored
+--- PASS: TestBankerNeverStored (0.02s)
+--- GAS:  6374456
+=== RUN   TestLiquidateHappyPath
+--- PASS: TestLiquidateHappyPath (0.05s)
+--- GAS:  14508090
+=== RUN   TestLiquidateGuards
+--- PASS: TestLiquidateGuards (0.11s)
+--- GAS:  22124857
+=== RUN   TestLiquidateSeizeClamp
+--- PASS: TestLiquidateSeizeClamp (0.11s)
+--- GAS:  55922181
+=== RUN   TestSelfLiquidation
+--- PASS: TestSelfLiquidation (0.11s)
+--- GAS:  58597356
+ok      ./contracts/r/bank/v1 	5.84s

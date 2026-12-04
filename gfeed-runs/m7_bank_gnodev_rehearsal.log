@@ -1,0 +1,222 @@
+=== M7.3 bank gnodev rehearsal: 2026-12-01 13:57:37 +0100 ===
+
+=== 0. repo state (bank files expected uncommitted) ===
+a8d028b M7.3: bank/v1 - WUSD money market realm (25 tests green, gnodev rehearsal clean: full flow, live liquidation, custody exact, frozen-feed split; revive-is-test-mode-only fix)
+dirty files: 5
+
+=== 1. start gnodev detached (fresh chain), persistent log ===
+gnodev pid 576
+
+=== 2. readiness probe (FUNCTIONAL: a real balance query must succeed) ===
+node truly ready after ~5s
+alice funds on fresh chain: height: 0 data: "10000000000000ugnot" 
+
+=== 3. deploy.sh local deploy (feedmath, oracle v0/v1, demo v0/v1) ===
+-- [2/2] DEPLOY: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0 (gas-wanted 41833698)
+   tx: OK!
+   tx: HEIGHT:     3
+   sim: --= Error =--
+   sim:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:--= Error =--
+   sim: Data: std.UnauthorizedError{abciError:std.abciError{}}
+   sim: --= /Error =--
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0 (gas-wanted 132000000)
+   tx: OK!
+   tx: HEIGHT:     3
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0 (gas-wanted 78904820)
+   tx: OK!
+   tx: HEIGHT:     5
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 (gas-wanted 127725885)
+   tx: OK!
+   tx: HEIGHT:     7
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v1 (gas-wanted 78947551)
+   tx: OK!
+   tx: HEIGHT:     9
+
+=== 4. addpkg lendmath (bank follows AFTER the oracle answers: the Onyx order) ===
+-- [1/2] simulate addpkg: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/lendmath/v0
+   sim: GAS USED:   79559706
+   sim: STORAGE DELTA:  18039 bytes
+   sim: STORAGE FEE:    1803900ugnot
+   sim: TOTAL TX COST:  3303900ugnot
+   sim: --= Error =--
+   sim: --= /Error =--
+-- [2/2] DEPLOY gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/lendmath/v0 (gas-wanted 91891461, fee 2297286ugnot)
+   tx: OK!
+   tx: HEIGHT:     11
+   tx: TX HASH:    anZxMj4udaa5b70U574bkQZ0FPkQZ4PbxXlmFpl6eZs=
+
+=== 5. resolve demo-bob, fund feeders + bob locally (alice) ===
+demo-bob address: g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+  [send alice -> g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 20000000ugnot] OK! HEIGHT:     13 
+  [send alice -> g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh 20000000ugnot] OK! HEIGHT:     15 
+  [send alice -> g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw 20000000ugnot] OK! HEIGHT:     17 
+  [send alice -> g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d 1100000000ugnot] OK! HEIGHT:     19 
+
+=== 6. register the 3 sources on oracle v1 (admin=alice) ===
+  [sim] OK! GAS USED:   4509618 
+  [tx]  OK! HEIGHT:     21 
+  [sim] OK! GAS USED:   5092024 
+  [tx]  OK! HEIGHT:     23 
+  [sim] OK! GAS USED:   5630542 
+  [tx]  OK! HEIGHT:     25 
+
+=== 7. honest prices at 45000 (baseline) ===
+  [sim] OK! GAS USED:   7478361 
+  [tx]  OK! HEIGHT:     27 
+  [sim] OK! GAS USED:   7614829 
+  [tx]  OK! HEIGHT:     29 
+  [sim] OK! GAS USED:   7806566 
+  [tx]  OK! HEIGHT:     31 
+  PASS: oracle answering at 0.045
+
+=== 7b. addpkg bank NOW (oracle answers first, mirrors the Onyx order) ===
+-- [1/2] simulate addpkg: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v1
+   sim: GAS USED:   0
+   sim: --= Error =--
+   sim:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:--= Error =--
+   sim: Data: std.UnauthorizedError{abciError:std.abciError{}}
+   sim: --= /Error =--
+-- [2/2] DEPLOY gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v1 (gas-wanted 330000000, fee 8250000ugnot)
+   tx: OK!
+   tx: HEIGHT:     3
+   tx: TX HASH:    jTJlN5g1KsYgFEXFXL0rTPVFPi90S1m1AJIatG4ufAE=
+-- post-deploy existence check (bank renders, feed ANSWERING) --
+   bank: height: 0
+   bank: data: # The Waag - bank (WUSD money market)
+   bank: 
+
+=== 8. bank user flow (bob = demo-bob), simulate-then-real ===
+-- 8.1 faucet 500 WUSD
+  [sim] OK! GAS USED:   5995666 
+  [tx]  OK! HEIGHT:     5 
+-- 8.2 deposit 400 WUSD
+  [sim] OK! GAS USED:   8545632 
+  [tx]  OK! HEIGHT:     7 
+-- 8.3 add collateral: 1000 GNOT attached to the call
+  [sim -send 1000000000ugnot] OK! GAS USED:   5652629 
+  [tx  -send 1000000000ugnot] OK! HEIGHT:     9 
+-- 8.4 borrow the exact 70% cap (31.5 WUSD)
+  [sim] OK! GAS USED:   15709497 
+  [tx]  OK! HEIGHT:     11 
+  PASS: dashboard ANSWERING at 0.045
+  PASS: savings supplied 1400
+  PASS: borrowed out 31.5
+  PASS: GNOT collateral 1000
+  PASS: seed disclosure
+  PASS: faucet disclosure
+  PASS: bob vault row OK
+-- 8.5 repay 1.5 WUSD
+  [sim] OK! GAS USED:   9156523 
+  [tx]  OK! HEIGHT:     13 
+-- 8.6 remove 10 GNOT (stays inside the 70% limit)
+  [sim] OK! GAS USED:   12899880 
+  [tx]  OK! HEIGHT:     15 
+-- 8.7 withdraw 100 WUSD of shares
+  [sim] OK! GAS USED:   9087387 
+  [tx]  OK! HEIGHT:     17 
+
+=== 9. crash the price 45000 -> 40950 -> 40000 (within the 10% guard) ===
+  [sim] OK! GAS USED:   7544187 
+  [tx]  OK! HEIGHT:     19 
+  [sim] OK! GAS USED:   7490287 
+  [tx]  OK! HEIGHT:     21 
+  [sim] OK! GAS USED:   7419139 
+  [tx]  OK! HEIGHT:     23 
+  [sim] OK! GAS USED:   7545241 
+  [tx]  OK! HEIGHT:     25 
+  [sim] OK! GAS USED:   7491372 
+  [tx]  OK! HEIGHT:     27 
+  [sim] OK! GAS USED:   7420241 
+  [tx]  OK! HEIGHT:     29 
+  PASS: bob is LIQUIDATABLE at 0.040
+--- dashboard after the crash ---
+## Feed
+
+## Borrowers
+
+| g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 990.000000 GNOT | 30.000004 WUSD | 0.98 | LIQUIDATABLE |
+
+health factor is collateral value x 75% / debt; below 1.00 anyone may liquidate.
+frozen rows keep their numbers as evidence; nothing is hidden or guessed while the feed is down.
+
+=== 10. permissionless liquidation by alice (close-factor max) ===
+  [sim] OK! GAS USED:   6524295 
+  [tx]  OK! HEIGHT:     31 
+  [sim] OK! GAS USED:   17635778 
+  [tx]  OK! HEIGHT:     33 
+  PASS: bob healthy again after liquidation
+  PASS: debt halved to ~15 WUSD
+  PASS: no liquidatable rows remain
+
+=== 11. exact GNOT custody reconciliation (counter vs native balance) ===
+pool address from dashboard: g1f6pvfwccrpvrdegq2lyh459ny8daxfwj7lra7n
+dashboard counter: 577500050 ugnot   native balance: 577500050 ugnot
+  PASS: GNOT custody reconciles to the ugnot
+cash line: 1284999998 (expected 1285000000 +/- interest dust)
+  PASS: cash within dust of the hand-derived 1285000000
+-- best-effort qeval probes (not gated) --
+Log: --= Error =--
+Data: std.InternalError{abciError:std.abciError{}}
+Msg Traces:
+Log: --= Error =--
+Data: std.InternalError{abciError:std.abciError{}}
+Msg Traces:
+
+=== 12. freeze the feed live: pump the chain past the 300-block staleness window ===
+median published at 29, chain at 34 (age 5); pumping until age > 320
+  ...25 sends pumped, height 81, age 52
+  ...50 sends pumped, height 131, age 102
+  ...75 sends pumped, height 181, age 152
+  ...100 sends pumped, height 231, age 202
+  ...125 sends pumped, height 281, age 252
+  ...150 sends pumped, height 331, age 302
+feed stale: height 351, median age 322 after 159 pump sends
+  PASS: dashboard shows the frozen banner
+  PASS: frozen banner states the split
+  PASS: bob vault row frozen, numbers kept
+  [Borrow refuses while frozen] GAS USED:   9047524 --= Error =-- Data: bank: borrowing refused while the price feed is frozen (only 0 of 2 required sources fresh) - we freeze before we lie 
+  PASS: Borrow refuses while frozen refused while frozen
+  [Repay stays open while frozen] OK! GAS USED:   9794496 
+  PASS: Repay stays open while frozen simulated clean
+  [Withdraw stays open (frozen)] OK! GAS USED:   9655596 
+  PASS: Withdraw stays open (frozen) simulated clean
+  [Faucet stays open (frozen)] OK! GAS USED:   6880241 
+  PASS: Faucet stays open (frozen) simulated clean
+
+=== 13. final dashboard (receipt) ===
+height: 0
+data: # The Waag - bank (WUSD money market)
+
+chain height: 352
+collateral:   GNOT (real GNOT, held at g1f6pvfwccrpvrdegq2lyh459ny8daxfwj7lra7n)
+debt + savings: WUSD, the bank's own testnet dollar
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+
+## Feed
+
+*** FEED FROZEN *** only 0 of 2 required sources fresh
+Borrow, RemoveCollateral and Liquidate refuse while frozen.
+Repay, Withdraw, Deposit, AddCollateral and Faucet stay open.
+
+## Pool
+
+savings supplied: 1300.000012 WUSD
+borrowed out:     15.000015 WUSD
+protocol reserve: 0.000001 WUSD
+liquidity (cash): 1284.999998 WUSD
+GNOT collateral:  577.500050 GNOT
+savers: 1   borrowers: 1
+utilization: 1.15%   borrow APR now: 11.03%   rate/block: 21 ppb
+WUSD in existence: 1540.000000 WUSD (unbounded testnet money, minted by the open faucet)
+protocol seed: 1000.000000 WUSD deposited at deploy, locked forever, redeemable by nobody (not even the admin)
+Rates are demo parameters, not a promise of returns.
+
+## Borrowers
+
+| g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 577.500050 GNOT | 15.000015 WUSD | n/a | FROZEN |
+
+############ REHEARSAL RESULT ############
+M7.3 BANK REHEARSAL CLEAN (0 failed checks)
+gnodev stopped
+receipt: /mnt/c/Users/USER/computing  logic/gfeed-runs/m7_bank_gnodev_rehearsal.log
+REHEARSAL_DONE

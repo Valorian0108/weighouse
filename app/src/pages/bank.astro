@@ -1,0 +1,559 @@
+---
+// Bank page: borrower lane (M8.3) + saver lane (M8.4).
+// Anchors #borrower and #saver are law (ledger O36). All numbers from chain reads
+// (qrender for dashboards, qeval for per-user savings state); all signing inside
+// the visitor's Adena (ledger: writes only through the wallet).
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="weighhouse · Bank" current="bank">
+  <section class="sec" style="padding-top:34px">
+    <div class="wrap">
+      <div class="strip panel" data-qa-container="wallet-strip">
+        <span class="p-eyebrow">Your wallet</span>
+        <b id="w-addr">Not connected</b>
+        <span class="chip onpanel" id="w-gnot">— GNOT</span>
+        <span class="chip onpanel" id="w-wusd">— WUSD</span>
+        <span class="chip onpanel" id="w-chain">chain —</span>
+        <button class="btn btn-navy" id="w-connect" type="button">Connect Adena</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="borrower" style="padding-top:26px">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow sec-eyebrow">Borrower</p>
+        <h2 class="sec-head">Your vault</h2>
+        <!-- copy specimen context 3, verbatim -->
+        <p class="sec-sub">You may borrow up to 70% of your collateral's worth at the live median price. Interest accrues every block at the pool's current APR. There is no due date. Your vault stays healthy while its health factor stays above 1.00.</p>
+      </div>
+
+      <div class="panel reveal" style="--d:1" data-qa-container="vault-panel">
+        <p class="p-eyebrow">Vault · live from chain</p>
+        <div class="rows">
+          <div class="line"><span>Collateral</span><b id="v-coll">—</b></div>
+          <div class="line"><span>Debt</span><b id="v-debt">—</b></div>
+          <div class="line"><span>Max you may borrow now</span><b id="v-max">—</b></div>
+        </div>
+        <div class="hf" role="img" aria-label="Health factor gauge"><i id="hf-bar"></i></div>
+        <p class="util-label" id="hf-label">Health factor —</p>
+
+        <div class="btnrow" role="group" aria-label="Borrower actions">
+          <button class="btn btn-navy act" data-act="add" aria-pressed="false" type="button">Add collateral</button>
+          <button class="btn btn-navy act" data-act="borrow" aria-pressed="false" type="button">Borrow</button>
+          <button class="btn btn-navy act" data-act="repay" aria-pressed="false" type="button">Repay</button>
+          <button class="btn btn-navy act" data-act="remove" aria-pressed="false" type="button">Remove collateral</button>
+        </div>
+        <p class="fine" id="act-note"></p>
+
+        <div id="form-area" hidden>
+          <div class="field">
+            <label class="p-eyebrow" for="amt" id="amt-label">Amount (WUSD)</label>
+            <input id="amt" inputmode="decimal" autocomplete="off" placeholder="0.000000" />
+          </div>
+          <div class="confirm" id="confirm-box">
+            <div class="line" id="row-get"><span>You will receive</span><b id="c-get">—</b></div>
+            <div class="line" id="row-debt"><span>Your debt becomes</span><b id="c-debt">—</b></div>
+            <div class="line" id="row-coll"><span>Your collateral becomes</span><b id="c-coll">—</b></div>
+            <div class="line"><span>Your health factor becomes</span><b id="c-hf">—</b></div>
+            <!-- COPY-PROPOSAL (ratified by owner 2026-12-04): the specimen's context 4
+                 shows an example fee ("about 0.000007 GNOT"); this app refuses to guess
+                 a fee, so the line states where the exact number comes from. -->
+            <div class="line"><span>Network fee</span><b>shown by Adena at signing</b></div>
+          </div>
+          <p class="fine" id="refuse-line" hidden></p>
+          <p style="margin-top:12px"><button class="btn btn-primary" id="sign-btn" type="button">Sign in Adena</button></p>
+          <!-- copy specimen context 4, verbatim -->
+          <p class="fine">Adena will ask you to approve one transaction. If you reject it, nothing changes.</p>
+          <div id="tx-msg"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="saver">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow sec-eyebrow">Saver</p>
+        <h2 class="sec-head">Your savings</h2>
+        <!-- COPY-PROPOSAL (ratified by owner 2026-12-04): saver section sub -->
+        <p class="sec-sub">Deposits buy shares of the pool. Interest raises the share price, so your shares slowly redeem for more dollars than they cost. The faucet mints test dollars; withdrawals stay open even while the feed is frozen.</p>
+      </div>
+
+      <div class="panel reveal" style="--d:1" data-qa-container="saver-panel">
+        <p class="p-eyebrow">Savings · live from chain</p>
+        <div class="rows">
+          <div class="line"><span>Your savings</span><b id="s-mine">—</b></div>
+          <div class="line"><span>Your WUSD balance</span><b id="s-bal">—</b></div>
+          <div class="line"><span>Share price now</span><b id="s-price">—</b></div>
+        </div>
+        <p class="util-label" id="s-note">Connect Adena to see your savings.</p>
+
+        <div class="btnrow" role="group" aria-label="Saver actions">
+          <button class="btn btn-navy sact" data-sact="faucet" aria-pressed="false" type="button">Faucet</button>
+          <button class="btn btn-navy sact" data-sact="deposit" aria-pressed="false" type="button">Deposit</button>
+          <button class="btn btn-navy sact" data-sact="withdraw" aria-pressed="false" type="button">Withdraw</button>
+        </div>
+        <p class="fine" id="sact-note"></p>
+
+        <div id="sform-area" hidden>
+          <div class="field">
+            <label class="p-eyebrow" for="samt" id="samt-label">Amount (WUSD)</label>
+            <input id="samt" inputmode="decimal" autocomplete="off" placeholder="0.000000" />
+          </div>
+          <p style="margin-top:10px"><button class="btn btn-ghost onpanel-btn" id="all-shares-btn" type="button" hidden>Use every share I hold</button></p>
+          <div class="confirm" id="sconfirm-box">
+            <div class="line" id="srow-mint"><span>Mints to your address</span><b id="sc-mint">—</b></div>
+            <div class="line" id="srow-exist"><span>WUSD in existence becomes</span><b id="sc-exist">—</b></div>
+            <div class="line" id="srow-dep"><span>You deposit</span><b id="sc-dep">—</b></div>
+            <div class="line" id="srow-shares"><span>You receive</span><b id="sc-shares">—</b></div>
+            <div class="line" id="srow-burn"><span>Burns</span><b id="sc-burn">—</b></div>
+            <div class="line" id="srow-pays"><span>Pays out</span><b id="sc-pays">—</b></div>
+            <div class="line" id="srow-after"><span>Your savings become</span><b id="sc-after">—</b></div>
+            <div class="line"><span>Network fee</span><b>shown by Adena at signing</b></div>
+          </div>
+          <p class="fine" id="srefuse-line" hidden></p>
+          <p style="margin-top:12px"><button class="btn btn-primary" id="ssign-btn" type="button">Sign in Adena</button></p>
+          <p class="fine">Adena will ask you to approve one transaction. If you reject it, nothing changes.</p>
+          <div id="stx-msg"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { qrender, qeval, readSaverState, parseInt64Tuple, parseOracleDashboard, parseBankRender, ORACLE_RENDER_PATH, BANK_RENDER_PATH } from "../lib/onyx.js";
+    import { wireTxChecks } from "../lib/txcheck.js";
+    wireTxChecks();
+    import { sharesForDeposit, amountForWithdraw, sharesForAmount, MAX_AMOUNT_MICRO } from "../lib/shares.js";
+    import { connectWallet, sendCall } from "../lib/wallet.js";
+
+    const $ = (id) => document.getElementById(id);
+    const fmt = (micro) => (micro / 1e6).toFixed(6);
+    const state = { wallet: window.waagWallet || null, bank: null, oracle: null, saver: null, act: null, sact: null, allShares: false };
+
+    // ---- wallet strip ----
+    function paintWallet(w) {
+      state.wallet = w || null;
+      if (!w) return;
+      $("w-addr").textContent = w.address;
+      $("w-gnot").textContent = fmt(w.gnotMicro) + " GNOT";
+      $("w-chain").textContent = "chain " + (w.chainId || "—");
+      $("w-connect").textContent = "Reconnect";
+      render();
+    }
+    window.addEventListener("waag:wallet", (e) => paintWallet(e.detail));
+    $("w-connect").addEventListener("click", async () => {
+      const r = await connectWallet();
+      if (r && r.error) {
+        $("act-note").textContent = r.error;
+      }
+    });
+
+    // ---- chain math: exact BigInt mirror of lendmath.gno (primary source,
+    // gfeed/contracts/p/lendmath/v0/lendmath.gno), NOT float approximations:
+    //   value     = coll/1e6*price + coll%1e6*price/1e6      (CollateralValueMicroUSD)
+    //   HF100     = value * 7500 / 10000 * 100 / debt        (HealthFactor100, floor)
+    //   maxBorrow = value * 7000 / 10000 - debt, floor at 0  (MaxAdditionalBorrowMicroWUSD)
+    const MICRO = 1000000n;
+    function valueMicro(coll, p) {
+      const c = BigInt(coll), pr = BigInt(p);
+      return c / MICRO * pr + (c % MICRO) * pr / MICRO;
+    }
+    function microFromStr(s) {
+      // render format strings always carry exactly 6 decimals ("5.794082")
+      const m = /^(\d+)\.(\d{6})$/.exec(String(s));
+      return m ? Number(m[1]) * 1e6 + Number(m[2]) : 0;
+    }
+    function vault() {
+      if (!state.bank || !state.wallet) return null;
+      return state.bank.vaults.find((v) => v.addr === state.wallet.address) || null;
+    }
+    function collMicro() { const v = vault(); return v ? microFromStr(v.collateral) : 0; }
+    function debtMicro() { const v = vault(); return v ? microFromStr(v.debt) : 0; }
+    function priceMicro() { return state.oracle && state.oracle.medianRaw != null ? state.oracle.medianRaw : null; }
+    function frozen() { return !!(state.bank && state.bank.feedFrozen); }
+    function maxBorrowMicro() {
+      const p = priceMicro();
+      if (p == null) return null;
+      const limit = valueMicro(collMicro(), p) * 7000n / 10000n;
+      const debt = BigInt(debtMicro());
+      return limit > debt ? Number(limit - debt) : 0;
+    }
+    function hf100Of(coll, debt, p) {
+      if (debt <= 0) return null; // no debt: shown as "no debt", never as a ratio
+      if (p == null) return null;
+      return Number(valueMicro(coll, p) * 7500n / 10000n * 100n / BigInt(debt));
+    }
+    function hfText(hf100) { return hf100 == null ? "no debt" : (hf100 / 100).toFixed(2); }
+
+    // ---- render vault panel + button states ----
+    function render() {
+      const connected = !!state.wallet;
+      const v = vault();
+      const fr = frozen();
+      const p = priceMicro();
+
+      // feed status rail (BaseLayout): the bank page polls the bank render, so
+      // it owns the rail here. Same flip pattern as the home page.
+      const banner = $("freeze-banner");
+      if (banner) {
+        if (fr) {
+          if (banner.hidden) { banner.hidden = false; banner.classList.remove("show"); void banner.offsetWidth; banner.classList.add("show"); }
+          const why = $("freeze-reason");
+          if (why) why.textContent = state.bank.feedStatusText ? "(" + state.bank.feedStatusText + ")" : "";
+        } else { banner.hidden = true; banner.classList.remove("show"); }
+      }
+
+      $("v-coll").textContent = connected ? fmt(collMicro()) + " GNOT" : "Connect Adena to see your vault.";
+      $("v-debt").textContent = connected ? fmt(debtMicro()) + " WUSD" : "—";
+      const mb = maxBorrowMicro();
+      $("v-max").textContent = !connected ? "—" : fr ? "not computed while the feed is frozen" : (mb == null ? "—" : fmt(mb) + " WUSD");
+
+      const hf = connected ? hf100Of(collMicro(), debtMicro(), p) : null;
+      const bar = $("hf-bar");
+      if (!connected) {
+        bar.style.width = "0%"; bar.className = "";
+        $("hf-label").textContent = "Health factor —";
+      } else if (fr) {
+        bar.style.width = "0%"; bar.className = "";
+        // COPY-PROPOSAL (ratified by owner 2026-12-04): frozen HF line
+        $("hf-label").textContent = "Health factor not computed while the feed is frozen. Collateral and debt stay visible as evidence.";
+      } else if (hf == null) {
+        bar.style.width = "100%"; bar.className = "z-green";
+        $("hf-label").textContent = "Health factor: no debt. Green zone starts at 1.50.";
+      } else {
+        const zone = hf < 100 ? "z-red" : hf < 150 ? "z-orange" : "z-green";
+        bar.style.width = Math.min(100, hf / 3).toFixed(1) + "%";
+        bar.className = zone;
+        $("hf-label").textContent = "Health factor " + (hf / 100).toFixed(2) + (v && v.hf && v.hf !== "n/a" ? " (chain says " + v.hf + ")" : "");
+      }
+
+      const reasons = {
+        add: !connected ? "Connect Adena to use this action." : null,
+        // copy specimen context 5, verbatim
+        borrow: !connected ? "Connect Adena to use this action." : fr ? "Borrow refused: the feed is stale. No source has published within 300 blocks, so the bank freezes new risk. Repay and withdraw stay open." : null,
+        repay: !connected ? "Connect Adena to use this action." : null,
+        // COPY-PROPOSAL (ratified by owner 2026-12-04): context-5 mirror for remove
+        remove: !connected ? "Connect Adena to use this action." : fr ? "Remove collateral refused: the feed is stale. No source has published within 300 blocks, so the bank freezes new risk. Repay and withdraw stay open." : (!v ? "No vault yet. Add collateral first." : null),
+      };
+      document.querySelectorAll(".act").forEach((b) => {
+        const act = b.getAttribute("data-act");
+        const why = reasons[act];
+        b.disabled = !!why;
+        b.title = why || "";
+        b.setAttribute("aria-pressed", state.act === act ? "true" : "false");
+      });
+      if (state.act) {
+        const why = reasons[state.act];
+        $("act-note").textContent = why || (state.act === "add" ? "Add collateral sends GNOT with the call; the bank locks it as yours." : "");
+        if (why) $("form-area").hidden = true;
+        else $("form-area").hidden = false;
+        if (!$("form-area").hidden) refreshConfirm();
+      } else {
+        // M8.6 live-session fix (owner catch): a disabled button cannot be
+        // selected, so its refusal reason was only ever a hover tooltip.
+        // Show the first live refusal in the note line when nothing is
+        // selected. Strings already in the copy ledger; no new voice.
+        const firstWhy = ["borrow", "remove", "add", "repay"].map((a) => reasons[a]).find(Boolean);
+        $("act-note").textContent = firstWhy || "Add collateral sends GNOT with the call; the bank locks it as yours.";
+      }
+      renderSaver();
+    }
+
+    // ---- borrower forms + pre-sign confirmation ----
+    function amtMicroFromInput(isGnot) {
+      const raw = $(isGnot ? "amt" : "amt").value.trim();
+      if (!raw) return null;
+      const n = Number(raw);
+      if (!isFinite(n) || n <= 0) return null;
+      return Math.round(n * 1e6);
+    }
+    function refreshConfirm() {
+      const act = state.act;
+      if (!act) return;
+      const isGnot = act === "add" || act === "remove";
+      const amt = amtMicroFromInput(isGnot);
+      const p = priceMicro();
+      const coll = collMicro(), debt = debtMicro();
+      $("amt-label").textContent = isGnot ? "Amount (GNOT)" : "Amount (WUSD)";
+      $("row-get").hidden = act !== "borrow";
+      $("row-debt").hidden = !(act === "borrow" || act === "repay");
+      $("row-coll").hidden = !(act === "add" || act === "remove");
+
+      let coll2 = coll, debt2 = debt, refuse = null;
+      if (act === "borrow") {
+        if (amt == null) refuse = "Enter an amount above zero.";
+        debt2 = debt + (amt || 0);
+        const mb = maxBorrowMicro();
+        if (amt != null && mb != null && amt > mb) {
+          refuse = "Borrow refused: exceeds 70% of your collateral's worth at the live median. You may borrow up to " + fmt(mb) + " WUSD right now.";
+        }
+        $("c-get").textContent = amt == null ? "—" : fmt(amt) + " WUSD";
+        $("c-debt").textContent = fmt(debt2) + " WUSD";
+      } else if (act === "repay") {
+        if (amt == null) refuse = "Enter an amount above zero.";
+        const taken = Math.min(debt, amt || 0);
+        debt2 = debt - taken;
+        $("c-debt").textContent = fmt(debt2) + " WUSD" + (amt != null && amt > debt ? " (repay never takes more than you owe)" : "");
+      } else if (act === "add") {
+        if (amt == null) refuse = "Enter an amount above zero.";
+        coll2 = coll + (amt || 0);
+        $("c-coll").textContent = fmt(coll2) + " GNOT";
+      } else if (act === "remove") {
+        if (amt == null) refuse = "Enter an amount above zero.";
+        coll2 = coll - (amt || 0);
+        if (coll2 < 0) refuse = "Remove collateral refused: you only have " + fmt(coll) + " GNOT locked.";
+        $("c-coll").textContent = fmt(Math.max(0, coll2)) + " GNOT";
+      }
+      const hf2 = hf100Of(coll2, debt2, p);
+      if (frozen()) {
+        $("c-hf").textContent = "not computed while the feed is frozen";
+      } else {
+        $("c-hf").textContent = hfText(hf2);
+      }
+      if (act === "remove" && amt != null && !refuse && hf2 != null && hf2 < 100) {
+        refuse = "Remove collateral refused: removing " + fmt(amt) + " GNOT would drop your health factor to " + (hf2 / 100).toFixed(2) + ". Repay first, or remove less.";
+      }
+      const rl = $("refuse-line");
+      rl.hidden = !refuse;
+      rl.textContent = refuse || "";
+      $("sign-btn").disabled = !!refuse || !state.wallet;
+    }
+    document.querySelectorAll(".act").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.act = b.getAttribute("data-act");
+        $("amt").value = "";
+        $("tx-msg").innerHTML = "";
+        render();
+        $("amt").focus();
+      });
+    });
+    $("amt").addEventListener("input", refreshConfirm);
+
+    // ---- borrower sign + send (Adena DoContract, docs shape) ----
+    $("sign-btn").addEventListener("click", async () => {
+      const w = state.wallet;
+      if (!w || !state.act) return;
+      const act = state.act;
+      const isGnot = act === "add" || act === "remove";
+      const amt = amtMicroFromInput(isGnot);
+      if (amt == null) return;
+      const btn = $("sign-btn");
+      btn.disabled = true;
+      const old = btn.textContent;
+      btn.textContent = "Adena is asking…";
+      let res;
+      if (act === "add") res = await sendCall(w.address, "AddCollateral", [], amt + "ugnot");
+      else if (act === "borrow") res = await sendCall(w.address, "Borrow", [String(amt)], "");
+      else if (act === "repay") res = await sendCall(w.address, "Repay", [String(amt)], "");
+      else res = await sendCall(w.address, "RemoveCollateral", [String(amt)], "");
+      btn.textContent = old;
+      const box = $("tx-msg");
+      if (res && res.code === 0 && res.status === "success" && res.data) {
+        const h = String(res.data.hash || "");
+        const tx = '<code class="txhash">' + h + '</code><button type="button" class="txcheck" data-hash="' + h + '">Check on chain</button><span class="txcheck-out" aria-live="polite"></span>';
+        const coll = collMicro(), debt = debtMicro();
+        let text = "";
+        if (act === "borrow") text = "Borrowed " + fmt(amt) + " WUSD at block " + res.data.height + ". Transaction " + tx + " Your vault now holds " + fmt(coll) + " GNOT against " + fmt(debt + amt) + " WUSD of debt.";
+        else if (act === "repay") text = "Repaid up to " + fmt(Math.min(debt, amt)) + " WUSD at block " + res.data.height + ". Transaction " + tx + ".";
+        else if (act === "add") text = "Locked " + fmt(amt) + " GNOT as collateral at block " + res.data.height + ". Transaction " + tx + ".";
+        else text = "Removed " + fmt(amt) + " GNOT from collateral at block " + res.data.height + ". Transaction " + tx + ".";
+        box.innerHTML = '<p class="msg ok">' + text + "</p>";
+        // DoContract returns at broadcast; the block lands ~5.7s later (Onyx).
+        setTimeout(poll, 7000);
+      } else {
+        const why = res && res.message ? res.message : "unknown reason";
+        box.innerHTML = '<p class="msg bad">' + act.charAt(0).toUpperCase() + act.slice(1) + " refused: " + why + " Nothing changed.</p>";
+      }
+      render();
+    });
+
+    // ---- saver lane (M8.4): faucet, deposit, withdraw. Price-free by contract
+    // (saving.gno): all three stay open while the feed is frozen. ----
+    function sv() { return state.saver; }
+    function renderSaver() {
+      const connected = !!state.wallet;
+      const s = sv();
+      $("w-wusd").textContent = connected && s ? fmt(s.myWusdMicro) + " WUSD" : "— WUSD";
+      if (!connected || !s) {
+        $("s-mine").textContent = "—";
+        $("s-bal").textContent = "—";
+        $("s-price").textContent = "—";
+        $("s-note").textContent = "Connect Adena to see your savings.";
+      } else {
+        $("s-mine").textContent = s.myShares + " shares ≈ " + fmt(s.mySavingsMicro) + " WUSD";
+        $("s-bal").textContent = fmt(s.myWusdMicro) + " WUSD";
+        $("s-price").textContent = s.totalShares > 0 ? (s.suppliedMicro / s.totalShares).toFixed(6) + " WUSD per share" : "—";
+        $("s-note").textContent = "Share price = pool supplied / shares outstanding. Interest raises it; it never falls.";
+      }
+      const reasons = {
+        faucet: !connected ? "Connect Adena to use this action." : null,
+        deposit: !connected ? "Connect Adena to use this action." : null,
+        withdraw: !connected ? "Connect Adena to use this action." : (!s || s.myShares <= 0 ? "No savings yet. Deposit first, or mint test dollars at the faucet." : null),
+      };
+      document.querySelectorAll(".sact").forEach((b) => {
+        const act = b.getAttribute("data-sact");
+        const why = reasons[act];
+        b.disabled = !!why;
+        b.title = why || "";
+        b.setAttribute("aria-pressed", state.sact === act ? "true" : "false");
+      });
+      if (state.sact) {
+        const why = reasons[state.sact];
+        $("sact-note").textContent = why || {
+          faucet: "The faucet mints test dollars to your address. At most 1000.000000 WUSD per call, no cooldown, no permission.",
+          deposit: "Deposit moves WUSD from your balance into the pool and mints shares at the current price.",
+          withdraw: "Withdraw burns shares and pays their WUSD value. Open even while the feed is frozen.",
+        }[state.sact];
+        if (why) $("sform-area").hidden = true;
+        else $("sform-area").hidden = false;
+        $("all-shares-btn").hidden = state.sact !== "withdraw" || !connected || !s || s.myShares <= 0;
+        if (!$("sform-area").hidden) refreshSConfirm();
+      } else {
+        // M8.6 live-session fix (owner catch): same as borrower lane — a
+        // disabled saver button's refusal must be visible, not hover-only.
+        const firstWhy = ["withdraw", "faucet", "deposit"].map((a) => reasons[a]).find(Boolean);
+        if (firstWhy) $("sact-note").textContent = firstWhy;
+      }
+    }
+    function sAmtMicro() {
+      const raw = $("samt").value.trim();
+      if (!raw) return null;
+      const n = Number(raw);
+      if (!isFinite(n) || n <= 0) return null;
+      return Math.round(n * 1e6);
+    }
+    function refreshSConfirm() {
+      const act = state.sact;
+      const s = sv();
+      if (!act || !s) return;
+      const amt = state.allShares ? Number(amountForWithdraw(BigInt(s.myShares), BigInt(s.totalShares), BigInt(s.suppliedMicro))) : sAmtMicro();
+      $("samt").disabled = state.allShares;
+      $("all-shares-btn").textContent = state.allShares ? "Using every share you hold (" + s.myShares + " shares)" : "Use every share I hold";
+      $("srow-mint").hidden = act !== "faucet";
+      $("srow-exist").hidden = act !== "faucet";
+      $("srow-dep").hidden = act !== "deposit";
+      $("srow-shares").hidden = act !== "deposit";
+      $("srow-burn").hidden = act !== "withdraw";
+      $("srow-pays").hidden = act !== "withdraw";
+      $("srow-after").hidden = act === "faucet";
+      let refuse = null;
+      if (amt == null) refuse = "Enter an amount above zero.";
+      if (act === "faucet") {
+        $("sc-mint").textContent = amt == null ? "—" : fmt(amt) + " WUSD";
+        $("sc-exist").textContent = fmt((state.bank && state.bank.pool.existenceMicro != null ? state.bank.pool.existenceMicro : 0) + (amt || 0)) + " WUSD";
+        if (amt != null && BigInt(amt) > MAX_AMOUNT_MICRO) refuse = "Faucet refused: it mints at most 1000.000000 WUSD per call. Ask for less, or ask again after the first mint.";
+      } else if (act === "deposit") {
+        const shares = amt == null ? null : Number(sharesForDeposit(BigInt(amt), BigInt(s.totalShares), BigInt(s.suppliedMicro)));
+        $("sc-dep").textContent = amt == null ? "—" : fmt(amt) + " WUSD";
+        $("sc-shares").textContent = shares == null ? "—" : shares + " shares";
+        $("sc-after").textContent = (s.myShares + (shares || 0)) + " shares ≈ " + fmt(s.mySavingsMicro + (amt || 0)) + " WUSD";
+        if (amt != null && amt > s.myWusdMicro) refuse = "Deposit refused: you hold " + fmt(s.myWusdMicro) + " WUSD. The faucet mints test dollars if you need them.";
+        if (amt != null && shares === 0) refuse = "Deposit refused: too small to mint even one share at the current share price.";
+      } else {
+        const shares = state.allShares ? s.myShares : (amt == null ? null : Number(sharesForAmount(BigInt(amt), BigInt(s.totalShares), BigInt(s.suppliedMicro))));
+        const pays = shares == null ? null : Number(amountForWithdraw(BigInt(shares), BigInt(s.totalShares), BigInt(s.suppliedMicro)));
+        $("sc-burn").textContent = shares == null ? "—" : shares + " shares";
+        $("sc-pays").textContent = pays == null ? "—" : fmt(pays) + " WUSD" + (amt != null && !state.allShares && pays < amt ? " (rounding dust stays in the pool)" : "");
+        $("sc-after").textContent = shares == null ? "—" : (s.myShares - shares) + " shares ≈ " + fmt(Math.max(0, s.mySavingsMicro - (pays || 0))) + " WUSD";
+        if (shares != null && shares > s.myShares) refuse = "Withdraw refused: you hold " + s.myShares + " shares.";
+        if (shares != null && pays === 0) refuse = "Withdraw refused: those shares redeem for nothing. Dust stays in the pool for the remaining savers.";
+        if (pays != null && pays > s.cashMicro) refuse = "Withdraw refused: the pool holds " + fmt(s.cashMicro) + " WUSD of liquidity right now. Withdraw less, or wait for repayments.";
+      }
+      const rl = $("srefuse-line");
+      rl.hidden = !refuse;
+      rl.textContent = refuse || "";
+      $("ssign-btn").disabled = !!refuse || !state.wallet;
+    }
+    document.querySelectorAll(".sact").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.sact = b.getAttribute("data-sact");
+        state.allShares = false;
+        $("samt").value = "";
+        $("stx-msg").innerHTML = "";
+        render();
+        $("samt").focus();
+      });
+    });
+    $("samt").addEventListener("input", () => { state.allShares = false; refreshSConfirm(); });
+    $("all-shares-btn").addEventListener("click", () => {
+      state.allShares = !state.allShares;
+      if (state.allShares) {
+        const s = sv();
+        if (s) $("samt").value = fmt(Number(amountForWithdraw(BigInt(s.myShares), BigInt(s.totalShares), BigInt(s.suppliedMicro))));
+      } else $("samt").value = "";
+      refreshSConfirm();
+    });
+    $("ssign-btn").addEventListener("click", async () => {
+      const w = state.wallet;
+      const s = sv();
+      if (!w || !state.sact || !s) return;
+      const act = state.sact;
+      const amt = state.allShares ? Number(amountForWithdraw(BigInt(s.myShares), BigInt(s.totalShares), BigInt(s.suppliedMicro))) : sAmtMicro();
+      if (amt == null) return;
+      let func, args;
+      if (act === "faucet") { func = "Faucet"; args = [String(amt)]; }
+      else if (act === "deposit") { func = "Deposit"; args = [String(amt)]; }
+      else {
+        const shares = state.allShares ? s.myShares : Number(sharesForAmount(BigInt(amt), BigInt(s.totalShares), BigInt(s.suppliedMicro)));
+        func = "Withdraw"; args = [String(shares)];
+      }
+      const btn = $("ssign-btn");
+      btn.disabled = true;
+      const old = btn.textContent;
+      btn.textContent = "Adena is asking…";
+      const res = await sendCall(w.address, func, args, "");
+      btn.textContent = old;
+      const box = $("stx-msg");
+      if (res && res.code === 0 && res.status === "success" && res.data) {
+        const h = String(res.data.hash || "");
+        const tx = '<code class="txhash">' + h + '</code><button type="button" class="txcheck" data-hash="' + h + '">Check on chain</button><span class="txcheck-out" aria-live="polite"></span>';
+        const text = {
+          faucet: "Minted " + fmt(amt) + " WUSD to your address at block " + res.data.height + ". Transaction " + tx,
+          deposit: "Deposited " + fmt(amt) + " WUSD at block " + res.data.height + ". Transaction " + tx + " Your shares rise with the pool.",
+          withdraw: "Withdrawal signed at block " + res.data.height + ". Transaction " + tx + " The chain burned your shares and paid the dollars.",
+        }[act];
+        box.innerHTML = '<p class="msg ok">' + text + "</p>";
+        setTimeout(poll, 7000);
+      } else {
+        const why = res && res.message ? res.message : "unknown reason";
+        box.innerHTML = '<p class="msg bad">' + act.charAt(0).toUpperCase() + act.slice(1) + " refused: " + why + " Nothing changed.</p>";
+      }
+      render();
+    });
+
+    // ---- live reads ----
+    async function poll() {
+      try {
+        const [oText, bText] = await Promise.all([qrender(ORACLE_RENDER_PATH), qrender(BANK_RENDER_PATH)]);
+        state.oracle = parseOracleDashboard(oText);
+        state.bank = parseBankRender(bText);
+        if (state.wallet) {
+          try {
+            state.saver = await readSaverState(state.wallet.address);
+          } catch (e) {
+            state.saver = null;
+            $("s-note").textContent = "Savings read failed: " + String((e && e.message) || e);
+          }
+        }
+        render();
+        // Footer status (M8.8 fix, owner-approved): before this the
+        // shared footer sat at "Reading Onyx…" forever on pages other than home.
+        const foot = document.getElementById("foot-status");
+        if (foot) foot.textContent = "Onyx · oracle height " + (state.oracle ? state.oracle.chainHeight : "—") + " · bank height " + (state.bank ? state.bank.chainHeight : "—") + " · checked " + new Date().toLocaleTimeString();
+      } catch (e) {
+        $("act-note").textContent = "Cannot read Onyx right now: " + String((e && e.message) || e);
+      }
+    }
+    poll();
+    window.setInterval(poll, 12000);
+
+    // reveals
+    const io = new IntersectionObserver((es) => {
+      for (const en of es) if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  </script>
+</BaseLayout>

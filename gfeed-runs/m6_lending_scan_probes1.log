@@ -1,0 +1,47 @@
+date: 2026-11-30 12:29:35 +0100
+=== 1. ale_lend (tavern-finance) - tx-exports says submitted to onyx ===
+height: 0
+data: ale_lend.gno
+ale_lend_test.gno
+--- qrender ale_lend (first 25 lines) ---
+height: 0
+data: # AleLend
+
+Lending pool: supply GNOT, borrow GNOT against ALE. Testnet play money only.
+
+Supplied: 116000000 ugnot · Borrowed: 100000 ugnot · Reserve: 0 ugnot · Cash: 115900000 ugnot
+ALE price: 100000 ugnot per ALE · Collateral factor: 50%
+
+## Use it
+
+- `Supply(amount)` with `-send <amount>ugnot` · `Withdraw(shares)`
+- `AddCollateral(amount)` (approve ALE first) · `RemoveCollateral(amount)`
+- `Borrow(amount)` · `Repay(amount)` with `-send <amount>ugnot`
+- Liquidation is deferred to v2; health factors are shown live.
+
+
+=== 2. clearcast/oracle - GPAS 'passed' 2026-11-30 04:39Z ===
+height: 0
+data: # Clearcast Oracle
+
+Multi-attester price feeds, aggregated by median with an outlier band (see p/clearcast/feed).
+
+| symbol | price (1e8 fixed-point) | submitters | timestamp |
+|---|---|---|---|
+| GNOT/USD | 5000000 | 1 | 1796013710 |
+
+## Attesters
+
+| address |
+|---|
+| `g14ypwxsv5m6q72a4jsyw6zf3wd6fe4pj0r3l86t` |
+
+
+=== 3. control: our own oracle/v1 must answer ===
+height: 0
+data: admin.gno
+
+=== 4. tx-exports tree retry (branch main, lending filter) ===
+curl: (92) HTTP/2 stream 1 was not closed cleanly: CANCEL (err 8)
+(empty = no lending-named package submitted to onyx besides what section 1 covers)
+LEND_SCAN_PROBES_DONE

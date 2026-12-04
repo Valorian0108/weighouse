@@ -1,0 +1,246 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="weighhouse · GNOT/USD oracle and WUSD bank" current="home">
+  <!-- HOME REBUILD (O46, owner chose comp C "the weigh house" 2026-12-03).
+       Ground is the global nav navy so the page reads as one surface. Stamped
+       components kept: global buttons, freeze banner, footer, error panel.
+       The scale beam tips and settles once on load; reduced motion rests it.
+       All figures are live reads from Onyx; the proof block is a real receipt. -->
+  <style>
+    .wh { background:var(--navy); color:var(--ink-on-green); min-height:100vh; }
+    .wh .wrap { max-width:1120px; margin:0 auto; padding:0 clamp(20px, 5vw, 44px); }
+    .wh .k { font-size:13px; font-weight:700; color:var(--canvas-3); }
+    .wh h2 { font-family:var(--font-display); font-weight:800; font-size:clamp(26px, 3.4vw, 40px); letter-spacing:-.015em; margin-top:10px; max-width:22ch; color:var(--ink-on-green); }
+
+    /* hero: the weighing */
+    .hero { padding:clamp(40px, 8vh, 84px) 0 clamp(56px, 9vh, 96px); text-align:center; }
+    .hero h1 { font-family:var(--font-display); font-weight:800; letter-spacing:-.025em; font-size:clamp(40px, 6.4vw, 84px); line-height:1.02; max-width:16ch; margin:0 auto; color:var(--ink-on-green); }
+    .hero h1 .settled { color:var(--canvas-3); }
+    .hero .under { margin:22px auto 0; max-width:56ch; color:var(--green-78); font-size:17px; }
+
+    .scale { margin:52px auto 0; max-width:760px; }
+    .beam-zone { position:relative; height:52px; }
+    .beam { position:absolute; left:5%; right:5%; top:24px; height:4px; background:linear-gradient(90deg, rgba(246,243,236,.35), rgba(246,243,236,.6), rgba(246,243,236,.35)); border-radius:2px; transform-origin:50% 50%; animation:settle 2.2s cubic-bezier(.3,1.4,.4,1) .3s both; }
+    @keyframes settle { 0% { transform:rotate(-4deg); } 55% { transform:rotate(1.4deg); } 100% { transform:rotate(0deg); } }
+    .fulcrum { position:absolute; left:50%; top:19px; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:var(--orange); box-shadow:0 0 0 6px rgba(238,117,64,.18); }
+    .cord-l, .cord-r { position:absolute; top:28px; height:24px; width:1px; background:rgba(246,243,236,.3); }
+    .cord-l { left:27.5%; } .cord-r { left:72.5%; }
+    .pans { display:flex; justify-content:space-between; gap:18px; }
+    .pan { flex:1; max-width:340px; }
+    .pan-median { margin:0 auto; }
+    .dish { border:1px solid rgba(246,243,236,.14); border-top:2px solid rgba(246,243,236,.4); border-radius:0 0 14px 14px; padding:16px 18px; background:rgba(246,243,236,.05); }
+    .dish .lbl { font-size:12px; font-weight:700; color:var(--green-60); }
+    .dish .big { font-family:var(--font-display); font-weight:800; font-size:clamp(30px, 4vw, 44px); letter-spacing:-.015em; font-variant-numeric:tabular-nums; margin-top:2px; color:var(--ink-on-green); }
+    .dish ul { list-style:none; margin-top:2px; font-variant-numeric:tabular-nums; font-size:14.5px; }
+    /* the li rows are injected at runtime from chain data, so they carry no
+       Astro scope attribute: these four selectors must stay global */
+    :global(.dish ul li) { display:flex; align-items:baseline; gap:10px; padding:5px 0; border-bottom:1px solid rgba(246,243,236,.14); }
+    :global(.dish ul li:last-child) { border-bottom:0; }
+    :global(.dish ul li span) { color:var(--green-60); }
+    :global(.dish ul li b) { margin-left:auto; font-weight:600; color:var(--ink-on-green); }
+    :global(.dish ul li i) { font-style:normal; font-size:11px; font-weight:700; color:var(--canvas-3); }
+    :global(.dish ul li i.stale) { color:var(--orange); }
+    .hero .cta { margin-top:46px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+    .hero .stamp { margin-top:20px; font-size:12.5px; color:var(--green-60); font-variant-numeric:tabular-nums; }
+
+    section.blk { padding:clamp(64px, 10vh, 104px) 0; border-top:1px solid rgba(246,243,236,.14); }
+    section.blk .body { margin-top:16px; max-width:62ch; color:var(--green-78); }
+    section.blk .body b { color:var(--ink-on-green); font-variant-numeric:tabular-nums; }
+
+    .steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; margin-top:40px; }
+    .step { border:1px solid rgba(246,243,236,.14); border-radius:10px; padding:22px; background:rgba(246,243,236,.05); }
+    .step .no { font-family:var(--font-display); font-weight:800; font-size:13px; color:var(--orange); }
+    .step h3 { font-family:var(--font-display); font-weight:800; font-size:18px; margin-top:8px; color:var(--ink-on-green); }
+    .step p { margin-top:8px; font-size:14.5px; color:var(--green-78); }
+
+    .laws { margin-top:40px; display:grid; grid-template-columns:repeat(2, 1fr); gap:1px; background:rgba(246,243,236,.14); border:1px solid rgba(246,243,236,.14); border-radius:10px; overflow:hidden; }
+    .laws div { background:var(--navy); padding:22px 24px; }
+    .laws b { font-family:var(--font-display); font-weight:800; font-size:26px; font-variant-numeric:tabular-nums; color:var(--ink-on-green); display:block; }
+    .laws p { margin-top:6px; font-size:14.5px; color:var(--green-78); max-width:44ch; }
+
+    .proof { border-left:3px solid var(--canvas-3); padding:6px 0 6px 22px; margin-top:40px; max-width:78ch; color:var(--green-78); }
+    .proof code { display:inline-block; margin-top:8px; font-size:12.5px; color:var(--canvas-3); word-break:break-all; }
+
+    /* error panel keeps the global .panel look but on navy */
+    .wh .panel.err { margin-top:22px; }
+
+    @media (prefers-reduced-motion: reduce) { .beam { animation:none; } }
+    @media (max-width: 860px) {
+      .steps, .laws { grid-template-columns:1fr; }
+      .pans { flex-direction:column; align-items:center; }
+      .pan { max-width:420px; width:100%; }
+      .beam-zone { display:none; }
+    }
+  </style>
+
+  <div class="wh">
+    <div class="wrap">
+      <header class="hero" data-qa-container="hero">
+        <!-- COPY-PROPOSAL (ratified by owner 2026-12-04): comp C home copy -->
+        <h1>Every price here is <span class="settled">weighed in public</span></h1>
+        <p class="under">For eight hundred years the weigh house was where a city checked what things truly weighed, in the open, where anyone could watch. This one checks GNOT against the dollar, on gno.land, every block.</p>
+
+        <div class="scale" aria-label="Three feeder prices balanced into one median">
+          <div class="beam-zone" aria-hidden="true">
+            <div class="fulcrum"></div>
+            <div class="beam"></div>
+            <div class="cord-l"></div>
+            <div class="cord-r"></div>
+          </div>
+          <div class="pans">
+            <div class="pan">
+              <div class="dish">
+                <div class="lbl">Three feeders publish</div>
+                <ul id="src-rows"></ul>
+              </div>
+            </div>
+            <div class="pan pan-median">
+              <div class="dish">
+                <div class="lbl">One median answers</div>
+                <div class="big" id="hero-median" data-qa-text="feed-price"><span class="sk">$0.000000</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta">
+          <a class="btn btn-primary" href="/bank/">Open the bank</a>
+          <a class="btn btn-ghost" href="#law">Read the law</a>
+        </div>
+        <p class="stamp" id="hero-stamp">Reading Onyx…</p>
+      </header>
+    </div>
+
+    <section class="blk" id="bank">
+      <div class="wrap">
+        <span class="k">The bank</span>
+        <h2>WUSD, lent against the weighed number</h2>
+        <p class="body">Deposit WUSD and earn 90% of what borrowers pay, or post GNOT collateral and draw against it. One pool, live on chain: <b id="w-supplied">—</b> WUSD supplied, <b id="w-borrowed">—</b> out the door, <b id="w-collateral">—</b> GNOT held as collateral, borrow APR now <b id="w-apr">—</b>. Your wallet signs every action. The site cannot move a micro.</p>
+        <div class="steps">
+          <div class="step"><span class="no">SAVERS</span><h3>Deposit, earn, leave anytime</h3><p>The rate is law: 10% APR when the pool sits idle, up to 100% when every dollar is lent. Withdraw returns principal plus your share of interest, to the micro.</p></div>
+          <div class="step"><span class="no">BORROWERS</span><h3>Post GNOT, draw up to 70%</h3><p>Collateral is valued at the live median, never at a guess. Repay any time. The debt you owe is exact, floors and all, and the chain shows it to everyone.</p></div>
+          <div class="step"><span class="no">WATCHERS</span><h3>Any vault, seen by all</h3><p>Every vault publishes its collateral, debt and health factor each block. A vault past 75% is repaired by whoever gets there first, owner included.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="law">
+      <div class="wrap">
+        <span class="k">The law</span>
+        <h2>Four numbers, compiled in, no admin override</h2>
+        <div class="laws">
+          <div><b>70% / 75%</b><p>Borrow to 70% of collateral value; at 75% the vault turns liquidatable. The gap between them is the warning band.</p></div>
+          <div><b>50%</b><p>Close factor. One liquidation repays at most half the debt, so no one can unwind a position in a single swing.</p></div>
+          <div><b>110%</b><p>Seizure value. The liquidator takes collateral worth the repayment plus a tenth. That tenth pays the watchers.</p></div>
+          <div><b>300 blocks</b><p>Staleness. Past it the oracle refuses, and Borrow, RemoveCollateral and Liquidate stop cold until fresh prices return.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="proof">
+      <div class="wrap">
+        <span class="k">The proof</span>
+        <h2>It has already run, on the live testnet</h2>
+        <p class="body">On 2026-12-03 the median was deliberately crashed 9.5%, inside the deviation guard, on Onyx. A vault fell to health factor 0.97 and turned red on the Watcher. Its own owner liquidated it, because the contract never asks who swings the hammer.</p>
+        <div class="proof">
+          Repaid 0.059998 WUSD. Seized 1.691711 GNOT. Vault green again in one transaction.<br />
+          <code class="txhash">TvdTHtqbdEK51p9T3GHtm9jROLxl8rxEmAAipQGsAl4=</code><button type="button" class="txcheck" data-hash="TvdTHtqbdEK51p9T3GHtm9jROLxl8rxEmAAipQGsAl4=">Check on chain</button><span class="txcheck-out" aria-live="polite"></span> · height 1599754 · onyx-1
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap" style="padding-bottom:56px">
+      <!-- Error state (DESIGN §6): plain reason + retry, never a silent void -->
+      <div class="panel err" id="net-error" hidden>
+        <h3>Cannot read Onyx</h3>
+        <p class="fine" id="net-error-reason"></p>
+        <p style="margin-top:14px"><button class="btn btn-primary" id="retry-btn" type="button">Try again</button></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Home live reads: browser straight to Onyx (ledger O33, no relay ever).
+    // Parsers are the exact modules proven by qa/crosscheck_*.py against fixtures.
+    import { qrender, parseOracleDashboard, parseBankRender, ORACLE_RENDER_PATH, BANK_RENDER_PATH } from "../lib/onyx.js";
+    import { wireTxChecks } from "../lib/txcheck.js";
+    wireTxChecks();
+
+    const $ = (id) => document.getElementById(id);
+    const micro = (v) => (v == null ? "—" : (v / 1e6).toFixed(6));
+
+    function setText(id, text) {
+      const el = $(id);
+      if (!el || el.textContent === text) return;
+      el.textContent = text;
+      el.classList.remove("sk");
+    }
+    function setHTML(id, html) {
+      const el = $(id);
+      if (!el || el.innerHTML === html) return;
+      el.innerHTML = html;
+    }
+
+    let lastOracle = null, lastBank = null;
+
+    function renderOracle(o) {
+      lastOracle = o;
+      const priceTxt = o.medianUsd ? "$" + o.medianUsd : "$ —";
+      const hp = $("hero-median");
+      if (hp && hp.querySelector(".sk")) hp.innerHTML = "";
+      setText("hero-median", priceTxt);
+
+      const rows = o.sources.map((s) =>
+        "<li><span>" + s.source + "</span><b>$" + s.price + "</b><i class=\"" +
+        (s.status === "FRESH" ? "fresh" : "stale") + "\">" + s.status + "</i></li>").join("");
+      setHTML("src-rows", rows);
+
+      const freshN = o.sources.filter((s) => s.status === "FRESH").length;
+      setText("hero-stamp", (o.getPriceStatus || "UNKNOWN") + " · " + freshN +
+        " of 3 fresh · published at height " + o.publishedAtHeight +
+        " on onyx-1 · refuses below quorum 2");
+    }
+
+    function renderBank(b) {
+      lastBank = b;
+      const banner = $("freeze-banner");
+      if (banner) {
+        if (b.feedFrozen) {
+          if (banner.hidden) { banner.hidden = false; banner.classList.remove("show"); void banner.offsetWidth; banner.classList.add("show"); }
+          setText("freeze-reason", b.feedStatusText ? "(" + b.feedStatusText + ")" : "");
+        } else {
+          banner.hidden = true;
+          banner.classList.remove("show");
+        }
+      }
+      setText("w-supplied", micro(b.pool.suppliedMicro));
+      setText("w-borrowed", micro(b.pool.borrowedMicro));
+      setText("w-collateral", micro(b.pool.collateralMicroGnot));
+      setText("w-apr", b.borrowAprPct || "—");
+    }
+
+    let busy = false;
+    async function poll() {
+      if (busy) return;
+      busy = true;
+      const errEl = $("net-error");
+      try {
+        const [oText, bText] = await Promise.all([qrender(ORACLE_RENDER_PATH), qrender(BANK_RENDER_PATH)]);
+        renderOracle(parseOracleDashboard(oText));
+        renderBank(parseBankRender(bText));
+        if (errEl) errEl.hidden = true;
+        const t = new Date().toLocaleTimeString();
+        setText("foot-status", "Onyx · oracle height " + (lastOracle ? lastOracle.chainHeight : "—") + " · bank height " + (lastBank ? lastBank.chainHeight : "—") + " · checked " + t);
+      } catch (e) {
+        if (errEl) { errEl.hidden = false; setText("net-error-reason", String((e && e.message) || e)); }
+      } finally {
+        busy = false;
+      }
+    }
+    poll();
+    window.setInterval(poll, 12000);
+    $("retry-btn")?.addEventListener("click", poll);
+  </script>
+</BaseLayout>

@@ -1,0 +1,31 @@
+== stopping run2 pid 33629 ==
+2026-11-28 07:50:51 +0100
+run2 stopped
+
+== run2 final log lines ==
+feeder: 2026/11/28 07:49:32 cycle 42 (HEALTHY, 32.347s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken $0.041070 HEIGHT:     1469558 | coingecko $0.041007 HEIGHT:     1469559
+feeder: 2026/11/28 07:50:51 cycle 43 (BELOW-QUORUM, 18.221s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": terminated signal received (after 2 attempts)) | kraken 41370 SUBMIT-ERR(kraken: gnokey failed: context canceled (output: )) | coingecko 41916 SUBMIT-ERR(coingecko: gnokey failed: context canceled (output: ))
+feeder: 2026/11/28 07:50:51 shutdown signal received; exiting
+run2 totals: cycles=43 HEALTHY=42 BELOW-QUORUM=1 ALERT=0
+feeder: 2026/11/28 07:50:51 shutdown signal received; exiting
+
+== final balances ==
+kucoin     data: "98066305ugnot"
+kraken     data: "17518750ugnot"
+coingecko  data: "17576235ugnot"
+alice      data: "44050765ugnot"
+demo-bob   data: "937529ugnot"
+
+== final oracle render (should still be ANSWERING right after stop) ==
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 1469584
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+## GNOT
+
+published median: $0.047744  (47744 raw)
+  published at height 1469425, 159 ago, from 2 source(s)
+GetPrice status:  ANSWERING

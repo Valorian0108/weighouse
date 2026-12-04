@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Waag — palette mocks A / B / C</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .tag { padding:10px 24px; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+         background:#1c1c1c; color:#fcfbf8; position:sticky; top:0; z-index:5; }
+  .tag b { color:#ee7540; }
+  .page { min-height:92vh; padding:56px 7vw 40px; position:relative; overflow:hidden; }
+  .eyebrow { font-size:12px; letter-spacing:.18em; text-transform:uppercase; opacity:.62; margin-bottom:14px; }
+  .price { font-size:clamp(56px,9vw,104px); font-weight:650; letter-spacing:-.03em; line-height:1; }
+  .chip { display:inline-block; margin-top:18px; padding:8px 18px; border-radius:9999px; font-size:13px; font-weight:600; letter-spacing:.06em; }
+  .sub { margin-top:14px; font-size:15px; opacity:.66; }
+  .cards { display:flex; gap:28px; flex-wrap:wrap; margin-top:52px; }
+  .card { padding:28px 30px; min-width:270px; flex:1; max-width:420px; position:relative; }
+  .card h3 { font-size:13px; letter-spacing:.14em; text-transform:uppercase; opacity:.6; font-weight:600; margin-bottom:18px; }
+  .row { display:flex; justify-content:space-between; font-size:16px; padding:7px 0; }
+  .row b { font-weight:600; }
+  .actions { margin-top:44px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn { padding:14px 30px; border-radius:9999px; font-size:15px; font-weight:600; border:0; cursor:pointer; }
+  .btn.ghost { background:transparent; border:1px solid currentColor; opacity:.75; }
+  footer { margin-top:64px; font-size:13px; opacity:.55; letter-spacing:.04em; }
+  .badge { position:absolute; top:26px; right:7vw; font-size:12px; letter-spacing:.12em; padding:7px 16px; border-radius:9999px; font-weight:600; }
+  .wm { position:absolute; top:24px; left:7vw; font-weight:700; letter-spacing:.22em; font-size:14px; }
+  .note { font-size:12px; opacity:.5; margin-top:10px; }
+
+  /* ---------- OPTION A : lovable paper + sight accents ---------- */
+  .optA .page { background:#f7f4ed; color:#1c1c1c; }
+  .optA .chip { background:rgba(47,107,95,.14); color:#2f6b5f; }
+  .optA .card { background:#fcfbf8; border:1px solid #eceae4; border-radius:20px;
+                box-shadow:rgba(0,0,0,.05) 0 1px 2px, rgba(28,28,28,.06) 0 8px 28px; }
+  .optA .card::before { content:""; position:absolute; inset:10px -10px -10px 10px; border:1px solid #eceae4;
+                border-radius:20px; z-index:-1; }
+  .optA .btn.primary { background:#ee7540; color:#fcfbf8; box-shadow:rgba(255,255,255,.2) 0 .5px 0 inset, rgba(0,0,0,.2) 0 0 0 .5px inset; }
+  .optA .btn.alt { background:#2f6b5f; color:#fcfbf8; }
+  .optA .badge { background:rgba(28,28,28,.05); color:rgba(28,28,28,.7); }
+  .optA .hf { color:#2f6b5f; font-weight:700; }
+
+  /* ---------- OPTION B : sight-banking full palette ---------- */
+  .optB .page { background:linear-gradient(150deg,#2e6e63 0%,#417f70 55%,#5aa387 100%); color:#f6f3ec; }
+  .optB .blob { position:absolute; width:46vw; height:46vw; left:-12vw; bottom:-18vw; background:#ee7540;
+                border-radius:38% 62% 55% 45% / 45% 40% 60% 55%; opacity:.92; }
+  .optB .chip { background:rgba(246,243,236,.16); color:#eaffe9; }
+  .optB .card { background:#f8f6f1; color:#1c2440; border-radius:26px; box-shadow:0 18px 44px rgba(10,40,34,.28); }
+  .optB .card::before { none; }
+  .optB .btn.primary { background:#ee7540; color:#fff; border-radius:16px; }
+  .optB .btn.alt { background:#1c2440; color:#f8f6f1; border-radius:16px; }
+  .optB .badge { background:rgba(246,243,236,.16); color:#f6f3ec; }
+  .optB .hf { color:#2f6b5f; font-weight:700; }
+  .optB .row { border-bottom:1px solid rgba(28,36,64,.08); }
+
+  /* ---------- OPTION C : lovable monochrome + one accent ---------- */
+  .optC .page { background:#f7f4ed; color:#1c1c1c; }
+  .optC .chip { background:rgba(47,107,95,.12); color:#2f6b5f; }
+  .optC .card { background:transparent; border:1px solid rgba(28,28,28,.16); border-radius:18px; }
+  .optC .btn.primary { background:#1c1c1c; color:#fcfbf8; }
+  .optC .btn.alt { background:#2f6b5f; color:#fcfbf8; }
+  .optC .badge { background:rgba(28,28,28,.05); color:rgba(28,28,28,.7); }
+  .optC .hf { color:#2f6b5f; font-weight:700; }
+</style>
+</head>
+<body>
+
+<!-- ============ OPTION A ============ -->
+<div class="tag">Option <b>A</b> — lovable paper (cream canvas, charcoal ink, pills, soft shadows) + sight-banking's green &amp; orange as the two accents · assistant recommendation</div>
+<section class="optA"><div class="page">
+  <div class="wm">THE WAAG</div><div class="badge">ONYX TESTNET</div>
+  <div class="eyebrow">GNOT / USD · median of 3 sources</div>
+  <div class="price">$0.045759</div>
+  <div class="chip">ANSWERING · 3/3 FRESH</div>
+  <p class="sub">kucoin $0.045759 · kraken $0.045930 · coingecko $0.045759 — staleness 300 blocks, quorum 2</p>
+  <div class="cards">
+    <div class="card"><h3>The Bank · pool</h3>
+      <div class="row"><span>Total supplied</span><b>1,000.00 WUSD</b></div>
+      <div class="row"><span>Borrow APR</span><b>10.0%</b></div>
+      <div class="row"><span>Utilization</span><b>0%</b></div>
+    </div>
+    <div class="card"><h3>My vault</h3>
+      <div class="row"><span>Collateral</span><b>5.794082 GNOT</b></div>
+      <div class="row"><span>Debt</span><b>0.148993 WUSD</b></div>
+      <div class="row"><span>Health factor</span><b class="hf">1.33 · OK</b></div>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn primary">Borrow</button>
+    <button class="btn alt">Repay</button>
+    <button class="btn ghost">Faucet</button>
+  </div>
+  <footer>We freeze before we lie. · fonts here are placeholders, final typeface self-hosted</footer>
+</div></section>
+
+<!-- ============ OPTION B ============ -->
+<div class="tag">Option <b>B</b> — sight-banking's full palette: pine-green gradient canvas, orange blob, off-white panels, navy ink · boldest</div>
+<section class="optB"><div class="page">
+  <div class="blob"></div>
+  <div class="wm">THE WAAG</div><div class="badge">ONYX TESTNET</div>
+  <div class="eyebrow">GNOT / USD · median of 3 sources</div>
+  <div class="price">$0.045759</div>
+  <div class="chip">ANSWERING · 3/3 FRESH</div>
+  <p class="sub">kucoin $0.045759 · kraken $0.045930 · coingecko $0.045759 — staleness 300 blocks, quorum 2</p>
+  <div class="cards">
+    <div class="card"><h3>The Bank · pool</h3>
+      <div class="row"><span>Total supplied</span><b>1,000.00 WUSD</b></div>
+      <div class="row"><span>Borrow APR</span><b>10.0%</b></div>
+      <div class="row"><span>Utilization</span><b>0%</b></div>
+    </div>
+    <div class="card"><h3>My vault</h3>
+      <div class="row"><span>Collateral</span><b>5.794082 GNOT</b></div>
+      <div class="row"><span>Debt</span><b>0.148993 WUSD</b></div>
+      <div class="row"><span>Health factor</span><b class="hf">1.33 · OK</b></div>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn primary">Borrow</button>
+    <button class="btn alt">Repay</button>
+  </div>
+  <footer>We freeze before we lie. · fonts here are placeholders, final typeface self-hosted</footer>
+</div></section>
+
+<!-- ============ OPTION C ============ -->
+<div class="tag">Option <b>C</b> — lovable monochrome paper, hairline cards, ONE accent (green shown; any single color swappable) · most restrained</div>
+<section class="optC"><div class="page">
+  <div class="wm">THE WAAG</div><div class="badge">ONYX TESTNET</div>
+  <div class="eyebrow">GNOT / USD · median of 3 sources</div>
+  <div class="price">$0.045759</div>
+  <div class="chip">ANSWERING · 3/3 FRESH</div>
+  <p class="sub">kucoin $0.045759 · kraken $0.045930 · coingecko $0.045759 — staleness 300 blocks, quorum 2</p>
+  <div class="cards">
+    <div class="card"><h3>The Bank · pool</h3>
+      <div class="row"><span>Total supplied</span><b>1,000.00 WUSD</b></div>
+      <div class="row"><span>Borrow APR</span><b>10.0%</b></div>
+      <div class="row"><span>Utilization</span><b>0%</b></div>
+    </div>
+    <div class="card"><h3>My vault</h3>
+      <div class="row"><span>Collateral</span><b>5.794082 GNOT</b></div>
+      <div class="row"><span>Debt</span><b>0.148993 WUSD</b></div>
+      <div class="row"><span>Health factor</span><b class="hf">1.33 · OK</b></div>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn primary">Borrow</button>
+    <button class="btn alt">Repay</button>
+  </div>
+  <footer>We freeze before we lie. · fonts here are placeholders, final typeface self-hosted</footer>
+</div></section>
+
+</body>
+</html>

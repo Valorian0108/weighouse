@@ -1,0 +1,276 @@
+/* The Waag app — global stylesheet.
+   Every value below derives from the STAMPED DNA (ledger O42):
+   design-refs/waag-dna/DESIGN.md (the PAPER) + MOTION.md (the LIFE).
+   A visual or motion choice not traceable to those files is a defect (O43).
+   Fonts: Manrope (display) + Figtree (body), self-hosted OFL files, zero CDN (O37). */
+
+@font-face { font-family:'Manrope'; src:url('/fonts/Manrope.ttf') format('truetype'); font-weight:200 800; font-display:block; }
+@font-face { font-family:'Figtree'; src:url('/fonts/Figtree.ttf') format('truetype'); font-weight:300 900; font-display:block; }
+
+:root {
+  /* DESIGN.md §1 color tokens */
+  --canvas-1:#2e6e63; --canvas-2:#417f70; --canvas-3:#5aa387;
+  --orange:#ee7540;
+  --panel:#f8f6f1;
+  --panel-edge:rgba(28,36,64,.08);
+  --ink:#1c2440;
+  --navy:#20304c;
+  --ink-on-green:#f6f3ec;
+  --ok:#2f6b5f;
+  --danger:#c0392b;
+  --ink-60:rgba(28,36,64,.6);
+  --ink-70:rgba(28,36,64,.7);
+  --green-60:rgba(246,243,236,.65);
+  --green-78:rgba(246,243,236,.78);
+  /* DESIGN.md §3 shapes */
+  --r-panel:22px; --r-card:18px; --r-tile:15px; --r-input:12px; --r-pill:9999px;
+  --shadow-panel:0 14px 34px rgba(10,40,34,.28);
+  --shadow-card:0 16px 40px rgba(10,40,34,.32);
+  --press-in:rgba(255,255,255,.2) 0 .5px 0 inset, rgba(0,0,0,.2) 0 0 0 .5px inset;
+  /* MOTION.md §3 tokens */
+  --ease-out:cubic-bezier(0.22,1,0.36,1);
+  --ease-loop:cubic-bezier(0.45,0,0.55,1);
+  --t-fast:150ms; --t-med:300ms; --t-slow:500ms;
+  --idle-t:7s; --marquee-t:35s;
+  --rise:14px; --float-d:6px;
+  /* DESIGN.md §2 type */
+  --font-display:'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-body:'Figtree', ui-sans-serif, system-ui, sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+[hidden] { display:none !important; }
+html { -webkit-text-size-adjust:100%; scroll-behavior:auto; /* MOTION law 1: native scroll, never hijacked */ }
+body {
+  font-family:var(--font-body); font-size:15px; line-height:1.6;
+  color:var(--ink-on-green); min-height:100vh;
+  background:linear-gradient(150deg, var(--canvas-1) 0%, var(--canvas-2) 55%, var(--canvas-3) 100%);
+  background-attachment:fixed;
+}
+:focus-visible { outline:2px solid var(--ink-on-green); outline-offset:2px; }
+.panel :focus-visible, .nav :focus-visible { outline-color:var(--ink-on-green); }
+main :focus-visible { outline-color:var(--ink-on-green); }
+.panel :focus-visible { outline-color:var(--ink); }
+
+.skip { position:absolute; left:-9999px; top:0; z-index:100; background:var(--navy); color:var(--ink-on-green); padding:12px 20px; border-radius:0 0 12px 0; font-weight:600; text-decoration:none; }
+.skip:focus { left:0; }
+
+.wrap { max-width:1180px; margin:0 auto; padding:0 clamp(16px,4vw,40px); }
+.sec { padding:52px 0; }
+
+/* ---- navbar (DESIGN §4) ---- */
+.nav { position:sticky; top:0; z-index:50; background:var(--navy); display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; padding:8px clamp(16px,4vw,40px); }
+.wordmark { font-family:var(--font-display); font-weight:800; letter-spacing:.01em; font-size:16px; color:var(--ink-on-green); padding:0 4px; }
+.wordmark i { font-style:normal; color:var(--orange); }
+.navlinks { display:flex; flex-wrap:wrap; gap:4px; margin-left:auto; }
+.navlinks a { display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:var(--r-pill); color:var(--ink-on-green); text-decoration:none; font-weight:600; font-size:14px; transition:background-color var(--t-fast) var(--ease-out); }
+.navlinks a:hover { background:rgba(238,117,64,.28); } /* MOTION: nav pills fill toward orange */
+.navlinks a[aria-current="page"] { background:var(--orange); color:var(--ink); font-weight:700; }
+.nav-connect { margin-left:8px; }
+
+/* ---- buttons (DESIGN §4; text on orange is ink-navy: contrast catch, see report) ---- */
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 22px; border-radius:var(--r-pill); font-family:var(--font-body); font-weight:700; font-size:14px; border:0; cursor:pointer; text-decoration:none; transition:transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out), filter var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out); }
+.btn-primary { background:var(--orange); color:var(--ink); box-shadow:var(--press-in); }
+.btn-primary:hover { filter:brightness(1.07); transform:translateY(-1px); box-shadow:var(--press-in), 0 6px 16px rgba(10,40,34,.3); }
+.btn-ghost { background:transparent; color:var(--ink-on-green); box-shadow:inset 0 0 0 1px rgba(246,243,236,.4); }
+.btn-ghost:hover { background:rgba(246,243,236,.12); transform:translateY(-1px); }
+.btn-navy { background:var(--ink); color:var(--ink-on-green); }
+.btn-navy:hover { filter:brightness(1.15); transform:translateY(-1px); }
+.btn[disabled] { opacity:.35; cursor:not-allowed; transform:none; } /* never silent: the refusal reason is printed in the note line under the action row (M8.6 owner catch), tooltip only backs it up */
+
+/* ---- feed status rail (redesign 2026-12-03: instrument line, not alarm bar;
+   MOTION state flip 250ms once, dot pulse rests under reduced motion) ---- */
+.rail { background:#16203a; color:var(--green-78); font-size:13px; line-height:1.5; padding:9px clamp(16px,4vw,40px); display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; border-top:1px solid rgba(238,117,64,.35); border-bottom:1px solid rgba(246,243,236,.08); }
+.rail-dot { width:8px; height:8px; border-radius:50%; background:var(--orange); flex:none; animation:rail-pulse 2.8s var(--ease-loop) infinite; }
+@keyframes rail-pulse { 0%,100% { box-shadow:0 0 0 0 rgba(238,117,64,.45); } 50% { box-shadow:0 0 0 6px rgba(238,117,64,0); } }
+.rail .rail-why { color:var(--orange); font-weight:700; font-variant-numeric:tabular-nums; }
+@keyframes banner-down { from { transform:translateY(-100%); opacity:0 } to { transform:translateY(0); opacity:1 } }
+.rail.show { animation:banner-down 250ms var(--ease-out); }
+
+.note-bar { background:var(--navy); color:#ffd9c4; font-size:13px; padding:10px clamp(16px,4vw,40px); border-top:1px solid rgba(246,243,236,.15); }
+
+/* ---- hero (DESIGN §3b: stacked pair, never clips) ---- */
+.hero { position:relative; overflow:hidden; padding:clamp(44px,6vw,76px) 0 60px; }
+.blob { position:absolute; width:420px; height:420px; left:-150px; bottom:-190px; background:var(--orange); border-radius:38% 62% 55% 45% / 45% 40% 60% 55%; opacity:.9; z-index:1; will-change:transform; }
+.hero-inner { position:relative; z-index:2; display:flex; gap:clamp(24px,4vw,48px); align-items:center; max-width:1180px; margin:0 auto; padding:0 clamp(16px,4vw,40px); }
+.hero-left { flex:1; min-width:0; }
+.eyebrow { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--green-60); font-weight:600; }
+/* line-height 1.0 is DNA law (DESIGN §2); the padding contains the display face's
+   ascender/descender ink inside the element box so the text-clip invariant stays honest */
+.price { font-family:var(--font-display); font-weight:700; font-size:clamp(56px,9vw,104px); letter-spacing:-.03em; line-height:1; padding:.22em 0 .2em; margin:0 0 4px; font-variant-numeric:tabular-nums; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { display:inline-flex; align-items:center; gap:8px; min-height:32px; padding:4px 16px; border-radius:var(--r-pill); font-size:12px; font-weight:700; letter-spacing:.06em; background:rgba(246,243,236,.16); color:var(--ink-on-green); }
+.chip .dot { width:8px; height:8px; border-radius:50%; background:currentColor; flex:none; }
+.chip.state-ok { color:#eaffe9; }     /* per approved hero mock: greenish off-white on canvas */
+.chip.state-frozen { color:#ffd9c4; } /* warm tint of the orange voice on canvas */
+.chip.state-liq { color:#ffb4ab; }    /* red voice on canvas: reserved for liquidatable */
+.hero-sub { margin-top:14px; font-size:15px; line-height:1.65; color:var(--green-78); max-width:560px; }
+
+.stage { position:relative; width:400px; height:375px; flex:0 1 400px; z-index:2; will-change:transform; } /* 375 = feed bottom 359 + 6 float + slack (O43 catch, owner clip fix) */
+.fcard { position:absolute; background:var(--panel); color:var(--ink); border-radius:var(--r-card); padding:16px 20px; box-shadow:var(--shadow-card); font-size:13px; }
+.fcard h5 { font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-60); font-weight:700; margin-bottom:8px; }
+.fcard .big { font-family:var(--font-display); font-size:24px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; padding:2px 0 6px; }
+.fcard .line { display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-top:1px solid var(--panel-edge); font-variant-numeric:tabular-nums; }
+.fcard .line span { color:var(--ink-70); }
+.fcard .ok { color:var(--ok); font-weight:700; }
+.fcard .bad { color:var(--danger); font-weight:700; }
+/* tilt lives INSIDE the float keyframes so the animation never cancels the rotation */
+@keyframes floatL { from { transform:rotate(-4deg) translateY(calc(-1 * var(--float-d))) } to { transform:rotate(-4deg) translateY(var(--float-d)) } }
+@keyframes floatR { from { transform:rotate(5deg) translateY(calc(-1 * var(--float-d))) } to { transform:rotate(5deg) translateY(var(--float-d)) } }
+.card-pool { left:120px; top:10px; width:230px; padding-bottom:30px; animation:floatR var(--idle-t) var(--ease-loop) infinite alternate; animation-delay:-3.5s; }
+/* feed top 188 = pool content bottom 174 at rest + 6 float + 8 slack: the front card
+   may cross the back card's padding band only, NEVER a number (owner clip rule, O40) */
+.card-feed { left:40px; top:188px; width:240px; animation:floatL var(--idle-t) var(--ease-loop) infinite alternate; }
+.fcard .frozen { color:var(--orange); font-weight:700; }
+
+@media (max-width:1100px) {
+  /* DESIGN §3b responsive rule (owner-caught defect, 2026-12-03): restack, NEVER clip */
+  .hero-inner { flex-direction:column; align-items:stretch; }
+  .stage { width:100%; max-width:420px; flex:none; margin:20px auto 0; }
+}
+@media (max-width:480px) {
+  .stage { height:380px; }
+  .card-pool { left:auto; right:8px; top:20px; width:min(230px,74%); }
+  .card-feed { left:8px; top:196px; width:min(240px,80%); }
+}
+
+/* ---- marquee (MOTION §2, content binding per O38) ---- */
+.marquee { overflow:hidden; border-top:1px solid rgba(246,243,236,.18); border-bottom:1px solid rgba(246,243,236,.18); background:rgba(28,36,64,.14); padding:13px 0; }
+.marquee-track { display:flex; width:max-content; animation:marq var(--marquee-t) linear infinite; }
+.marquee:hover .marquee-track { animation-play-state:paused; }
+@keyframes marq { from { transform:translateX(0) } to { transform:translateX(-50%) } }
+.mq-set { display:flex; align-items:center; gap:30px; padding-right:30px; }
+.mq-word { font-family:var(--font-display); font-weight:700; font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-on-green); display:inline-flex; align-items:center; gap:12px; white-space:nowrap; }
+.mq-tile { width:26px; height:26px; border-radius:8px; background:linear-gradient(150deg, var(--orange), #f59a63); display:inline-flex; align-items:center; justify-content:center; color:var(--ink); flex:none; }
+.mq-tile svg { width:14px; height:14px; }
+
+/* ---- panels, sections ---- */
+.panel { background:var(--panel); color:var(--ink); border-radius:var(--r-panel); padding:22px 26px; box-shadow:var(--shadow-panel); }
+.panel h3 { font-family:var(--font-display); font-size:16px; font-weight:700; letter-spacing:-.015em; margin-bottom:10px; }
+.p-eyebrow { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-60); font-weight:700; margin-bottom:6px; }
+.sec-eyebrow { margin-bottom:8px; }
+.sec-head { font-family:var(--font-display); font-size:clamp(26px,4vw,34px); font-weight:700; letter-spacing:-.02em; line-height:1.15; margin-bottom:6px; }
+.sec-sub { color:var(--green-78); font-size:14px; max-width:640px; margin-bottom:24px; }
+.fine { font-size:13px; line-height:1.6; color:var(--ink-70); margin-top:12px; }
+.tline { margin-top:14px; font-size:12px; color:var(--ink-60); font-variant-numeric:tabular-nums; }
+.panel.err { box-shadow:inset 0 0 0 1px rgba(192,57,43,.45), var(--shadow-panel); }
+.panel.err h3 { color:var(--danger); }
+
+.rows .line { display:flex; justify-content:space-between; gap:14px; padding:9px 2px; border-top:1px solid var(--panel-edge); font-size:14px; font-variant-numeric:tabular-nums; }
+.rows .line:first-of-type { border-top:0; }
+.rows .line span { color:var(--ink-70); }
+
+/* ---- tables (DESIGN §4) ---- */
+.table { width:100%; border-collapse:collapse; font-size:14px; }
+.table th { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-60); font-weight:700; text-align:left; padding:8px 10px; border-bottom:1px solid var(--panel-edge); }
+.table td { padding:10px; border-bottom:1px solid var(--panel-edge); font-variant-numeric:tabular-nums; }
+.table th.num, .table td.num { text-align:right; }
+@media (max-width:480px) {
+  /* phone: compact the feeder table so it never forces horizontal scroll (O43 catch #2) */
+  .table { font-size:12px; }
+  .table th { padding:6px 4px; letter-spacing:0; font-size:10px; }
+  .table td { padding:8px 4px; }
+  .st { padding:3px 7px; font-size:11px; }
+  .panel { padding:16px; }
+  /* phone: the watcher's five columns cannot fit 326px of panel; rows become
+     two-column cards instead (O43 catch: escaper SPAN.st at 390) */
+  #vault-table thead { display:none; }
+  #vault-rows tr { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; padding:10px 0; border-top:1px solid var(--panel-edge); }
+  #vault-rows tr:first-child { border-top:0; }
+  #vault-rows td { border:0; padding:2px 0; }
+  #vault-rows td:first-child { grid-column:1 / -1; font-weight:700; }
+  #vault-rows td.num { text-align:left; }
+}
+.table tbody tr { transition:background-color var(--t-fast) var(--ease-out); } /* MOTION: rows tint 4% ink */
+.table tbody tr:hover { background:rgba(28,36,64,.04); }
+.table tbody tr:last-child td { border-bottom:0; }
+.st { display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:12px; padding:4px 12px; border-radius:var(--r-pill); }
+.st.fresh { background:rgba(47,107,95,.16); color:var(--ok); }
+.st.stale { background:rgba(192,57,43,.14); color:var(--danger); }
+
+/* ---- utilization gauge ---- */
+.util { height:8px; border-radius:var(--r-pill); background:rgba(28,36,64,.1); overflow:hidden; margin-top:14px; }
+.util i { display:block; height:100%; width:0%; background:var(--ok); border-radius:var(--r-pill); transition:width var(--t-med) var(--ease-out); }
+.util-label { margin-top:8px; font-size:12px; color:var(--ink-60); font-variant-numeric:tabular-nums; }
+
+.pool-grid { display:grid; grid-template-columns:1.35fr 1fr; gap:22px; align-items:start; }
+@media (max-width:900px) { .pool-grid { grid-template-columns:1fr; } }
+#spark { width:100%; height:64px; display:block; }
+
+/* ---- footer (quiet; on canvas so green-60 carries the quiet, see report note) ---- */
+.foot { padding:44px 0 52px; color:var(--green-60); font-size:13px; }
+.foot-in { display:flex; flex-direction:column; gap:6px; }
+.foot a { color:var(--green-78); display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-decoration-color:rgba(246,243,236,.3); text-underline-offset:3px; transition:text-decoration-color var(--t-fast) var(--ease-out); }
+.foot a:hover { text-decoration-color:var(--orange); }
+/* M8.5 copy-pass catch: the 44px inline-flex link box glued the separator dot
+   to "Contract receipts" and the status line; give the dot air both sides. */
+.foot-in p > span[aria-hidden="true"] { margin:0 8px; }
+
+/* ---- loading skeleton (DESIGN §6: hairline rows, never spinners) ---- */
+.sk { position:relative; color:transparent !important; background:rgba(246,243,236,.16); border-radius:6px; min-width:6ch; display:inline-block; }
+.panel .sk, .fcard .sk { background:rgba(28,36,64,.08); }
+.sk * { visibility:hidden; }
+
+/* ---- number tick (MOTION §2: crossfade 200ms, 2px rise, no slot machines) ---- */
+@keyframes tick { from { opacity:.35; transform:translateY(2px) } to { opacity:1; transform:none } }
+.tick { animation:tick 200ms var(--ease-out); }
+
+/* ---- scroll reveal (MOTION §2: fade-and-rise once, 12-16px, 500ms, stagger 70ms) ---- */
+.reveal { opacity:0; transform:translateY(var(--rise)); transition:opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); transition-delay:calc(var(--d, 0) * 70ms); }
+.reveal.in { opacity:1; transform:none; }
+
+/* ---- MOTION law 5: reduced motion is a first-class citizen ---- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity:1; transform:none; transition:none; }
+  .marquee-track { animation:none; }
+  .card-feed, .card-pool { animation:none; transform:none; }
+  .card-pool { transform:rotate(5deg); }
+  .card-feed { transform:rotate(-4deg); }
+  .tick { animation:none; }
+  .rail.show { animation:none; }
+  .rail-dot { animation:none; }
+  .btn:hover { transform:none; }
+}
+
+/* ---- bank page: wallet strip, forms, confirmations, messages (DESIGN §4, copy specimen 4/5/6) ---- */
+.strip { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; padding:14px 20px; }
+.strip .p-eyebrow { margin:0; }
+.chip.onpanel { background:rgba(28,36,64,.08); color:var(--ink-70); }
+.btnrow { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.act[aria-pressed="true"] { background:var(--orange); color:var(--ink); }
+.field { margin-top:16px; max-width:320px; }
+.field label { display:block; margin-bottom:6px; }
+.field input { width:100%; padding:12px 14px; border-radius:var(--r-input); border:1px solid rgba(28,36,64,.25); background:rgba(255,255,255,.65); color:var(--ink); font:inherit; font-variant-numeric:tabular-nums; }
+.field input:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+.confirm { border:1px dashed rgba(28,36,64,.35); border-radius:14px; padding:16px 20px; margin-top:12px; font-size:14px; line-height:1.7; }
+.confirm .line { display:flex; justify-content:space-between; gap:14px; padding:4px 0; font-variant-numeric:tabular-nums; }
+.confirm .line span { color:var(--ink-70); }
+.msg { border-radius:14px; padding:14px 20px; font-size:14px; margin-top:12px; line-height:1.55; }
+.msg.ok { background:rgba(47,107,95,.12); box-shadow:inset 0 0 0 1px rgba(47,107,95,.4); color:var(--ok); }
+.msg.bad { background:rgba(192,57,43,.10); box-shadow:inset 0 0 0 1px rgba(192,57,43,.45); color:var(--danger); }
+
+/* ---- first-party chain check (owner-approved, 2026-12-03) ---- */
+.txhash { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px; word-break:break-all; }
+.txcheck { margin-left:8px; border:1px solid currentColor; background:none; color:inherit; font:inherit; font-size:12px; font-weight:700; padding:12px 16px; min-height:44px; border-radius:999px; cursor:pointer; }  /* 44px min: touch-44 invariant caught the 27px first cut */
+.txcheck:hover { filter:brightness(1.25); }
+.txcheck[disabled] { opacity:.5; cursor:wait; }
+.txcheck-out { display:block; margin-top:6px; font-size:12.5px; font-variant-numeric:tabular-nums; }
+.hf { height:8px; border-radius:var(--r-pill); background:rgba(28,36,64,.1); overflow:hidden; margin-top:14px; }
+.hf i { display:block; height:100%; width:0%; border-radius:var(--r-pill); transition:width var(--t-med) var(--ease-out), background-color var(--t-med) var(--ease-out); }
+.hf i.z-green { background:var(--ok); }
+.hf i.z-orange { background:var(--orange); }
+.hf i.z-red { background:var(--danger); }
+/* watcher: inline health-factor bar inside table cells */
+.hfb { display:inline-block; width:64px; height:6px; border-radius:var(--r-pill); background:rgba(28,36,64,.1); overflow:hidden; vertical-align:middle; }
+.hfb i { display:block; height:100%; width:0%; border-radius:var(--r-pill); }
+.hfb i.z-green { background:var(--ok); }
+.hfb i.z-orange { background:var(--orange); }
+.hfb i.z-red { background:var(--danger); }
+.st.vok { background:rgba(47,107,95,.16); color:var(--ok); }
+.st.vliq { background:rgba(192,57,43,.14); color:var(--danger); }
+.st.vfroz { background:rgba(238,117,64,.18); color:#9c4a1f; } /* darkened orange: #ee7540 on paper fails AA */
+/* M8.6 live-session owner catch: the Liquidate button sat glued under the
+   state pill; give it its own line with air. */
+#vault-table .liq-btn { margin-top:10px; }
+.btn-ghost.onpanel-btn { color:var(--ink-70); box-shadow:inset 0 0 0 1px rgba(28,36,64,.3); }
+.btn-ghost.onpanel-btn:hover { background:rgba(28,36,64,.06); }

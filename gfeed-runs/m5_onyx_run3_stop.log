@@ -1,0 +1,29 @@
+== stop 2026-11-28 17:55:44 +0100 ==
+SIGTERM sent to 4312
+process exited after 1s
+== shutdown lines ==
+feeder: 2026/11/28 17:50:30 cycle 42 (HEALTHY, 11.391s): kucoin $0.050600 HEIGHT:     1479768 | kraken $0.050530 HEIGHT:     1479769 | coingecko $0.050497 HEIGHT:     1479770
+feeder: 2026/11/28 17:51:43 cycle 43 (HEALTHY, 13.15s): kucoin $0.050650 HEIGHT:     1479788 | kraken $0.050510 HEIGHT:     1479789 | coingecko $0.050560 HEIGHT:     1479790
+feeder: 2026/11/28 17:53:03 cycle 44 (HEALTHY, 19.181s): kucoin $0.050710 HEIGHT:     1479810 | kraken $0.050520 HEIGHT:     1479811 | coingecko $0.050604 HEIGHT:     1479812
+feeder: 2026/11/28 17:54:16 cycle 45 (HEALTHY, 13.776s): kucoin $0.050600 HEIGHT:     1479832 | kraken $0.050680 HEIGHT:     1479833 | coingecko $0.050671 HEIGHT:     1479834
+feeder: 2026/11/28 17:55:36 cycle 46 (HEALTHY, 19.173s): kucoin $0.050700 HEIGHT:     1479854 | kraken $0.050550 HEIGHT:     1479856 | coingecko $0.050661 HEIGHT:     1479857
+feeder: 2026/11/28 17:55:44 shutdown signal received; exiting
+== leftover feeder processes (must be none) ==
+none
+== sockets held by feeder (must be none) ==
+process gone
+
+############ LOG STATS ############
+cycles=46 HEALTHY=44 BELOW-QUORUM=2 ALERT=0 SUBMIT-ERR=2 FETCH-ERR=3
+== first / last cycle lines ==
+feeder: 2026/11/28 16:52:30 cycle 1 (HEALTHY, 16.298s): kucoin $0.050880 HEIGHT:     1478782 | kraken $0.050860 HEIGHT:     1478784 | coingecko $0.050840 HEIGHT:     1478785
+feeder: 2026/11/28 17:55:36 cycle 46 (HEALTHY, 19.173s): kucoin $0.050700 HEIGHT:     1479854 | kraken $0.050550 HEIGHT:     1479856 | coingecko $0.050661 HEIGHT:     1479857
+== timestamp monotonicity + max inter-cycle gap ==
+lines: 48 monotonic: True
+span: 2026-11-28 16:52:14 -> 2026-11-28 17:55:44 = 1:03:30
+max gap: 117s between 2026-11-28 17:04:45 and 2026-11-28 17:06:42
+gaps >240s: 0
+== every non-HEALTHY cycle (full lines) ==
+feeder: 2026/11/28 16:55:54 cycle 3 (BELOW-QUORUM, 36.757s): kucoin $0.050330 HEIGHT:     1478836 | kraken 50250 SUBMIT-ERR(kraken: gnokey failed: exit status 1 (output: error initializing DB: resource temporarily unavailable)) | coingecko 50888 SUBMIT-ERR(coingecko: gnokey failed: exit status 1 (output: Enter password.
+feeder: 2026/11/28 17:04:45 cycle 9 (BELOW-QUORUM, 12.796s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": dial tcp: lookup api.kucoin.com on 10.255.255.254:53: read udp 10.255.255.254:33346->10.255.255.254:53: i/o timeout (after 2 attempts)) | kraken FETCH-ERR(kraken: request failed: Get "https://api.kraken.com/0/public/Ticker?pair=GNOTUSD": dial tcp: lookup api.kraken.com on 10.255.255.254:53: read udp 10.255.255.254:39472->10.255.255.254:53: i/o timeout (after 2 attempts)) | coingecko FETCH-ERR(coingecko: request failed: Get "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd": dial tcp: lookup api.coingecko.com on 10.255.255.254:53: read udp 10.255.255.254:56257->10.255.255.254:53: i/o timeout (after 2 attempts))
+RUN3_STOP_STATS_DONE

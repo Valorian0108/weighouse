@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Waag — typeface specimen (self-hosted files, no CDN)</title>
+<style>
+  @font-face { font-family:'Sora'; src:url('fonts/Sora.ttf'); font-weight:100 800; font-display:block; }
+  @font-face { font-family:'Manrope'; src:url('fonts/Manrope.ttf'); font-weight:200 800; font-display:block; }
+  @font-face { font-family:'Space Grotesk'; src:url('fonts/SpaceGrotesk.ttf'); font-weight:300 700; font-display:block; }
+  @font-face { font-family:'Instrument Sans'; src:url('fonts/InstrumentSans.ttf'); font-weight:400 700; font-display:block; }
+  @font-face { font-family:'Figtree'; src:url('fonts/Figtree.ttf'); font-weight:300 900; font-display:block; }
+  @font-face { font-family:'Plus Jakarta Sans'; src:url('fonts/PlusJakartaSans.ttf'); font-weight:200 800; font-display:block; }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f7f4ed; color:#1c1c1c; font-family:'Instrument Sans', ui-sans-serif, sans-serif; padding-bottom:80px; }
+  .tag { padding:12px 24px; font-size:13px; background:#1c2440; color:#f6f3ec; position:sticky; top:0; z-index:9; }
+  .tag b { color:#ee7540; }
+  .wrap { padding:34px 6vw 0; }
+  h2 { font-size:13px; letter-spacing:.16em; text-transform:uppercase; opacity:.6; margin:38px 0 14px; font-weight:700; }
+  .row3 { display:flex; gap:18px; flex-wrap:wrap; }
+  .card { background:#fcfbf8; border:1px solid #eceae4; border-radius:20px; padding:24px 26px; flex:1; min-width:300px;
+          box-shadow:rgba(28,28,28,.05) 0 8px 24px; }
+  .fname { font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; opacity:.55; margin-bottom:14px; }
+  .fname i { font-style:normal; color:#ee7540; }
+  .eyebrow { font-size:11px; letter-spacing:.18em; text-transform:uppercase; opacity:.6; margin-bottom:8px; }
+  .disp { font-size:34px; font-weight:700; letter-spacing:-.02em; line-height:1.1; }
+  .price { font-size:52px; font-weight:650; letter-spacing:-.03em; line-height:1; margin-top:12px; font-variant-numeric:tabular-nums; }
+  .bodytxt { font-size:15px; line-height:1.65; }
+  .nums { margin-top:12px; font-size:14px; font-variant-numeric:tabular-nums; }
+  .nums div { display:flex; justify-content:space-between; padding:5px 0; border-top:1px solid rgba(28,28,28,.08); }
+  .pill { display:inline-block; margin-top:14px; padding:9px 22px; border-radius:9999px; background:#ee7540; color:#fff; font-size:14px; font-weight:600; }
+  .pill.ghost { background:transparent; border:1px solid rgba(28,28,28,.3); color:#1c1c1c; margin-left:8px; }
+
+  .hero { border-radius:24px; padding:38px 42px; color:#f6f3ec; position:relative; overflow:hidden;
+          background:linear-gradient(150deg,#2e6e63 0%,#417f70 55%,#5aa387 100%); margin-top:14px; }
+  .hero .blob { position:absolute; width:300px; height:300px; right:-110px; top:-120px; background:#ee7540;
+          border-radius:38% 62% 55% 45% / 45% 40% 60% 55%; opacity:.9; }
+  .hero .eyebrow { opacity:.75; }
+  .hero .price { font-size:64px; }
+  .hero .chip { display:inline-block; margin-top:12px; padding:6px 16px; border-radius:9999px; font-size:12px; font-weight:600;
+          background:rgba(246,243,236,.16); color:#eaffe9; }
+  .hero .panel { margin-top:22px; background:#f8f6f1; color:#1c2440; border-radius:18px; padding:16px 20px; max-width:430px;
+          font-size:14px; box-shadow:0 12px 30px rgba(10,40,34,.25); }
+  .hero .panel div { display:flex; justify-content:space-between; padding:4px 0; font-variant-numeric:tabular-nums; }
+  .plabel { font-size:12px; margin:16px 2px 0; opacity:.6; }
+  .plabel b { color:#2f6b5f; }
+  .note { font-size:12px; opacity:.6; margin-top:30px; line-height:1.6; max-width:780px; }
+</style>
+</head>
+<body>
+<div class="tag">Typeface specimen — six OFL faces loaded from <b>local files</b> in design-refs/mocks/fonts/ (the same self-hosting path the app will use; zero CDN)</div>
+
+<div class="wrap">
+<h2>Display candidates — the loud voice (headlines, price, wordmark)</h2>
+<div class="row3">
+  <div class="card"><div class="fname">Sora <i>· assistant pick</i></div>
+    <div class="eyebrow" style="font-family:'Sora'">GNOT / USD · median of 3 sources</div>
+    <div class="disp" style="font-family:'Sora'">We freeze before we lie.</div>
+    <div class="price" style="font-family:'Sora'">$0.045759</div>
+  </div>
+  <div class="card"><div class="fname">Manrope</div>
+    <div class="eyebrow" style="font-family:'Manrope'">GNOT / USD · median of 3 sources</div>
+    <div class="disp" style="font-family:'Manrope'">We freeze before we lie.</div>
+    <div class="price" style="font-family:'Manrope'">$0.045759</div>
+  </div>
+  <div class="card"><div class="fname">Space Grotesk</div>
+    <div class="eyebrow" style="font-family:'Space Grotesk'">GNOT / USD · median of 3 sources</div>
+    <div class="disp" style="font-family:'Space Grotesk'">We freeze before we lie.</div>
+    <div class="price" style="font-family:'Space Grotesk'">$0.045759</div>
+  </div>
+</div>
+
+<h2>Body candidates — the quiet voice (paragraphs, tables, buttons)</h2>
+<div class="row3">
+  <div class="card"><div class="fname">Instrument Sans <i>· assistant pick</i></div>
+    <p class="bodytxt" style="font-family:'Instrument Sans'">The Waag is a multi-source GNOT/USD oracle and a WUSD lending bank on gno.land. Three feeders, median-of-fresh, a 10% deviation guard, and a staleness quorum.</p>
+    <div class="nums" style="font-family:'Instrument Sans'"><div><span>collateral</span><b>5.794082 GNOT</b></div><div><span>health factor</span><b>1.33</b></div></div>
+    <span class="pill" style="font-family:'Instrument Sans'">Borrow</span><span class="pill ghost" style="font-family:'Instrument Sans'">Repay</span>
+  </div>
+  <div class="card"><div class="fname">Figtree</div>
+    <p class="bodytxt" style="font-family:'Figtree'">The Waag is a multi-source GNOT/USD oracle and a WUSD lending bank on gno.land. Three feeders, median-of-fresh, a 10% deviation guard, and a staleness quorum.</p>
+    <div class="nums" style="font-family:'Figtree'"><div><span>collateral</span><b>5.794082 GNOT</b></div><div><span>health factor</span><b>1.33</b></div></div>
+    <span class="pill" style="font-family:'Figtree'">Borrow</span><span class="pill ghost" style="font-family:'Figtree'">Repay</span>
+  </div>
+  <div class="card"><div class="fname">Plus Jakarta Sans</div>
+    <p class="bodytxt" style="font-family:'Plus Jakarta Sans'">The Waag is a multi-source GNOT/USD oracle and a WUSD lending bank on gno.land. Three feeders, median-of-fresh, a 10% deviation guard, and a staleness quorum.</p>
+    <div class="nums" style="font-family:'Plus Jakarta Sans'"><div><span>collateral</span><b>5.794082 GNOT</b></div><div><span>health factor</span><b>1.33</b></div></div>
+    <span class="pill" style="font-family:'Plus Jakarta Sans'">Borrow</span><span class="pill ghost" style="font-family:'Plus Jakarta Sans'">Repay</span>
+  </div>
+</div>
+
+<h2>The marriage — three pairings on real Waag content</h2>
+
+<div class="hero">
+  <div class="blob"></div>
+  <div class="eyebrow" style="font-family:'Sora'">GNOT / USD · median of 3 sources</div>
+  <div class="price" style="font-family:'Sora'">$0.045759</div>
+  <div class="chip" style="font-family:'Instrument Sans'">ANSWERING · 3/3 FRESH</div>
+  <div class="panel" style="font-family:'Instrument Sans'">
+    <div><span>Collateral</span><b>5.794082 GNOT</b></div>
+    <div><span>Debt</span><b>0.148993 WUSD</b></div>
+    <div><span>Health factor</span><b style="color:#2f6b5f">1.33 · OK</b></div>
+  </div>
+</div>
+<p class="plabel"><b>Pairing 1 (assistant recommendation):</b> Sora display + Instrument Sans body. Confident geometric headline, humanist readable body. Instrument, not techy.</p>
+
+<div class="hero">
+  <div class="blob"></div>
+  <div class="eyebrow" style="font-family:'Manrope'">GNOT / USD · median of 3 sources</div>
+  <div class="price" style="font-family:'Manrope'">$0.045759</div>
+  <div class="chip" style="font-family:'Figtree'">ANSWERING · 3/3 FRESH</div>
+  <div class="panel" style="font-family:'Figtree'">
+    <div><span>Collateral</span><b>5.794082 GNOT</b></div>
+    <div><span>Debt</span><b>0.148993 WUSD</b></div>
+    <div><span>Health factor</span><b style="color:#2f6b5f">1.33 · OK</b></div>
+  </div>
+</div>
+<p class="plabel"><b>Pairing 2:</b> Manrope display + Figtree body. The softest, warmest marriage — rounded geometry on both sides. Friendliest, least "financial instrument".</p>
+
+<div class="hero">
+  <div class="blob"></div>
+  <div class="eyebrow" style="font-family:'Space Grotesk'">GNOT / USD · median of 3 sources</div>
+  <div class="price" style="font-family:'Space Grotesk'">$0.045759</div>
+  <div class="chip" style="font-family:'Plus Jakarta Sans'">ANSWERING · 3/3 FRESH</div>
+  <div class="panel" style="font-family:'Plus Jakarta Sans'">
+    <div><span>Collateral</span><b>5.794082 GNOT</b></div>
+    <div><span>Debt</span><b>0.148993 WUSD</b></div>
+    <div><span>Health factor</span><b style="color:#2f6b5f">1.33 · OK</b></div>
+  </div>
+</div>
+<p class="plabel"><b>Pairing 3:</b> Space Grotesk display + Plus Jakarta Sans body. The most technical character — quirky grotesk headline, crisp body. Closest to "crypto-native" voices.</p>
+
+<p class="note">Honest labels: all six faces are Open Font License, downloaded from the google/fonts repository into design-refs/mocks/fonts/ and loaded from disk — this page makes zero network font requests, proving the self-host path. Numbers everywhere use tabular figures so columns never jitter. The pairing you pick gets written into DESIGN.md section 2 as binding, and the two font files ship inside the app repo.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+M8.1/M8.2 geometry harness run — 2026-12-03 (ledger O43 layer 1)
+Harness: app/qa/layout-invariants.js, injected same-origin into iframes at 1440 / 1100 / 390
+Page: http://localhost:4321/ (astro dev), live Onyx data loaded before measuring
+
+RUN 1 (first ever run):
+  w1440: 12 pass, 1 FAIL  text-clip:hero-price (scroll 652x123 vs client 652x104)
+  w1100: 12 pass, 1 FAIL  text-clip:hero-price (scroll 1020x117 vs client 1020x99)
+  w390 : 10 pass, 3 FAIL  no-horizontal-overflow (scrollWidth 466 vs 390)
+                          contain:feeders-panel (escaper TD.num)
+                          text-clip:hero-price (scroll 358x66 vs client 358x56)
+
+FIXES APPLIED:
+  1. .price padding .22em/.2em contains the display face ink inside the box
+     (line-height 1.0 stays DNA law; padding carries the ink, not a law change)
+  2. mobile table compaction at <=480px (font 12px, th 10px letter-spacing 0,
+     cell padding 4px, status pill tighter, panel padding 16px)
+
+RUN 2 (intermediate): w390 overflow gone; price still 7px over; table still 18px over
+  measured: table min-content 344px vs panel content 326px at 390 width
+
+RUN 3 (FINAL):
+  w1440: 13 pass, 0 fail
+  w1100: 13 pass, 0 fail
+  w390 : 13 pass, 0 fail
+  (invariants: no-horizontal-overflow, contain:navbar, contain:hero, contain:stage,
+   contain:freeze-banner, contain:footer, contain:feeders-panel, contain:pool-panel,
+   contain:spark-panel, overlap:card-feed,card-pool [allow-listed intentional],
+   text-clip:hero-price, text-clip:feed-price, touch-44)
+
+SAME-MINUTE INDEPENDENT CURL (14:09:23): chain height 1596543,
+published median $0.045759, GetPrice REFUSING (median is stale)
+On-screen at same minute: $0.045759, chip "REFUSING · 0/3 fresh" — MATCH.
+
+Screenshots: gfeed-runs/m8-shots/m8_1_home_3widths.jpeg, m8_1_home_window.jpeg
+Temporary QA files (public/qa-driver.html, public/qa-harness.js) deleted after the run;
+the harness itself lives in the repo at app/qa/layout-invariants.js.
+OK!

@@ -1,0 +1,22 @@
+== deploy.sh: chain=onyx (onyx-1) mode=simulate rpc=https://rpc.onyx.testnets.gno.land:443 ==
+-- [1/2] simulate: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0
+-- onyx fee per formula: 61875ugnot for gas-wanted 49500000
+   sim: (no estimate lines — simulate failed?)
+-- dry-run only (not broadcast). gas-wanted would be: 49500000
+-- [1/2] simulate: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0
+-- onyx fee per formula: 165000ugnot for gas-wanted 132000000
+   sim: (no estimate lines — simulate failed?)
+-- dry-run only (not broadcast). gas-wanted would be: 132000000
+-- [1/2] simulate: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0
+-- onyx fee per formula: 123750ugnot for gas-wanted 99000000
+   sim: (no estimate lines — simulate failed?)
+-- dry-run only (not broadcast). gas-wanted would be: 99000000
+-- [1/2] simulate: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+-- onyx fee per formula: 165000ugnot for gas-wanted 132000000
+   sim: (no estimate lines — simulate failed?)
+-- dry-run only (not broadcast). gas-wanted would be: 132000000
+-- [1/2] simulate: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v1
+-- onyx fee per formula: 123750ugnot for gas-wanted 99000000
+   sim: (no estimate lines — simulate failed?)
+-- dry-run only (not broadcast). gas-wanted would be: 99000000
+== deploy.sh done: simulate on onyx ==

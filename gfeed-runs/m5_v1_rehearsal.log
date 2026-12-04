@@ -1,0 +1,158 @@
+########## 0. fresh gnodev + full 5-package deploy ##########
+RPC_UP after 4s
+VM_WARM after 24s
+-- [2/2] DEPLOY: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0 (gas-wanted 41833698)
+   tx: OK!
+   tx: HEIGHT:     3
+   tx: TX HASH:    hjBcO92x3Zh6L7r7hxlLOUYkOHGumegbRW0MmmfFAtQ=
+   sim: --= Error =--
+   sim:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:--= Error =--
+   sim: Data: std.UnauthorizedError{abciError:std.abciError{}}
+   sim: --= /Error =--
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0 (gas-wanted 132000000)
+   tx: OK!
+   tx: HEIGHT:     3
+   tx: TX HASH:    AVbdNH/4mCV5XNVcedzsjoTCm/SFh5vtzrirtTHaYs8=
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0 (gas-wanted 78904820)
+   tx: OK!
+   tx: HEIGHT:     5
+   tx: TX HASH:    eOLJ11Qwe42NRKiI4EGyofA+FlKIilIU72AEdTU3OVo=
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 (gas-wanted 127725885)
+   tx: OK!
+   tx: HEIGHT:     7
+   tx: TX HASH:    8+ZLWfMD2U2m9Nn2VEOybB1ZLcpc9qA7p3ZqMM17bfc=
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v1 (gas-wanted 78947551)
+   tx: OK!
+   tx: HEIGHT:     9
+   tx: TX HASH:    y1VWVD7Bij6zAaLtg4e5AHiLNe9Q/V1Ja/w7+IcQfic=
+== deploy.sh done: deploy on local ==
+PASS: oracle/v1 deployed fresh
+PASS: demo/v1 deployed fresh
+
+########## 0a. idempotency: second deploy.sh pass must SKIP all five ##########
+SKIP count on pass 2: 5 (expect 5)
+PASS: all five packages skipped
+
+########## 0b. register the three sources on v1 (alice) ##########
+HEIGHT:     11
+HEIGHT:     13
+HEIGHT:     15
+--- sources registered ---
+published median: none yet (waiting for 2 fresh sources)
+GetPrice status:  REFUSING (not enough fresh sources)
+quorum:           0 of 3 sources fresh (0 consistent, needs 2)
+| coingecko | n/a | n/a | NO DATA | g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw | 0 |
+| kraken | n/a | n/a | NO DATA | g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh | 0 |
+| kucoin | n/a | n/a | NO DATA | g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 | 0 |
+PASS: '0 of 3 sources fresh'
+
+########## a. shrink window: SetConfig(7, 1000, 2) ##########
+HEIGHT:     17
+--- config applied ---
+published median: none yet (waiting for 2 fresh sources)
+GetPrice status:  REFUSING (not enough fresh sources)
+quorum:           0 of 3 sources fresh (0 consistent, needs 2)
+| coingecko | n/a | n/a | NO DATA | g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw | 0 |
+| kraken | n/a | n/a | NO DATA | g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh | 0 |
+| kucoin | n/a | n/a | NO DATA | g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 | 0 |
+PASS: 'staleness 7 blocks'
+
+########## b. two-source healthy state: median 47750 ##########
+HEIGHT:     19
+HEIGHT:     21
+--- healthy pair ---
+published median: $0.047750  (47750 raw)
+GetPrice status:  ANSWERING
+quorum:           2 of 3 sources fresh (2 consistent, needs 2)
+| coingecko | n/a | n/a | NO DATA | g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw | 0 |
+| kraken | $0.047800 | 0 | FRESH | g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh | 0 |
+| kucoin | $0.047700 | 2 | FRESH | g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 | 0 |
+PASS: 'published median: $0.047750'
+PASS: 'ANSWERING'
+PASS: '2 of 3'
+
+########## c. crash price WHILE median fresh -> must be REJECTED ##########
+HEIGHT:     23
+--- freeze-first preserved ---
+published median: $0.047750  (47750 raw)
+GetPrice status:  ANSWERING
+quorum:           2 of 3 sources fresh (2 consistent, needs 2)
+| coingecko | n/a | n/a | NO DATA | g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw | 0 |
+| kraken | $0.047800 | 3 | FRESH | g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh | 1 (last 13.92% off) |
+| kucoin | $0.047700 | 5 | FRESH | g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 | 0 |
+PASS: 'published median: $0.047750'
+PASS: 'ANSWERING'
+PASS: 'kraken | $0.047800'
+PASS: '1 (last 13.92% off)'
+
+########## d. age everything past the window (filler SetConfig txs) ##########
+0-of-3 reached after 3 filler tx(s)
+--- stale: refusing, evidence preserved ---
+published median: $0.047750  (47750 raw)
+GetPrice status:  REFUSING (median is stale)
+quorum:           0 of 3 sources fresh (0 consistent, needs 2)
+| coingecko | n/a | n/a | NO DATA | g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw | 0 |
+| kraken | $0.047800 | 9 | STALE | g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh | 1 (last 13.92% off) |
+| kucoin | $0.047700 | 11 | STALE | g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 | 0 |
+PASS: 'published median: $0.047750'
+PASS: 'REFUSING'
+PASS: '0 of 3'
+--- demo v1 frozen ---
+*** FEED FROZEN *** only 0 of 2 required sources fresh
+PASS: '*** FEED FROZEN ***'
+
+########## e. O23 SELF-HEAL: kraken returns at the crashed price ##########
+HEIGHT:     31
+--- accepted, below quorum, old median kept ---
+published median: $0.047750  (47750 raw)
+GetPrice status:  REFUSING (median is stale)
+quorum:           1 of 3 sources fresh (1 consistent, needs 2)
+| coingecko | n/a | n/a | NO DATA | g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw | 0 |
+| kraken | $0.041070 | 1 | FRESH | g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh | 1 (last 13.92% off) |
+| kucoin | $0.047700 | 13 | STALE | g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 | 0 |
+PASS: 'published median: $0.047750'
+PASS: 'REFUSING'
+PASS: '1 of 3'
+PASS: 'kraken | $0.041070'
+
+########## f. coingecko agrees -> honest pair republishes ##########
+HEIGHT:     33
+--- healed ---
+published median: $0.041038  (41038 raw)
+GetPrice status:  ANSWERING
+quorum:           2 of 3 sources fresh (2 consistent, needs 2)
+| coingecko | $0.041007 | 1 | FRESH | g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw | 0 |
+| kraken | $0.041070 | 3 | FRESH | g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh | 1 (last 13.92% off) |
+| kucoin | $0.047700 | 15 | STALE | g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 | 0 |
+PASS: 'published median: $0.041038'
+PASS: 'ANSWERING'
+PASS: '2 of 3'
+--- demo v1 thawed ---
+PASS: 'ANSWERING'
+
+########## g. window CLOSED: opportunistic kucoin outlier rejected ##########
+HEIGHT:     35
+--- guard re-armed ---
+published median: $0.041038  (41038 raw)
+GetPrice status:  ANSWERING
+quorum:           2 of 3 sources fresh (2 consistent, needs 2)
+| coingecko | $0.041007 | 3 | FRESH | g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw | 0 |
+| kraken | $0.041070 | 5 | FRESH | g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh | 1 (last 13.92% off) |
+| kucoin | $0.047700 | 17 | STALE | g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 | 1 (last 99.81% off) |
+PASS: 'published median: $0.041038'
+PASS: 'ANSWERING'
+PASS: 'kucoin | $0.047700'
+PASS: '1 (last 99.81% off)'
+
+########## h. v0 still alive side-by-side (untouched, pre-O23) ##########
+--- oracle/v0 empty-state render (first 6 lines) ---
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 36
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+PASS: v0 renders fine next to v1
+
+############ RESULT ############
+ALL V1 REHEARSAL ASSERTIONS PASSED

@@ -1,0 +1,117 @@
+=== snapshot: pretest-demo-bob · addr g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d · 2026-12-03 15:56:21 +0100 ===
+chain height: 1598301
+  vaultrow | g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 5.794082 GNOT | 0.148993 WUSD | n/a | FROZEN |
+  wusd (297986 int64) 
+  shares (0 int64) 
+  savings (0 int64) 
+=== snapshot: pretest-demo-bob-fixed · addr g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d · 2026-12-03 16:02:49 +0100 ===
+chain height: 1598407
+  oracle published median: $0.045759  (45759 raw)
+  oracle GetPrice status:  REFUSING (median is stale)
+  vaultrow | g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 5.794082 GNOT | 0.148993 WUSD | n/a | FROZEN |
+  wusd (297986 int64) 
+  shares (0 int64) 
+  savings (0 int64) 
+  gnot "2510063ugnot"
+=== snapshot: m86-baseline-demo-bob · addr g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d · 2026-12-03 16:05:38 +0100 ===
+chain height: 1598454
+  oracle published median: $0.045759  (45759 raw)
+  oracle GetPrice status:  REFUSING (median is stale)
+  vaultrow | g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 5.794082 GNOT | 0.148993 WUSD | n/a | FROZEN |
+  wusd (297986 int64) 
+  shares (0 int64) 
+  savings (0 int64) 
+  gnot "2510063ugnot"
+=== snapshot: m86-baseline-alice · addr g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh · 2026-12-03 16:05:57 +0100 ===
+chain height: 1598459
+  oracle published median: $0.045759  (45759 raw)
+  oracle GetPrice status:  REFUSING (median is stale)
+  vaultrow oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+  wusd (39851007 int64) 
+  shares (0 int64) 
+  savings (0 int64) 
+  gnot "20970455ugnot"
+=== snapshot: m86-baseline-fresh-wallet · addr g1kyhz2wtpvjd3quhs4c28pe46zt39qqzvrg0g0n · 2026-12-03 16:09:15 +0100 ===
+chain height: 1598513
+  oracle published median: $0.045759  (45759 raw)
+  oracle GetPrice status:  REFUSING (median is stale)
+  wusd (0 int64) 
+  shares (0 int64) 
+  savings (0 int64) 
+  gnot ""
+=== snapshot: m86-after-topup-fresh-wallet · addr g1kyhz2wtpvjd3quhs4c28pe46zt39qqzvrg0g0n · 2026-12-03 16:14:06 +0100 ===
+chain height: 1598594
+  oracle published median: $0.045759  (45759 raw)
+  oracle GetPrice status:  REFUSING (median is stale)
+  wusd (0 int64) 
+  shares (0 int64) 
+  savings (0 int64) 
+  gnot "8000000ugnot"
+=== snapshot: m86-after-saver-flows · addr g1kyhz2wtpvjd3quhs4c28pe46zt39qqzvrg0g0n · 2026-12-03 16:21:58 +0100 ===
+chain height: 1598723
+  oracle published median: $0.045759  (45759 raw)
+  oracle GetPrice status:  REFUSING (median is stale)
+  wusd (99999999 int64) 
+  shares (0 int64) 
+  savings (0 int64) 
+  gnot "7762506ugnot"
+=== snapshot: m86-after-borrower-flows · addr g1kyhz2wtpvjd3quhs4c28pe46zt39qqzvrg0g0n · 2026-12-03 16:36:57 +0100 ===
+chain height: 1598963
+  oracle published median: $0.043170  (43170 raw)
+  oracle GetPrice status:  ANSWERING
+  vaultrow | g1kyhz2wtpvjd3quhs4c28pe46zt39qqzvrg0g0n | 4.000000 GNOT | 0.000000 WUSD | no debt | OK |
+  wusd (100000000 int64) 
+  shares (0 int64) 
+  savings (0 int64) 
+  gnot "3416084ugnot"
+
+== bank render re-read (pool + vaults) 2026-12-03 16:38:59 +0100 ==
+# The Waag - bank (WUSD money market)
+
+chain height: 1598998
+collateral:   GNOT (real GNOT, held at g1f6pvfwccrpvrdegq2lyh459ny8daxfwj7lra7n)
+debt + savings: WUSD, the bank's own testnet dollar
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+
+## Feed
+
+status: ANSWERING at $0.043170 per GNOT (published at height 1598826, 172 blocks ago)
+
+## Pool
+
+savings supplied: 1000.000108 WUSD
+borrowed out:     0.149109 WUSD
+protocol reserve: 0.000008 WUSD
+liquidity (cash): 999.851007 WUSD
+GNOT collateral:  9.794082 GNOT
+savers: 0   borrowers: 2
+utilization: 0.01%   borrow APR now: 10.01%   rate/block: 19 ppb
+WUSD in existence: 1140.000000 WUSD (unbounded testnet money, minted by the open faucet)
+protocol seed: 1000.000000 WUSD deposited at deploy, locked forever, redeemable by nobody (not even the admin)
+Rates are demo parameters, not a promise of returns.
+
+## Borrowers
+
+| g1kyhz2wtpvjd3quhs4c28pe46zt39qqzvrg0g0n | 4.000000 GNOT | 0.000000 WUSD | no debt | OK |
+| g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 5.794082 GNOT | 0.149109 WUSD | 1.25 | OK |
+
+health factor is collateral value x 75% / debt; below 1.00 anyone may liquidate.
+frozen rows keep their numbers as evidence; nothing is hidden or guessed while the feed is down.
+=== snapshot: m86-after-crash-borrow · addr g1kyhz2wtpvjd3quhs4c28pe46zt39qqzvrg0g0n · 2026-12-03 17:08:38 +0100 ===
+chain height: 1599480
+  oracle published median: $0.043108  (43108 raw)
+  oracle GetPrice status:  ANSWERING
+  vaultrow | g1kyhz2wtpvjd3quhs4c28pe46zt39qqzvrg0g0n | 4.000000 GNOT | 0.119999 WUSD | 1.07 | OK |
+  wusd (100120000 int64) 
+  shares (0 int64) 
+  savings (0 int64) 
+  gnot "3396695ugnot"
+=== snapshot: m86-after-liquidation · addr g1kyhz2wtpvjd3quhs4c28pe46zt39qqzvrg0g0n · 2026-12-03 17:33:59 +0100 ===
+chain height: 1599896
+  oracle published median: $0.039012  (39012 raw)
+  oracle GetPrice status:  REFUSING (median is stale)
+  vaultrow | g1kyhz2wtpvjd3quhs4c28pe46zt39qqzvrg0g0n | 2.308289 GNOT | 0.060001 WUSD | n/a | FROZEN |
+  wusd (100060002 int64) 
+  shares (0 int64) 
+  savings (0 int64) 
+  gnot "5068533ugnot"

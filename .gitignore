@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# build output
+app/dist/
+app/.astro/
+.vercel/
+
+# python noise (qa scripts)
+__pycache__/
+*.pyc
+
+# os noise
+.DS_Store
+Thumbs.db
+
+# unrelated to weighouse, owner-ruled 2026-12-03: these stay out of the repo
+basket-logic/
+tokenized_stock_risks.md
+lesson-01-what-is-computing-logic.html
+
+# private build records, owner decision 2026-12-04: kept local, never pushed
+GNOLAND_ORACLE_MASTER_BUILD.md
+GNOLAND_LENDING_MASTER_BUILD.md
+BUILD_PLAN.md

@@ -1,0 +1,275 @@
+
+================ T0. STOP run-1 feeder (graded evidence stays untouched) ================
+2026-11-28 06:24:33 +0100
+run1 pid: 26444
+    PID     ELAPSED CMD
+  26444    04:28:30 /home/user_realz/gfeed-feeder-onyx -interval 60s -remote https://rpc.onyx.testnets.gno.land:443 -chainid onyx-1 -pkgpath gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0 -gas-wanted 9100000 -gas-fee 11375ugnot
+feeder stopped cleanly
+--- run1 log final state (read-only) ---
+feeder: 2026/11/28 06:24:33 cycle 191 (BELOW-QUORUM, 27.385s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken 46870 SUBMIT-ERR(kraken: gnokey failed: signal: killed (output: Enter password.)) | coingecko 49156 SUBMIT-ERR(coingecko: gnokey failed: context canceled (output: ))
+feeder: 2026/11/28 06:24:33 shutdown signal received; exiting
+run1 total cycle lines: 191
+
+================ T1. record last published median + height ================
+2026-11-28 06:24:36 +0100
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 1468114
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+## GNOT
+
+published median: $0.048208  (48208 raw)
+  published at height 1468113, 1 ago, from 2 source(s)
+GetPrice status:  ANSWERING
+quorum:           2 of 4 sources fresh (2 consistent, needs 2)
+
+H_PUB=1468113  H_NOW=1468114  age=1
+waiting for chain height 1468433 (staleness 300 + safety 20)
+
+================ T2. wait for the median to go stale (~5.7s/block, expect ~25-31 min) ================
+2026-11-28 06:24:39 +0100
+06:24:40  height=1468114  median_age=1 / 320
+06:26:43  height=1468148  median_age=35 / 320
+06:28:44  height=1468182  median_age=69 / 320
+06:30:45  height=1468218  median_age=105 / 320
+06:32:46  height=1468252  median_age=139 / 320
+06:34:48  height=1468286  median_age=173 / 320
+06:36:51  height=1468318  median_age=205 / 320
+06:38:52  height=1468355  median_age=242 / 320
+06:40:53  height=1468389  median_age=276 / 320
+06:42:54  height=1468423  median_age=310 / 320
+06:44:55  height=1468456  median_age=343 / 320
+
+================ T3. FROZEN evidence: oracle render (expect stale/REFUSING) ================
+2026-11-28 06:44:55 +0100
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 1468457
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+## GNOT
+
+published median: $0.048208  (48208 raw)
+  published at height 1468113, 344 ago, from 2 source(s)
+GetPrice status:  REFUSING (median is stale)
+quorum:           0 of 4 sources fresh (0 consistent, needs 2)
+
+| source | price | age (blocks) | status | key | rejected |
+|--------|-------|--------------|--------|-----|----------|
+| coingecko | $0.049546 | 369 | STALE | g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw | 0 |
+| kraken | $0.046870 | 344 | STALE | g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh | 0 |
+| kucoin | $0.045340 | 11090 | STALE | g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 | 0 |
+| outlier | n/a | n/a | NO DATA | g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 1 (last 20.00% off) |
+
+
+================ T4. FROZEN evidence: demo render (expect *** FEED FROZEN *** + reason) ================
+2026-11-28 06:44:57 +0100
+height: 0
+data: # The Waag - demo vault (MOCK)
+
+chain height: 1468457
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+asset:        GNOT
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0
+underwater threshold: 10.00% below entry
+
+MOCK vault: positions are test numbers. No real GNOT is held or moved.
+
+## Feed
+
+*** FEED FROZEN *** only 0 of 2 required sources fresh
+deposits revert while frozen; withdrawals stay open; valuations show n/a.
+
+## Positions
+
+open positions: 1 (total mock 500.000000 GNOT)
+
+| depositor | mock GNOT | entry | value now | health | status |
+|-----------|-----------|-------|-----------|--------|--------|
+| g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh | 500.000000 GNOT | $0.045250 | n/a | n/a | FROZEN |
+
+frozen positions keep their entry prices as evidence; nothing is hidden or deleted while the feed is down.
+
+
+================ T5. Deposit while FROZEN - simulate first (expect the revert reason) ================
+2026-11-28 06:44:58 +0100
+Enter password.
+GAS WANTED: 11693218
+GAS USED:   9110743
+HEIGHT:     0
+EVENTS:     []
+INFO:       vm.version=v1.8.0-rc.1, suggested gas-wanted (gas used + 5%): 9566281
+TX HASH:    
+--= Error =--
+Data: vault: price feed unavailable (only 0 of 2 required sources fresh) - deposits are frozen until it answers again
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"vault: price feed unavailable (only 0 of 2 required sources fresh) - deposits are frozen until it answers again", args:[]interface {}(nil)}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: vault: price feed unavailable (only 0 of 2 required sources fresh) - deposits are frozen until it answers again
+Stacktrace:
+panic: vault: price feed unavailable (only 0 of 2 required sources fresh) - deposits are frozen until it answers again
+Deposit at gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0/vault.gno:195
+
+
+Stack Trace:
+
+================ T6. Deposit while FROZEN - broadcast (expect the NODE to reject it: CheckTx runs the revert) ================
+2026-11-28 06:45:01 +0100
+Enter password.
+GAS WANTED: 11693218
+GAS USED:   9110733
+HEIGHT:     1468460
+EVENTS:     []
+INFO:       vm.version=v1.8.0-rc.1
+TX HASH:    Qcp+0A5/KJb0Ish5FTII082oBpDpppbMx/HSnGo7Vkk=
+--= Error =--
+Data: vault: price feed unavailable (only 0 of 2 required sources fresh) - deposits are frozen until it answers again
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"vault: price feed unavailable (only 0 of 2 required sources fresh) - deposits are frozen until it answers again", args:[]interface {}(nil)}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: vault: price feed unavailable (only 0 of 2 required sources fresh) - deposits are frozen until it answers again
+Stacktrace:
+panic: vault: price feed unavailable (only 0 of 2 required sources fresh) - deposits are frozen until it answers again
+Deposit at gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0/vault.gno:195
+
+
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:88
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1560
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1514
+    4  /usr/local/go/src/runtime/panic.go:783
+    5  /gnoroot/gnovm/pkg/gnolang/machine.go:1880
+... 26 more lines elided,events:[]
+--= /Error =--
+>> revert reason confirmed: deposits are frozen
+
+================ T7. Withdraw while FROZEN (alice) - must ALWAYS be allowed ================
+2026-11-28 06:45:06 +0100
+   sim: GAS USED:   9285007  -> gw 10724183 fee 13405ugnot
+OK!
+HEIGHT:     1468462
+EVENTS:     [{"type":"VaultPositionClosed","attrs":[{"key":"depositor","value":"g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh"},{"key":"asset","value":"GNOT"},{"key":"amount_ugnot","value":"500000000"},{"key":"entry_price","value":"45250"},{"key":"exit_price","value":"0"},{"key":"pnl_bps","value":"0"},{"key":"feed","value":"frozen"}],"pkg_path":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/
+TX HASH:    VGWH1RUa/Pp2lJa2BsDjQzJTILyvN0CHkDfXAW2Foy8=
+
+================ T8. demo render after frozen withdraw (expect FROZEN banner, no positions) ================
+2026-11-28 06:45:12 +0100
+height: 0
+data: # The Waag - demo vault (MOCK)
+
+chain height: 1468462
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+asset:        GNOT
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0
+underwater threshold: 10.00% below entry
+
+MOCK vault: positions are test numbers. No real GNOT is held or moved.
+
+## Feed
+
+*** FEED FROZEN *** only 0 of 2 required sources fresh
+deposits revert while frozen; withdrawals stay open; valuations show n/a.
+
+## Positions
+
+(no open positions)
+
+
+================ T9. RESTART feeder as run 2 (fresh log, run1 artifacts untouched) ================
+2026-11-28 06:45:13 +0100
+run2 launched pid 33629, log /mnt/c/Users/USER/computing  logic/gfeed-runs/m5_onyx_run2.log
+
+================ T10. wait for recovery (oracle ANSWERING with a fresh median) ================
+2026-11-28 06:45:13 +0100
+06:46:00 poll 1: status=ANSWERING
+--- run2 log so far ---
+feeder: 2026/11/28 06:45:13 start: interval=1m0s mode=BROADCAST remote=https://rpc.onyx.testnets.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/11/28 06:45:46 cycle 1 (HEALTHY, 32.567s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken $0.046870 HEIGHT:     1468470 | coingecko $0.049371 HEIGHT:     1468472
+
+================ T11. RECOVERY evidence: oracle + demo renders ================
+2026-11-28 06:46:00 +0100
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 1468476
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+## GNOT
+
+published median: $0.048120  (48120 raw)
+  published at height 1468472, 4 ago, from 2 source(s)
+GetPrice status:  ANSWERING
+quorum:           2 of 4 sources fresh (2 consistent, needs 2)
+
+| source | price | age (blocks) | status | key | rejected |
+|--------|-------|--------------|--------|-----|----------|
+| coingecko | $0.049371 | 4 | FRESH | g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw | 0 |
+| kraken | $0.046870 | 6 | FRESH | g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh | 0 |
+| kucoin | $0.045340 | 11109 | STALE | g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 | 0 |
+| outlier | n/a | n/a | NO DATA | g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 1 (last 20.00% off) |
+
+height: 0
+data: # The Waag - demo vault (MOCK)
+
+chain height: 1468477
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+asset:        GNOT
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0
+underwater threshold: 10.00% below entry
+
+MOCK vault: positions are test numbers. No real GNOT is held or moved.
+
+## Feed
+
+status: ANSWERING at $0.048120 (published at height 1468472, 5 blocks ago)
+
+## Positions
+
+================ T12. alice re-deposits 500 mock GNOT (must SUCCEED again) ================
+2026-11-28 06:46:03 +0100
+   sim: GAS USED:   10526836  -> gw 12158495 fee 15198ugnot
+OK!
+HEIGHT:     1468479
+STORAGE FEE:    211100ugnot
+EVENTS:     [{"type":"VaultPositionOpened","attrs":[{"key":"depositor","value":"g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh"},{"key":"asset","value":"GNOT"},{"key":"amount_ugnot","value":"500000000"},{"key":"entry_price","value":"48120"},{"key":"height","value":"1468479"}],"pkg_path":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0"},{"bytes_delta":2111,"fee_delta":{"denom":"ugnot","
+TX HASH:    UC5ZkNE/qGJSshGzS1GB+EvJnhXLIHf8yRdFB+3/Y10=
+
+================ T13. final renders + balances ================
+2026-11-28 06:46:10 +0100
+height: 0
+data: # The Waag - demo vault (MOCK)
+
+chain height: 1468479
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+asset:        GNOT
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0
+underwater threshold: 10.00% below entry
+
+MOCK vault: positions are test numbers. No real GNOT is held or moved.
+
+## Feed
+
+status: ANSWERING at $0.048120 (published at height 1468472, 7 blocks ago)
+
+## Positions
+
+open positions: 1 (total mock 500.000000 GNOT)
+
+| depositor | mock GNOT | entry | value now | health | status |
+|-----------|-----------|-------|-----------|--------|--------|
+| g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh | 500.000000 GNOT | $0.048120 | $24.060000 | 100% | OK |
+
+frozen positions keep their entry prices as evidence; nothing is hidden or deleted while the feed is down.
+
+alice:    data: "44050765ugnot"
+demo-bob: data: "937529ugnot"
+
+== staleness demo COMPLETE: frozen revert + withdraw-while-frozen + recovery all on chain ==

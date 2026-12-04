@@ -1,0 +1,274 @@
+feeder: 2026/11/27 15:32:04 start: interval=1m0s mode=BROADCAST remote=https://rpc.onyx.testnets.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/11/27 15:33:04 cycle 1 (HEALTHY, 59.351s): kucoin $0.045060 HEIGHT:     1452944 | kraken $0.045000 HEIGHT:     1452957 | coingecko $0.045004 HEIGHT:     1452959
+feeder: 2026/11/27 15:34:25 cycle 2 (HEALTHY, 21.114s): kucoin $0.045160 HEIGHT:     1452979 | kraken $0.045000 HEIGHT:     1452981 | coingecko $0.045015 HEIGHT:     1452983
+feeder: 2026/11/27 15:35:59 cycle 3 (HEALTHY, 34.343s): kucoin $0.045150 HEIGHT:     1453003 | kraken $0.045000 HEIGHT:     1453006 | coingecko $0.045070 HEIGHT:     1453009
+feeder: 2026/11/27 15:37:27 cycle 4 (HEALTHY, 27.24s): kucoin $0.045150 HEIGHT:     1453029 | kraken $0.045120 HEIGHT:     1453031 | coingecko $0.045118 HEIGHT:     1453033
+feeder: 2026/11/27 15:39:08 cycle 5 (HEALTHY, 41.627s): kucoin $0.045190 HEIGHT:     1453058 | kraken $0.045040 HEIGHT:     1453060 | coingecko $0.045094 HEIGHT:     1453061
+feeder: 2026/11/27 15:40:35 cycle 6 (HEALTHY, 27.123s): kucoin $0.045070 HEIGHT:     1453080 | kraken $0.045040 HEIGHT:     1453083 | coingecko $0.045133 HEIGHT:     1453085
+feeder: 2026/11/27 15:42:07 cycle 7 (HEALTHY, 31.389s): kucoin $0.045110 HEIGHT:     1453106 | kraken $0.045040 HEIGHT:     1453109 | coingecko $0.045064 HEIGHT:     1453112
+feeder: 2026/11/27 15:43:41 cycle 8 (HEALTHY, 33.733s): kucoin $0.045240 HEIGHT:     1453134 | kraken $0.045040 HEIGHT:     1453136 | coingecko $0.045083 HEIGHT:     1453138
+feeder: 2026/11/27 15:44:54 cycle 9 (HEALTHY, 13.492s): kucoin $0.045180 HEIGHT:     1453158 | kraken $0.045180 HEIGHT:     1453159 | coingecko $0.045113 HEIGHT:     1453160
+feeder: 2026/11/27 15:46:12 cycle 10 (HEALTHY, 17.933s): kucoin $0.045180 HEIGHT:     1453180 | kraken $0.045190 HEIGHT:     1453182 | coingecko $0.045174 HEIGHT:     1453183
+feeder: 2026/11/27 15:47:40 cycle 11 (HEALTHY, 27.658s): kucoin $0.045040 HEIGHT:     1453201 | kraken $0.044980 HEIGHT:     1453203 | coingecko $0.045220 HEIGHT:     1453206
+feeder: 2026/11/27 15:49:02 cycle 12 (BELOW-QUORUM, 22.014s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken FETCH-ERR(kraken: request failed: Get "https://api.kraken.com/0/public/Ticker?pair=GNOTUSD": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | coingecko FETCH-ERR(coingecko: request failed: Get "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts))
+feeder: 2026/11/27 15:50:50 cycle 13 (HEALTHY, 47.681s): kucoin $0.045080 HEIGHT:     1453255 | kraken $0.044970 HEIGHT:     1453259 | coingecko $0.045064 HEIGHT:     1453261
+feeder: 2026/11/27 15:52:10 cycle 14 (HEALTHY, 20.753s): kucoin $0.045160 HEIGHT:     1453280 | kraken $0.044830 HEIGHT:     1453281 | coingecko $0.045070 HEIGHT:     1453283
+feeder: 2026/11/27 15:53:59 cycle 15 (HEALTHY, 48.933s): kucoin $0.045230 HEIGHT:     1453306 | kraken $0.045080 HEIGHT:     1453312 | coingecko $0.045142 HEIGHT:     1453315
+feeder: 2026/11/27 15:55:21 cycle 16 (BELOW-QUORUM, 22.012s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken FETCH-ERR(kraken: request failed: Get "https://api.kraken.com/0/public/Ticker?pair=GNOTUSD": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | coingecko FETCH-ERR(coingecko: request failed: Get "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts))
+feeder: 2026/11/27 15:57:10 cycle 17 (HEALTHY, 48.208s): kucoin 45100 SUBMIT-ERR(kucoin: gnokey failed: exit status 1 (output: Enter password.
+--= Error =--
+Data: unable to call RPC method abci_query, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": read tcp 172.22.195.162:53024->104.20.18.193:443: read: connection reset by peer
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/query.go:110 - querying
+    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:216 - query account
+    2  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:352 - broadcast tx
+--= /Error =--)) | kraken $0.045040 HEIGHT:     1453364 | coingecko $0.045233 HEIGHT:     1453367
+feeder: 2026/11/27 15:58:24 cycle 18 (HEALTHY, 14.5s): kucoin $0.045100 HEIGHT:     1453386 | kraken $0.045000 HEIGHT:     1453387 | coingecko $0.045113 HEIGHT:     1453389
+feeder: 2026/11/27 15:59:57 cycle 19 (HEALTHY, 32.507s): kucoin $0.045060 HEIGHT:     1453408 | kraken $0.045130 HEIGHT:     1453410 | coingecko $0.045072 HEIGHT:     1453415
+feeder: 2026/11/27 16:01:12 cycle 20 (HEALTHY, 15.128s): kucoin $0.045050 HEIGHT:     1453434 | kraken $0.045080 HEIGHT:     1453435 | coingecko $0.045051 HEIGHT:     1453437
+feeder: 2026/11/27 16:04:09 cycle 21 (BELOW-QUORUM, 1m57.022s): kucoin 45160 SUBMIT-ERR(kucoin: gnokey failed: exit status 1 (output: Enter password.
+--= Error =--
+Data: unable to call RPC method abci_query, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": read tcp 172.22.195.162:54688->172.66.162.136:443: read: connection reset by peer
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/query.go:110 - querying
+    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:216 - query account
+    2  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:352 - broadcast tx
+--= /Error =--)) | kraken $0.045080 HEIGHT:     1453470 | coingecko 44980 SUBMIT-ERR(coingecko: gnokey failed: signal: killed (output: Enter password.))
+feeder: 2026/11/27 16:05:31 cycle 22 (BELOW-QUORUM, 22.011s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken FETCH-ERR(kraken: request failed: Get "https://api.kraken.com/0/public/Ticker?pair=GNOTUSD": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | coingecko FETCH-ERR(coingecko: request failed: Get "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts))
+feeder: 2026/11/27 16:06:53 cycle 23 (BELOW-QUORUM, 22.011s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken FETCH-ERR(kraken: request failed: Get "https://api.kraken.com/0/public/Ticker?pair=GNOTUSD": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | coingecko FETCH-ERR(coingecko: request failed: Get "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts))
+feeder: 2026/11/27 16:06:53 ALERT: FEED DOWN - 3 consecutive cycle(s) below quorum (~2m44s so far, 0 healthy source(s) in the last cycle); no fresh price is being published. Check whether every source fails identically (shared client/connection problem) or only some do (source problem).
+feeder: 2026/11/27 16:08:15 cycle 24 (BELOW-QUORUM, 22.012s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken FETCH-ERR(kraken: request failed: Get "https://api.kraken.com/0/public/Ticker?pair=GNOTUSD": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | coingecko FETCH-ERR(coingecko: request failed: Get "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts))
+feeder: 2026/11/27 16:09:37 cycle 25 (BELOW-QUORUM, 22.008s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken FETCH-ERR(kraken: request failed: Get "https://api.kraken.com/0/public/Ticker?pair=GNOTUSD": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | coingecko FETCH-ERR(coingecko: request failed: Get "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts))
+feeder: 2026/11/27 16:12:34 cycle 26 (BELOW-QUORUM, 1m57.02s): kucoin 45150 SUBMIT-ERR(kucoin: gnokey failed: exit status 1 (output: Enter password.
+--= Error =--
+Data: unable to call RPC method abci_query, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": context deadline exceeded
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/broadcast.go:350 - simulate tx
+    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:352 - broadcast tx
+--= /Error =--)) | kraken 44990 SUBMIT-ERR(kraken: gnokey failed: signal: killed (output: Enter password.)) | coingecko 45067 SUBMIT-ERR(coingecko: gnokey failed: context deadline exceeded (output: ))
+feeder: 2026/11/27 16:13:56 cycle 27 (BELOW-QUORUM, 22.014s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken FETCH-ERR(kraken: request failed: Get "https://api.kraken.com/0/public/Ticker?pair=GNOTUSD": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | coingecko FETCH-ERR(coingecko: request failed: Get "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts))
+feeder: 2026/11/27 16:15:11 cycle 28 (HEALTHY, 14.824s): kucoin $0.045090 HEIGHT:     1453670 | kraken $0.045090 HEIGHT:     1453671 | coingecko $0.045027 HEIGHT:     1453672
+feeder: 2026/11/27 16:15:11 RECOVERED: feed is answering again after 7 failed cycle(s) (~11m2s down); 3 healthy source(s) now
+feeder: 2026/11/27 16:16:29 cycle 29 (HEALTHY, 17.934s): kucoin $0.045070 HEIGHT:     1453690 | kraken $0.045120 HEIGHT:     1453691 | coingecko $0.045038 HEIGHT:     1453692
+feeder: 2026/11/27 16:17:42 cycle 30 (HEALTHY, 13.488s): kucoin $0.045070 HEIGHT:     1453712 | kraken $0.045080 HEIGHT:     1453713 | coingecko $0.045060 HEIGHT:     1453714
+feeder: 2026/11/27 16:18:54 cycle 31 (HEALTHY, 11.897s): kucoin $0.045150 HEIGHT:     1453732 | kraken $0.045100 HEIGHT:     1453733 | coingecko $0.045021 HEIGHT:     1453734
+feeder: 2026/11/27 16:20:11 cycle 32 (HEALTHY, 16.72s): kucoin $0.045080 HEIGHT:     1453752 | kraken $0.044990 HEIGHT:     1453753 | coingecko $0.045107 HEIGHT:     1453754
+feeder: 2026/11/27 16:21:29 cycle 33 (HEALTHY, 18.293s): kucoin $0.045080 HEIGHT:     1453774 | kraken $0.044960 HEIGHT:     1453775 | coingecko $0.045039 HEIGHT:     1453776
+feeder: 2026/11/27 16:22:45 cycle 34 (HEALTHY, 15.647s): kucoin $0.045040 HEIGHT:     1453796 | kraken $0.044960 HEIGHT:     1453797 | coingecko $0.045087 HEIGHT:     1453798
+feeder: 2026/11/27 16:24:02 cycle 35 (HEALTHY, 16.628s): kucoin $0.045050 HEIGHT:     1453818 | kraken $0.045070 HEIGHT:     1453819 | coingecko $0.045027 HEIGHT:     1453820
+feeder: 2026/11/27 16:25:13 cycle 36 (HEALTHY, 11.585s): kucoin $0.045060 HEIGHT:     1453837 | kraken $0.044930 HEIGHT:     1453838 | coingecko $0.044996 HEIGHT:     1453839
+feeder: 2026/11/27 16:26:28 cycle 37 (HEALTHY, 14.27s): kucoin $0.045070 HEIGHT:     1453858 | kraken $0.045040 HEIGHT:     1453859 | coingecko $0.045016 HEIGHT:     1453861
+feeder: 2026/11/27 16:27:51 cycle 38 (HEALTHY, 23.183s): kucoin $0.045150 HEIGHT:     1453879 | kraken $0.044950 HEIGHT:     1453881 | coingecko $0.045030 HEIGHT:     1453883
+feeder: 2026/11/27 16:29:13 cycle 39 (HEALTHY, 22.377s): kucoin $0.045060 HEIGHT:     1453901 | kraken $0.044950 HEIGHT:     1453904 | coingecko $0.045020 HEIGHT:     1453906
+feeder: 2026/11/27 16:30:35 cycle 40 (HEALTHY, 21.636s): kucoin $0.045050 HEIGHT:     1453925 | kraken $0.044950 HEIGHT:     1453927 | coingecko $0.045095 HEIGHT:     1453929
+feeder: 2026/11/27 16:31:46 cycle 41 (HEALTHY, 11.508s): kucoin $0.045100 HEIGHT:     1453948 | kraken $0.045030 HEIGHT:     1453949 | coingecko $0.044989 HEIGHT:     1453950
+feeder: 2026/11/27 16:32:59 cycle 42 (HEALTHY, 12.295s): kucoin $0.045130 HEIGHT:     1453967 | kraken $0.044960 HEIGHT:     1453968 | coingecko $0.045040 HEIGHT:     1453969
+feeder: 2026/11/27 16:34:14 cycle 43 (HEALTHY, 15.595s): kucoin $0.045040 HEIGHT:     1453989 | kraken $0.044910 HEIGHT:     1453990 | coingecko $0.044997 HEIGHT:     1453991
+feeder: 2026/11/27 16:35:30 cycle 44 (HEALTHY, 15.325s): kucoin $0.045090 HEIGHT:     1454009 | kraken $0.044910 HEIGHT:     1454010 | coingecko $0.045007 HEIGHT:     1454012
+feeder: 2026/11/27 16:36:46 cycle 45 (HEALTHY, 15.847s): kucoin $0.045120 HEIGHT:     1454030 | kraken $0.045130 HEIGHT:     1454031 | coingecko $0.045106 HEIGHT:     1454032
+feeder: 2026/11/27 16:38:39 cycle 46 (HEALTHY, 53.6s): kucoin $0.045080 HEIGHT:     1454051 | kraken $0.045080 HEIGHT:     1454052 | coingecko 45062 SUBMIT-ERR(coingecko: gnokey failed: exit status 1 (output: Enter password.
+--= Error =--
+Data: unable to call RPC method abci_query, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": EOF
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/broadcast.go:350 - simulate tx
+    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:352 - broadcast tx
+--= /Error =--))
+feeder: 2026/11/27 16:40:21 cycle 47 (HEALTHY, 41.204s): kucoin $0.045100 HEIGHT:     1454087 | kraken $0.045110 HEIGHT:     1454090 | coingecko $0.045071 HEIGHT:     1454094
+feeder: 2026/11/27 16:41:50 cycle 48 (HEALTHY, 29.568s): kucoin $0.045060 HEIGHT:     1454114 | kraken $0.044940 HEIGHT:     1454116 | coingecko $0.045028 HEIGHT:     1454118
+feeder: 2026/11/27 16:43:12 cycle 49 (HEALTHY, 21.317s): kucoin $0.045100 HEIGHT:     1454138 | kraken $0.045080 HEIGHT:     1454139 | coingecko $0.045085 HEIGHT:     1454141
+feeder: 2026/11/27 16:44:30 cycle 50 (HEALTHY, 18.585s): kucoin $0.045070 HEIGHT:     1454159 | kraken $0.044970 HEIGHT:     1454161 | coingecko $0.045020 HEIGHT:     1454163
+feeder: 2026/11/27 16:45:49 cycle 51 (HEALTHY, 19.132s): kucoin $0.045070 HEIGHT:     1454182 | kraken $0.044970 HEIGHT:     1454183 | coingecko $0.045037 HEIGHT:     1454185
+feeder: 2026/11/27 16:47:04 cycle 52 (HEALTHY, 14.256s): kucoin $0.045010 HEIGHT:     1454204 | kraken $0.044970 HEIGHT:     1454205 | coingecko $0.045029 HEIGHT:     1454206
+feeder: 2026/11/27 16:48:19 cycle 53 (HEALTHY, 15.44s): kucoin $0.045010 HEIGHT:     1454225 | kraken $0.044970 HEIGHT:     1454226 | coingecko $0.045009 HEIGHT:     1454228
+feeder: 2026/11/27 16:49:33 cycle 54 (HEALTHY, 14.283s): kucoin $0.045090 HEIGHT:     1454245 | kraken $0.045100 HEIGHT:     1454246 | coingecko $0.044961 HEIGHT:     1454247
+feeder: 2026/11/27 16:52:03 cycle 55 (HEALTHY, 1m29.064s): kucoin $0.045120 HEIGHT:     1454269 | kraken $0.044990 HEIGHT:     1454271 | coingecko 45053 SUBMIT-ERR(coingecko: gnokey failed: exit status 1 (output: Enter password.
+--= Error =--
+Data: unable to call RPC method abci_query, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": context deadline exceeded
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/broadcast.go:350 - simulate tx
+    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:352 - broadcast tx
+--= /Error =--))
+feeder: 2026/11/27 16:53:26 cycle 56 (HEALTHY, 23.204s): kucoin $0.045090 HEIGHT:     1454308 | kraken $0.045010 HEIGHT:     1454310 | coingecko $0.045064 HEIGHT:     1454312
+feeder: 2026/11/27 16:54:58 cycle 57 (HEALTHY, 32.607s): kucoin $0.045010 HEIGHT:     1454332 | kraken $0.044980 HEIGHT:     1454336 | coingecko $0.045054 HEIGHT:     1454338
+feeder: 2026/11/27 16:56:28 cycle 58 (HEALTHY, 29.409s): kucoin $0.045100 HEIGHT:     1454361 | kraken $0.044980 HEIGHT:     1454363 | coingecko $0.045024 HEIGHT:     1454364
+feeder: 2026/11/27 16:57:41 cycle 59 (HEALTHY, 13.099s): kucoin $0.045130 HEIGHT:     1454381 | kraken $0.045160 HEIGHT:     1454382 | coingecko $0.045093 HEIGHT:     1454383
+feeder: 2026/11/27 16:59:03 cycle 60 (HEALTHY, 22.169s): kucoin $0.045210 HEIGHT:     1454402 | kraken $0.045040 HEIGHT:     1454403 | coingecko $0.045107 HEIGHT:     1454407
+feeder: 2026/11/27 17:00:21 cycle 61 (HEALTHY, 17.654s): kucoin $0.045170 HEIGHT:     1454426 | kraken $0.045080 HEIGHT:     1454427 | coingecko $0.045172 HEIGHT:     1454428
+feeder: 2026/11/27 17:01:36 cycle 62 (HEALTHY, 15.413s): kucoin $0.045200 HEIGHT:     1454445 | kraken $0.045080 HEIGHT:     1454446 | coingecko $0.045134 HEIGHT:     1454447
+feeder: 2026/11/27 17:02:59 cycle 63 (HEALTHY, 22.847s): kucoin $0.045280 HEIGHT:     1454465 | kraken $0.045220 HEIGHT:     1454467 | coingecko $0.045167 HEIGHT:     1454469
+feeder: 2026/11/27 17:04:13 cycle 64 (HEALTHY, 13.838s): kucoin $0.045280 HEIGHT:     1454489 | kraken $0.045180 HEIGHT:     1454490 | coingecko $0.045237 HEIGHT:     1454491
+feeder: 2026/11/27 17:05:29 cycle 65 (HEALTHY, 15.75s): kucoin $0.045250 HEIGHT:     1454511 | kraken $0.045250 HEIGHT:     1454512 | coingecko $0.045265 HEIGHT:     1454513
+feeder: 2026/11/27 17:06:46 cycle 66 (HEALTHY, 16.682s): kucoin $0.045190 HEIGHT:     1454530 | kraken $0.045150 HEIGHT:     1454531 | coingecko $0.045216 HEIGHT:     1454533
+feeder: 2026/11/27 17:08:08 cycle 67 (BELOW-QUORUM, 22.025s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken FETCH-ERR(kraken: request failed: Get "https://api.kraken.com/0/public/Ticker?pair=GNOTUSD": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | coingecko FETCH-ERR(coingecko: request failed: Get "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts))
+feeder: 2026/11/27 17:09:19 cycle 68 (HEALTHY, 11.454s): kucoin $0.045330 HEIGHT:     1454574 | kraken $0.045140 HEIGHT:     1454575 | coingecko $0.045233 HEIGHT:     1454576
+feeder: 2026/11/27 17:10:32 cycle 69 (HEALTHY, 12.804s): kucoin $0.045270 HEIGHT:     1454593 | kraken $0.045140 HEIGHT:     1454594 | coingecko $0.045294 HEIGHT:     1454595
+feeder: 2026/11/27 17:11:47 cycle 70 (HEALTHY, 15.453s): kucoin $0.045230 HEIGHT:     1454613 | kraken $0.045240 HEIGHT:     1454615 | coingecko $0.045323 HEIGHT:     1454616
+feeder: 2026/11/27 17:13:01 cycle 71 (HEALTHY, 13.724s): kucoin $0.045220 HEIGHT:     1454636 | kraken $0.045240 HEIGHT:     1454637 | coingecko $0.045199 HEIGHT:     1454638
+feeder: 2026/11/27 17:14:17 cycle 72 (HEALTHY, 15.767s): kucoin $0.045260 HEIGHT:     1454656 | kraken $0.045150 HEIGHT:     1454657 | coingecko $0.045141 HEIGHT:     1454658
+feeder: 2026/11/27 17:15:33 cycle 73 (HEALTHY, 15.745s): kucoin $0.045270 HEIGHT:     1454677 | kraken $0.045180 HEIGHT:     1454679 | coingecko $0.045275 HEIGHT:     1454680
+feeder: 2026/11/27 17:16:54 cycle 74 (HEALTHY, 21.466s): kucoin $0.045250 HEIGHT:     1454699 | kraken $0.045180 HEIGHT:     1454701 | coingecko $0.045255 HEIGHT:     1454703
+feeder: 2026/11/27 17:18:14 cycle 75 (HEALTHY, 20.027s): kucoin $0.045260 HEIGHT:     1454721 | kraken $0.045130 HEIGHT:     1454723 | coingecko $0.045177 HEIGHT:     1454724
+feeder: 2026/11/27 17:19:54 cycle 76 (HEALTHY, 39.187s): kucoin $0.045230 HEIGHT:     1454746 | kraken $0.045150 HEIGHT:     1454749 | coingecko $0.045194 HEIGHT:     1454751
+feeder: 2026/11/27 17:21:07 cycle 77 (HEALTHY, 13.446s): kucoin $0.045260 HEIGHT:     1454771 | kraken $0.045290 HEIGHT:     1454772 | coingecko $0.045159 HEIGHT:     1454773
+feeder: 2026/11/27 17:22:20 cycle 78 (HEALTHY, 13.076s): kucoin $0.045250 HEIGHT:     1454791 | kraken $0.045130 HEIGHT:     1454792 | coingecko $0.045227 HEIGHT:     1454793
+feeder: 2026/11/27 17:24:22 cycle 79 (HEALTHY, 1m2.065s): kucoin 45270 SUBMIT-ERR(kucoin: gnokey failed: exit status 1 (output: Enter password.
+--= Error =--
+Data: unable to call RPC method abci_query, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": read tcp 172.22.195.162:36082->172.66.162.136:443: read: connection reset by peer
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/broadcast.go:350 - simulate tx
+    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:352 - broadcast tx
+--= /Error =--)) | kraken $0.045130 HEIGHT:     1454826 | coingecko $0.045223 HEIGHT:     1454828
+feeder: 2026/11/27 17:25:50 cycle 80 (HEALTHY, 27.812s): kucoin $0.045250 HEIGHT:     1454847 | kraken $0.045130 HEIGHT:     1454848 | coingecko $0.045262 HEIGHT:     1454851
+feeder: 2026/11/27 17:27:08 cycle 81 (HEALTHY, 17.761s): kucoin $0.045250 HEIGHT:     1454870 | kraken $0.045290 HEIGHT:     1454871 | coingecko $0.045195 HEIGHT:     1454872
+feeder: 2026/11/27 17:28:33 cycle 82 (HEALTHY, 24.912s): kucoin $0.045240 HEIGHT:     1454892 | kraken $0.045120 HEIGHT:     1454894 | coingecko $0.045208 HEIGHT:     1454896
+feeder: 2026/11/27 17:29:54 cycle 83 (HEALTHY, 21.627s): kucoin $0.045260 HEIGHT:     1454916 | kraken $0.045260 HEIGHT:     1454918 | coingecko $0.045184 HEIGHT:     1454920
+feeder: 2026/11/27 17:31:38 cycle 84 (HEALTHY, 43.573s): kucoin $0.045200 HEIGHT:     1454944 | kraken $0.045120 HEIGHT:     1454946 | coingecko $0.045219 HEIGHT:     1454948
+feeder: 2026/11/27 17:32:52 cycle 85 (HEALTHY, 14.387s): kucoin $0.045190 HEIGHT:     1454968 | kraken $0.045120 HEIGHT:     1454969 | coingecko $0.045178 HEIGHT:     1454970
+feeder: 2026/11/27 17:34:23 cycle 86 (HEALTHY, 30.053s): kucoin $0.045180 HEIGHT:     1454990 | kraken $0.045120 HEIGHT:     1454991 | coingecko $0.045147 HEIGHT:     1454994
+feeder: 2026/11/27 17:36:30 cycle 87 (HEALTHY, 1m7.489s): kucoin $0.045300 HEIGHT:     1455019 | kraken $0.045300 HEIGHT:     1455021 | coingecko 45166 SUBMIT-ERR(coingecko: gnokey failed: exit status 1 (output: Enter password.
+--= Error =--
+Data: unable to call RPC method abci_query, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": read tcp 172.22.195.162:54306->104.20.18.193:443: read: connection reset by peer
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/broadcast.go:350 - simulate tx
+    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:352 - broadcast tx
+--= /Error =--))
+feeder: 2026/11/27 17:37:44 cycle 88 (HEALTHY, 13.643s): kucoin $0.045260 HEIGHT:     1455049 | kraken $0.045190 HEIGHT:     1455050 | coingecko $0.045227 HEIGHT:     1455051
+feeder: 2026/11/27 17:39:06 cycle 89 (HEALTHY, 22.187s): kucoin $0.045230 HEIGHT:     1455069 | kraken $0.045190 HEIGHT:     1455071 | coingecko $0.045236 HEIGHT:     1455073
+feeder: 2026/11/27 17:40:39 cycle 90 (HEALTHY, 33.447s): kucoin $0.045210 HEIGHT:     1455093 | kraken $0.045190 HEIGHT:     1455095 | coingecko $0.045225 HEIGHT:     1455099
+feeder: 2026/11/27 17:43:36 cycle 91 (BELOW-QUORUM, 1m57.032s): kucoin 45220 SUBMIT-ERR(kucoin: gnokey failed: exit status 1 (output: Enter password.
+--= Error =--
+Data: unable to call RPC method abci_query, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": context deadline exceeded
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/query.go:110 - querying
+    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:216 - query account
+    2  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:352 - broadcast tx
+--= /Error =--)) | kraken 45110 SUBMIT-ERR(kraken: gnokey failed: signal: killed (output: Enter password.)) | coingecko 45206 SUBMIT-ERR(coingecko: gnokey failed: context deadline exceeded (output: ))
+feeder: 2026/11/27 17:44:58 cycle 92 (BELOW-QUORUM, 22.013s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken FETCH-ERR(kraken: request failed: Get "https://api.kraken.com/0/public/Ticker?pair=GNOTUSD": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | coingecko FETCH-ERR(coingecko: request failed: Get "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts))
+feeder: 2026/11/27 17:46:47 cycle 93 (HEALTHY, 48.719s): kucoin $0.045320 HEIGHT:     1455194 | kraken $0.045140 HEIGHT:     1455196 | coingecko 45234 SUBMIT-ERR(coingecko: gnokey failed: exit status 1 (output: Enter password.
+--= Error =--
+Data: unable to call RPC method abci_query, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": read tcp 172.22.195.162:53906->172.66.162.136:443: read: connection reset by peer
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/broadcast.go:350 - simulate tx
+    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:352 - broadcast tx
+--= /Error =--))
+feeder: 2026/11/27 17:48:08 cycle 94 (HEALTHY, 20.345s): kucoin $0.045300 HEIGHT:     1455221 | kraken $0.045350 HEIGHT:     1455223 | coingecko $0.045253 HEIGHT:     1455224
+feeder: 2026/11/27 17:49:35 cycle 95 (HEALTHY, 27.663s): kucoin $0.045320 HEIGHT:     1455244 | kraken $0.045280 HEIGHT:     1455247 | coingecko $0.045277 HEIGHT:     1455249
+feeder: 2026/11/27 17:50:57 cycle 96 (HEALTHY, 21.371s): kucoin $0.045280 HEIGHT:     1455269 | kraken $0.045340 HEIGHT:     1455271 | coingecko $0.045325 HEIGHT:     1455272
+feeder: 2026/11/27 17:52:19 cycle 97 (BELOW-QUORUM, 22.016s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken FETCH-ERR(kraken: request failed: Get "https://api.kraken.com/0/public/Ticker?pair=GNOTUSD": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | coingecko FETCH-ERR(coingecko: request failed: Get "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts))
+feeder: 2026/11/27 17:54:02 cycle 98 (HEALTHY, 43.427s): kucoin $0.045300 HEIGHT:     1455317 | kraken $0.045190 HEIGHT:     1455321 | coingecko $0.045280 HEIGHT:     1455324
+feeder: 2026/11/27 17:55:24 cycle 99 (BELOW-QUORUM, 22.011s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken FETCH-ERR(kraken: request failed: Get "https://api.kraken.com/0/public/Ticker?pair=GNOTUSD": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | coingecko FETCH-ERR(coingecko: request failed: Get "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts))
+feeder: 2026/11/27 17:56:46 cycle 100 (BELOW-QUORUM, 22.012s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken FETCH-ERR(kraken: request failed: Get "https://api.kraken.com/0/public/Ticker?pair=GNOTUSD": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | coingecko FETCH-ERR(coingecko: request failed: Get "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts))
+feeder: 2026/11/27 17:58:15 cycle 101 (HEALTHY, 29.225s): kucoin $0.045310 HEIGHT:     1455392 | kraken $0.045340 HEIGHT:     1455394 | coingecko $0.045281 HEIGHT:     1455395
+feeder: 2026/11/27 17:59:42 cycle 102 (HEALTHY, 26.484s): kucoin $0.045340 HEIGHT:     1455415 | kraken $0.045220 HEIGHT:     1455416 | coingecko $0.045275 HEIGHT:     1455418
+feeder: 2026/11/27 18:01:00 cycle 103 (HEALTHY, 18.593s): kucoin $0.045330 HEIGHT:     1455436 | kraken $0.045200 HEIGHT:     1455438 | coingecko $0.045301 HEIGHT:     1455440
+feeder: 2026/11/27 18:02:21 cycle 104 (HEALTHY, 20.828s): kucoin $0.045250 HEIGHT:     1455461 | kraken $0.045160 HEIGHT:     1455462 | coingecko $0.045272 HEIGHT:     1455464
+feeder: 2026/11/27 18:03:47 cycle 105 (HEALTHY, 25.704s): kucoin $0.045290 HEIGHT:     1455483 | kraken $0.045170 HEIGHT:     1455485 | coingecko $0.045299 HEIGHT:     1455487
+feeder: 2026/11/27 18:05:13 cycle 106 (HEALTHY, 25.883s): kucoin $0.045330 HEIGHT:     1455507 | kraken $0.045170 HEIGHT:     1455510 | coingecko $0.045222 HEIGHT:     1455512
+feeder: 2026/11/27 18:06:34 cycle 107 (HEALTHY, 21.241s): kucoin $0.045320 HEIGHT:     1455531 | kraken $0.045220 HEIGHT:     1455533 | coingecko $0.045299 HEIGHT:     1455535
+feeder: 2026/11/27 18:07:58 cycle 108 (HEALTHY, 23.309s): kucoin $0.045290 HEIGHT:     1455554 | kraken $0.045190 HEIGHT:     1455555 | coingecko $0.045293 HEIGHT:     1455557
+feeder: 2026/11/27 18:09:20 cycle 109 (HEALTHY, 22.035s): kucoin $0.045280 HEIGHT:     1455577 | kraken $0.045140 HEIGHT:     1455579 | coingecko $0.045260 HEIGHT:     1455580
+feeder: 2026/11/27 18:10:38 cycle 110 (HEALTHY, 17.878s): kucoin $0.045200 HEIGHT:     1455600 | kraken $0.045160 HEIGHT:     1455601 | coingecko $0.045220 HEIGHT:     1455603
+feeder: 2026/11/27 18:12:04 cycle 111 (HEALTHY, 26.081s): kucoin $0.045200 HEIGHT:     1455622 | kraken $0.045130 HEIGHT:     1455624 | coingecko $0.045191 HEIGHT:     1455626
+feeder: 2026/11/27 18:13:26 cycle 112 (HEALTHY, 22.292s): kucoin $0.045150 HEIGHT:     1455646 | kraken $0.045200 HEIGHT:     1455648 | coingecko $0.045152 HEIGHT:     1455650
+feeder: 2026/11/27 18:14:45 cycle 113 (HEALTHY, 18.502s): kucoin $0.045140 HEIGHT:     1455669 | kraken $0.045040 HEIGHT:     1455671 | coingecko $0.045144 HEIGHT:     1455672
+feeder: 2026/11/27 18:16:08 cycle 114 (HEALTHY, 23.57s): kucoin $0.045150 HEIGHT:     1455690 | kraken $0.045040 HEIGHT:     1455692 | coingecko $0.045123 HEIGHT:     1455694
+feeder: 2026/11/27 18:17:34 cycle 115 (HEALTHY, 25.597s): kucoin $0.045160 HEIGHT:     1455714 | kraken $0.045120 HEIGHT:     1455716 | coingecko $0.045112 HEIGHT:     1455718
+feeder: 2026/11/27 18:18:55 cycle 116 (HEALTHY, 20.819s): kucoin $0.045120 HEIGHT:     1455738 | kraken $0.045010 HEIGHT:     1455740 | coingecko $0.045104 HEIGHT:     1455742
+feeder: 2026/11/27 18:20:20 cycle 117 (HEALTHY, 25.629s): kucoin $0.045120 HEIGHT:     1455761 | kraken $0.044990 HEIGHT:     1455763 | coingecko $0.045082 HEIGHT:     1455765
+feeder: 2026/11/27 18:21:47 cycle 118 (HEALTHY, 26.282s): kucoin $0.045130 HEIGHT:     1455786 | kraken $0.045010 HEIGHT:     1455788 | coingecko $0.045082 HEIGHT:     1455790
+feeder: 2026/11/27 18:23:08 cycle 119 (HEALTHY, 21.23s): kucoin $0.045150 HEIGHT:     1455809 | kraken $0.045120 HEIGHT:     1455811 | coingecko $0.045091 HEIGHT:     1455813
+feeder: 2026/11/27 18:24:35 cycle 120 (HEALTHY, 26.895s): kucoin $0.045170 HEIGHT:     1455831 | kraken $0.045050 HEIGHT:     1455834 | coingecko $0.045112 HEIGHT:     1455836
+feeder: 2026/11/27 18:26:00 cycle 121 (HEALTHY, 24.89s): kucoin $0.045200 HEIGHT:     1455856 | kraken $0.045080 HEIGHT:     1455858 | coingecko $0.045132 HEIGHT:     1455860
+feeder: 2026/11/27 18:27:31 cycle 122 (HEALTHY, 31.119s): kucoin $0.045160 HEIGHT:     1455883 | kraken $0.045060 HEIGHT:     1455885 | coingecko $0.045142 HEIGHT:     1455887
+feeder: 2026/11/27 18:28:47 cycle 123 (HEALTHY, 15.794s): kucoin $0.045150 HEIGHT:     1455905 | kraken $0.045090 HEIGHT:     1455906 | coingecko $0.045107 HEIGHT:     1455907
+feeder: 2026/11/27 18:30:06 cycle 124 (HEALTHY, 19.244s): kucoin $0.045160 HEIGHT:     1455926 | kraken $0.045180 HEIGHT:     1455928 | coingecko $0.045132 HEIGHT:     1455930
+feeder: 2026/11/27 18:31:28 cycle 125 (HEALTHY, 21.618s): kucoin $0.045170 HEIGHT:     1455949 | kraken $0.045160 HEIGHT:     1455951 | coingecko $0.045132 HEIGHT:     1455953
+feeder: 2026/11/27 18:32:50 cycle 126 (HEALTHY, 21.83s): kucoin $0.045230 HEIGHT:     1455970 | kraken $0.045240 HEIGHT:     1455972 | coingecko $0.045132 HEIGHT:     1455974
+feeder: 2026/11/27 18:34:10 cycle 127 (HEALTHY, 20.515s): kucoin $0.045170 HEIGHT:     1455993 | kraken $0.045050 HEIGHT:     1455995 | coingecko $0.045135 HEIGHT:     1455997
+feeder: 2026/11/27 18:35:25 cycle 128 (HEALTHY, 14.39s): kucoin $0.045210 HEIGHT:     1456016 | kraken $0.045150 HEIGHT:     1456017 | coingecko $0.045134 HEIGHT:     1456019
+feeder: 2026/11/27 18:36:43 cycle 129 (HEALTHY, 18.227s): kucoin $0.045180 HEIGHT:     1456038 | kraken $0.045070 HEIGHT:     1456039 | coingecko $0.045116 HEIGHT:     1456041
+feeder: 2026/11/27 18:38:05 cycle 130 (HEALTHY, 22.369s): kucoin $0.045130 HEIGHT:     1456061 | kraken $0.045020 HEIGHT:     1456063 | coingecko $0.045142 HEIGHT:     1456065
+feeder: 2026/11/27 18:39:25 cycle 131 (HEALTHY, 19.525s): kucoin $0.045170 HEIGHT:     1456084 | kraken $0.045040 HEIGHT:     1456086 | coingecko $0.045092 HEIGHT:     1456088
+feeder: 2026/11/27 18:40:45 cycle 132 (HEALTHY, 19.832s): kucoin $0.045200 HEIGHT:     1456106 | kraken $0.045210 HEIGHT:     1456108 | coingecko $0.045201 HEIGHT:     1456109
+feeder: 2026/11/27 18:42:14 cycle 133 (HEALTHY, 29.058s): kucoin $0.045200 HEIGHT:     1456129 | kraken $0.045210 HEIGHT:     1456131 | coingecko $0.045154 HEIGHT:     1456133
+feeder: 2026/11/27 18:43:31 cycle 134 (HEALTHY, 17.156s): kucoin $0.045190 HEIGHT:     1456153 | kraken $0.045080 HEIGHT:     1456155 | coingecko $0.045138 HEIGHT:     1456156
+feeder: 2026/11/27 18:44:50 cycle 135 (HEALTHY, 19.253s): kucoin $0.045160 HEIGHT:     1456175 | kraken $0.045070 HEIGHT:     1456177 | coingecko $0.045144 HEIGHT:     1456179
+feeder: 2026/11/27 18:46:10 cycle 136 (HEALTHY, 19.184s): kucoin $0.045210 HEIGHT:     1456197 | kraken $0.045210 HEIGHT:     1456199 | coingecko $0.045134 HEIGHT:     1456201
+feeder: 2026/11/27 18:47:28 cycle 137 (HEALTHY, 18.823s): kucoin $0.045240 HEIGHT:     1456219 | kraken $0.045200 HEIGHT:     1456221 | coingecko $0.045176 HEIGHT:     1456223
+feeder: 2026/11/27 18:48:48 cycle 138 (HEALTHY, 19.338s): kucoin $0.045210 HEIGHT:     1456241 | kraken $0.045210 HEIGHT:     1456243 | coingecko $0.045163 HEIGHT:     1456245
+feeder: 2026/11/27 18:50:01 cycle 139 (HEALTHY, 13.254s): kucoin $0.045170 HEIGHT:     1456263 | kraken $0.045120 HEIGHT:     1456264 | coingecko $0.045167 HEIGHT:     1456265
+feeder: 2026/11/27 18:51:22 cycle 140 (HEALTHY, 21.196s): kucoin $0.045150 HEIGHT:     1456284 | kraken $0.045210 HEIGHT:     1456286 | coingecko $0.045193 HEIGHT:     1456288
+feeder: 2026/11/27 18:52:45 cycle 141 (HEALTHY, 22.762s): kucoin $0.045220 HEIGHT:     1456308 | kraken $0.045110 HEIGHT:     1456310 | coingecko $0.045173 HEIGHT:     1456312
+feeder: 2026/11/27 18:54:07 cycle 142 (HEALTHY, 21.879s): kucoin $0.045220 HEIGHT:     1456331 | kraken $0.045100 HEIGHT:     1456333 | coingecko $0.045182 HEIGHT:     1456335
+feeder: 2026/11/27 18:55:32 cycle 143 (HEALTHY, 25.053s): kucoin $0.045170 HEIGHT:     1456355 | kraken $0.045110 HEIGHT:     1456357 | coingecko $0.045173 HEIGHT:     1456359
+feeder: 2026/11/27 18:56:54 cycle 144 (HEALTHY, 22.15s): kucoin $0.045160 HEIGHT:     1456378 | kraken $0.045060 HEIGHT:     1456380 | coingecko $0.045132 HEIGHT:     1456382
+feeder: 2026/11/27 18:58:16 cycle 145 (HEALTHY, 22.191s): kucoin $0.045140 HEIGHT:     1456401 | kraken $0.045060 HEIGHT:     1456403 | coingecko $0.045121 HEIGHT:     1456405
+feeder: 2026/11/27 18:59:34 cycle 146 (HEALTHY, 17.578s): kucoin $0.045150 HEIGHT:     1456424 | kraken $0.045130 HEIGHT:     1456425 | coingecko $0.045105 HEIGHT:     1456427
+feeder: 2026/11/27 19:00:53 cycle 147 (HEALTHY, 18.702s): kucoin $0.045180 HEIGHT:     1456446 | kraken $0.045030 HEIGHT:     1456448 | coingecko $0.045114 HEIGHT:     1456450
+feeder: 2026/11/27 19:02:10 cycle 148 (HEALTHY, 16.781s): kucoin $0.045240 HEIGHT:     1456468 | kraken $0.045090 HEIGHT:     1456469 | coingecko $0.045100 HEIGHT:     1456471
+feeder: 2026/11/27 19:03:24 cycle 149 (HEALTHY, 14.139s): kucoin $0.045290 HEIGHT:     1456491 | kraken $0.045170 HEIGHT:     1456492 | coingecko $0.045180 HEIGHT:     1456493
+feeder: 2026/11/27 19:04:43 cycle 150 (HEALTHY, 19.078s): kucoin $0.045180 HEIGHT:     1456511 | kraken $0.045220 HEIGHT:     1456512 | coingecko $0.045205 HEIGHT:     1456514
+feeder: 2026/11/27 19:05:56 cycle 151 (HEALTHY, 13.145s): kucoin $0.045210 HEIGHT:     1456533 | kraken $0.045050 HEIGHT:     1456534 | coingecko $0.045161 HEIGHT:     1456535
+feeder: 2026/11/27 19:07:09 cycle 152 (HEALTHY, 12.974s): kucoin $0.045220 HEIGHT:     1456553 | kraken $0.045220 HEIGHT:     1456554 | coingecko $0.045121 HEIGHT:     1456555
+feeder: 2026/11/27 19:08:20 cycle 153 (HEALTHY, 11.209s): kucoin $0.045170 HEIGHT:     1456574 | kraken $0.045120 HEIGHT:     1456575 | coingecko $0.045198 HEIGHT:     1456576
+feeder: 2026/11/27 19:09:39 cycle 154 (HEALTHY, 18.492s): kucoin $0.045300 HEIGHT:     1456595 | kraken $0.045120 HEIGHT:     1456597 | coingecko $0.045181 HEIGHT:     1456598
+feeder: 2026/11/27 19:10:55 cycle 155 (HEALTHY, 15.857s): kucoin $0.045110 HEIGHT:     1456617 | kraken $0.045210 HEIGHT:     1456618 | coingecko $0.045201 HEIGHT:     1456620
+feeder: 2026/11/27 19:12:13 cycle 156 (HEALTHY, 18.422s): kucoin $0.045370 HEIGHT:     1456639 | kraken $0.045140 HEIGHT:     1456641 | coingecko $0.045105 HEIGHT:     1456643
+feeder: 2026/11/27 19:13:26 cycle 157 (HEALTHY, 13.043s): kucoin $0.045210 HEIGHT:     1456661 | kraken $0.045110 HEIGHT:     1456662 | coingecko $0.045299 HEIGHT:     1456663
+feeder: 2026/11/27 19:14:45 cycle 158 (HEALTHY, 18.457s): kucoin $0.045280 HEIGHT:     1456682 | kraken $0.045180 HEIGHT:     1456683 | coingecko $0.045202 HEIGHT:     1456685
+feeder: 2026/11/27 19:16:22 cycle 159 (HEALTHY, 37.353s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken $0.045230 HEIGHT:     1456712 | coingecko $0.045262 HEIGHT:     1456714
+feeder: 2026/11/27 19:17:47 cycle 160 (HEALTHY, 25.094s): kucoin $0.045190 HEIGHT:     1456734 | kraken $0.045180 HEIGHT:     1456736 | coingecko $0.045164 HEIGHT:     1456738
+feeder: 2026/11/27 19:20:10 cycle 161 (HEALTHY, 1m22.739s): kucoin $0.045210 HEIGHT:     1456758 | kraken $0.045130 HEIGHT:     1456761 | coingecko 45173 SUBMIT-ERR(coingecko: gnokey failed: exit status 1 (output: Enter password.
+--= Error =--
+Data: unable to call RPC method broadcast_tx_commit, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": context deadline exceeded
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/broadcast.go:174 - broadcasting bytes
+    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:352 - broadcast tx
+--= /Error =--))
+feeder: 2026/11/27 19:21:36 cycle 162 (HEALTHY, 26.284s): kucoin $0.045210 HEIGHT:     1456797 | kraken $0.045130 HEIGHT:     1456800 | coingecko $0.045154 HEIGHT:     1456802
+feeder: 2026/11/27 19:23:04 cycle 163 (HEALTHY, 27.914s): kucoin $0.045230 HEIGHT:     1456822 | kraken $0.045130 HEIGHT:     1456824 | coingecko $0.045212 HEIGHT:     1456826
+feeder: 2026/11/27 19:24:13 cycle 164 (BELOW-QUORUM, 8.227s): kucoin $0.045270 HEIGHT:     1456846 | kraken 45290 SUBMIT-ERR(kraken: gnokey failed: exit status 1 (output: error initializing DB: resource temporarily unavailable)) | coingecko 45193 SUBMIT-ERR(coingecko: gnokey failed: exit status 1 (output: error initializing DB: resource temporarily unavailable))
+feeder: 2026/11/27 19:25:35 cycle 165 (HEALTHY, 22.773s): kucoin $0.045250 HEIGHT:     1456866 | kraken $0.045160 HEIGHT:     1456868 | coingecko $0.045236 HEIGHT:     1456870
+feeder: 2026/11/27 19:26:45 cycle 166 (BELOW-QUORUM, 9.73s): kucoin 45300 SUBMIT-ERR(kucoin: gnokey failed: exit status 1 (output: Enter password.
+--= Error =--
+Data: unable to sign transaction: unable to sign transaction bytes, error initializing DB: resource temporarily unavailable
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:352 - broadcast tx
+--= /Error =--)) | kraken $0.045330 HEIGHT:     1456889 | coingecko 45193 SUBMIT-ERR(coingecko: gnokey failed: exit status 1 (output: Enter password.
+--= Error =--
+Data: unable to sign transaction: unable to sign transaction bytes, error initializing DB: resource temporarily unavailable
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:352 - broadcast tx
+--= /Error =--))
+feeder: 2026/11/27 19:28:03 cycle 167 (HEALTHY, 17.839s): kucoin $0.045210 HEIGHT:     1456909 | kraken $0.045130 HEIGHT:     1456910 | coingecko $0.045266 HEIGHT:     1456911
+feeder: 2026/11/27 19:29:15 cycle 168 (HEALTHY, 11.872s): kucoin $0.045200 HEIGHT:     1456929 | kraken $0.045110 HEIGHT:     1456930 | coingecko $0.045214 HEIGHT:     1456931
+feeder: 2026/11/27 19:30:30 cycle 169 (HEALTHY, 15.554s): kucoin $0.045210 HEIGHT:     1456951 | kraken $0.045070 HEIGHT:     1456952 | coingecko $0.045156 HEIGHT:     1456953
+feeder: 2026/11/27 19:31:42 cycle 170 (HEALTHY, 11.692s): kucoin $0.045250 HEIGHT:     1456971 | kraken $0.045070 HEIGHT:     1456972 | coingecko $0.045233 HEIGHT:     1456973
+feeder: 2026/11/27 19:32:59 cycle 171 (HEALTHY, 17.154s): kucoin $0.045300 HEIGHT:     1456992 | kraken $0.045180 HEIGHT:     1456994 | coingecko $0.045213 HEIGHT:     1456995
+feeder: 2026/11/27 19:34:23 cycle 172 (HEALTHY, 23.849s): kucoin $0.045230 HEIGHT:     1457014 | kraken $0.045120 HEIGHT:     1457016 | coingecko $0.045255 HEIGHT:     1457018
+feeder: 2026/11/27 19:35:44 cycle 173 (HEALTHY, 21.008s): kucoin $0.045300 HEIGHT:     1457038 | kraken $0.045190 HEIGHT:     1457040 | coingecko $0.045205 HEIGHT:     1457042
+feeder: 2026/11/27 19:37:06 cycle 174 (HEALTHY, 22.115s): kucoin $0.045230 HEIGHT:     1457062 | kraken $0.045160 HEIGHT:     1457064 | coingecko $0.045264 HEIGHT:     1457066
+feeder: 2026/11/27 19:38:26 cycle 175 (HEALTHY, 19.383s): kucoin $0.045310 HEIGHT:     1457084 | kraken $0.045160 HEIGHT:     1457086 | coingecko $0.045205 HEIGHT:     1457088
+feeder: 2026/11/27 19:39:41 cycle 176 (HEALTHY, 15.184s): kucoin $0.045240 HEIGHT:     1457107 | kraken $0.045160 HEIGHT:     1457108 | coingecko $0.045285 HEIGHT:     1457109
+feeder: 2026/11/27 19:40:59 cycle 177 (HEALTHY, 17.964s): kucoin $0.045250 HEIGHT:     1457129 | kraken $0.045250 HEIGHT:     1457131 | coingecko $0.045235 HEIGHT:     1457132
+feeder: 2026/11/27 19:42:14 cycle 178 (HEALTHY, 14.936s): kucoin $0.045260 HEIGHT:     1457150 | kraken $0.045170 HEIGHT:     1457151 | coingecko $0.045217 HEIGHT:     1457153
+feeder: 2026/11/27 19:43:26 cycle 179 (HEALTHY, 12.459s): kucoin $0.045280 HEIGHT:     1457172 | kraken $0.045140 HEIGHT:     1457173 | coingecko $0.045244 HEIGHT:     1457174
+feeder: 2026/11/27 19:44:45 cycle 180 (HEALTHY, 18.683s): kucoin $0.045290 HEIGHT:     1457192 | kraken $0.045140 HEIGHT:     1457194 | coingecko $0.045263 HEIGHT:     1457196
+feeder: 2026/11/27 19:45:58 cycle 181 (HEALTHY, 12.496s): kucoin $0.045230 HEIGHT:     1457214 | kraken $0.045140 HEIGHT:     1457215 | coingecko $0.045214 HEIGHT:     1457216
+feeder: 2026/11/27 19:47:20 cycle 182 (HEALTHY, 22.312s): kucoin $0.045210 HEIGHT:     1457236 | kraken $0.045270 HEIGHT:     1457237 | coingecko $0.045195 HEIGHT:     1457239
+feeder: 2026/11/27 19:48:34 cycle 183 (HEALTHY, 13.93s): kucoin $0.045270 HEIGHT:     1457259 | kraken $0.045200 HEIGHT:     1457260 | coingecko $0.045217 HEIGHT:     1457261
+feeder: 2026/11/27 19:49:50 cycle 184 (HEALTHY, 16.127s): kucoin $0.045320 HEIGHT:     1457281 | kraken $0.045280 HEIGHT:     1457282 | coingecko $0.045235 HEIGHT:     1457283
+feeder: 2026/11/27 19:51:09 cycle 185 (HEALTHY, 18.452s): kucoin $0.045360 HEIGHT:     1457302 | kraken $0.045260 HEIGHT:     1457304 | coingecko $0.045275 HEIGHT:     1457305
+feeder: 2026/11/27 19:52:24 cycle 186 (HEALTHY, 15.191s): kucoin $0.045260 HEIGHT:     1457324 | kraken $0.045210 HEIGHT:     1457325 | coingecko $0.045225 HEIGHT:     1457326
+feeder: 2026/11/27 19:53:39 cycle 187 (HEALTHY, 15.453s): kucoin $0.045350 HEIGHT:     1457344 | kraken $0.045280 HEIGHT:     1457345 | coingecko $0.045186 HEIGHT:     1457347
+feeder: 2026/11/28 06:20:04 cycle 188 (HEALTHY, 1m26.466s): kucoin 45340 SUBMIT-ERR(kucoin: gnokey failed: exit status 1 (output: Enter password.
+--= Error =--
+Data: unable to call RPC method broadcast_tx_commit, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": context deadline exceeded
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/broadcast.go:174 - broadcasting bytes
+    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:352 - broadcast tx
+--= /Error =--)) | kraken $0.045300 HEIGHT:     1468035 | coingecko $0.045318 HEIGHT:     1468037
+feeder: 2026/11/28 06:21:36 cycle 189 (HEALTHY, 31.182s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken $0.046870 HEIGHT:     1468061 | coingecko $0.049234 HEIGHT:     1468062
+feeder: 2026/11/28 06:23:06 cycle 190 (HEALTHY, 30.121s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken $0.046870 HEIGHT:     1468087 | coingecko $0.049546 HEIGHT:     1468088
+feeder: 2026/11/28 06:24:33 cycle 191 (BELOW-QUORUM, 27.385s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken 46870 SUBMIT-ERR(kraken: gnokey failed: signal: killed (output: Enter password.)) | coingecko 49156 SUBMIT-ERR(coingecko: gnokey failed: context canceled (output: ))
+feeder: 2026/11/28 06:24:33 shutdown signal received; exiting

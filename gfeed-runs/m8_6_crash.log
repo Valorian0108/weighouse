@@ -1,0 +1,44 @@
+=== M8.6 crash cycle: median 43108 -> 39012 (-9.50%) · 2026-12-03 17:09:34 +0100 ===
+-- kucoin submits 39012
+   sim: GAS USED:   7540684  -> gw 8709490 fee 10886ugnot
+OK!
+HEIGHT:     1599500
+EVENTS:     [{"type":"PriceSubmitted","attrs":[{"key":"asset","value":"GNOT"},{"key":"source","value":"kucoin"},{"key":"price","value":"39012"},{"key":"height","value":"1599500"}],"pkg_path":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1"},{"type":"MedianUpdated","attrs":[{"key":"asset","value":"GNOT"},{"key":"median","value":"42900"},{"key":"included","value":"3"},{"key":"hei
+TX HASH:    FyAh7mk2DXNIqbsJkJ+LNJyyA1S+/WzOxwOjQin3VOg=
+-- kraken submits 39012
+   sim: GAS USED:   7519997  -> gw 8685596 fee 10856ugnot
+OK!
+HEIGHT:     1599502
+EVENTS:     [{"type":"PriceSubmitted","attrs":[{"key":"asset","value":"GNOT"},{"key":"source","value":"kraken"},{"key":"price","value":"39012"},{"key":"height","value":"1599502"}],"pkg_path":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1"},{"type":"MedianUpdated","attrs":[{"key":"asset","value":"GNOT"},{"key":"median","value":"39012"},{"key":"included","value":"2"},{"key":"hei
+TX HASH:    Rjp+dXuSAi734A1crjVHKcWwN0bjsAGJCrztB1Q3z0k=
+-- coingecko submits 39012
+   sim: GAS USED:   7634994  -> gw 8818418 fee 11023ugnot
+OK!
+HEIGHT:     1599504
+EVENTS:     [{"type":"PriceSubmitted","attrs":[{"key":"asset","value":"GNOT"},{"key":"source","value":"coingecko"},{"key":"price","value":"39012"},{"key":"height","value":"1599504"}],"pkg_path":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1"},{"type":"MedianUpdated","attrs":[{"key":"asset","value":"GNOT"},{"key":"median","value":"39012"},{"key":"included","value":"3"},{"key":"
+TX HASH:    Ql/l5IUsbnryMj+aP67o4k+nMvK+qmoH7nyAWOHRrgw=
+
+== wait 2 blocks for the median to republish ==
+
+== oracle render: expect median 39012 ANSWERING ==
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 1599507
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+## GNOT
+
+published median: $0.039012  (39012 raw)
+  published at height 1599504, 3 ago, from 3 source(s)
+GetPrice status:  ANSWERING
+quorum:           3 of 3 sources fresh (3 consistent, needs 2)
+
+
+== bank borrowers: expect the owner row LIQUIDATABLE ~0.97 ==
+## Borrowers
+
+| g1kyhz2wtpvjd3quhs4c28pe46zt39qqzvrg0g0n | 4.000000 GNOT | 0.119999 WUSD | 0.97 | LIQUIDATABLE |
+| g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 5.794082 GNOT | 0.149110 WUSD | 1.13 | OK |
+

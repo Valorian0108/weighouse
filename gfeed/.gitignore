@@ -1,0 +1,21 @@
+# Go / build artifacts
+*.exe
+*.test
+bin/
+vendor/
+
+# Keys & secrets — NEVER commit
+*.seed
+*.key
+keys/
+feeder/config.local.yaml
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# gno
+.gno/
+coverage.out

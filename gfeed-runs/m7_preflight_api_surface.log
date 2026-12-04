@@ -1,0 +1,72 @@
+date: 2026-11-30 13:13:04 +0100
+gno-src version: v1.8.0
+
+=== Q1a: stdlib namespaces in v1.8.0 ===
+README.md
+bufio
+builtin
+bytes
+chain
+crypto
+encoding
+errors
+generated.go
+gnowork.toml
+hash
+html
+internal
+io
+math
+native_gas.go
+native_gas_test.go
+native_gas_validate_test.go
+native_input_bounds_test.go
+net
+path
+regexp
+sort
+stdlibs.go
+strconv
+strings
+sys
+time
+unicode
+
+=== Q1b: anything named chain/ under stdlibs? ===
+/home/user_realz/gno-src/gnovm/stdlibs/chain
+(empty = v1.8.0 has no chain/* namespace; ale_lend's imports need a NEWER toolchain than our local source)
+
+=== Q1c: where are BankerTypeRealmSend / ChainHeight defined in v1.8.0? ===
+/home/user_realz/gno-src/gnovm/stdlibs/chain/runtime/native.go
+
+=== Q1d: 'realm' as a parameter type - any trace in v1.8.0 (gnovm pkg or docs)? ===
+/home/user_realz/gno-src/gnovm/pkg/doc/json_doc.go
+/home/user_realz/gno-src/gnovm/pkg/doc/json_doc_test.go
+/home/user_realz/gno-src/gnovm/pkg/gnolang/preprocess.go
+/home/user_realz/gno-src/gnovm/pkg/gnolang/op_call.go
+/home/user_realz/gno-src/gnovm/pkg/gnolang/machine.go
+/home/user_realz/gno-src/examples/gno.land/r/nt/grc20reg/v0/grc20reg.gno
+/home/user_realz/gno-src/examples/gno.land/r/nt/grc20reg/v0/grc20reg_test.gno
+/home/user_realz/gno-src/examples/gno.land/r/nt/commondao/v0/public_proposals.gno
+/home/user_realz/gno-src/examples/gno.land/r/nt/commondao/v0/public_test.gno
+/home/user_realz/gno-src/examples/gno.land/r/nt/commondao/v0/filetests/z_18_a_filetest.gno
+(empty = new-style realm-handle signatures absent from v1.8.0)
+
+=== Q2a: grc20 v0 canonical package present? ===
+examples_test.gno
+filetests
+gnomod.toml
+mock.gno
+tellers.gno
+tellers_test.gno
+token.gno
+token_test.gno
+types.gno
+
+=== Q2b: hook/callback/receive surface in grc20 v0? ===
+(empty = plain transfer semantics, no arbitrary-code callback on receive)
+
+=== Q3: Onyx node version via RPC /status ===
+curl: (28) Connection timed out after 30001 milliseconds
+
+PREFLIGHT1_DONE

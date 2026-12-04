@@ -1,0 +1,22 @@
+== vm/qfile feedmath (expect gnomod + files listed) ==
+Log: --= Error =--
+Data: &vm.InvalidFileError{abciError:vm.abciError{}}
+Msg Traces:
+== vm/qfile oracle ==
+Log: --= Error =--
+Data: &vm.InvalidFileError{abciError:vm.abciError{}}
+Msg Traces:
+== render probe (enabled?) ==
+--= Error =--
+Data: unable to call RPC method abci_query, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": read tcp 172.22.195.162:49054->104.20.18.193:443: read: connection reset by peer
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/query.go:110 - querying
+--= /Error =--
+
+== alice balance (pre-deploy was 53.4549 GNOT) ==
+--= Error =--
+Data: unable to call RPC method abci_query, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": read tcp 172.22.195.162:33594->172.66.162.136:443: read: connection reset by peer
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/query.go:110 - querying
+--= /Error =--
+

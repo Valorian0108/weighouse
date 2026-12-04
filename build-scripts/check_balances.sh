@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+export PATH="$HOME/.local/go/bin:$HOME/.gno/bin:$PATH"
+RPC="https://rpc.onyx.testnets.gno.land:443"
+echo "--- alice balance ---"
+gnokey query bank/balances/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh -remote "$RPC"
+echo "--- feeder-kucoin ---"
+gnokey query bank/balances/g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 -remote "$RPC"
+echo "--- feeder-kraken ---"
+gnokey query bank/balances/g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh -remote "$RPC"
+echo "--- feeder-coingecko ---"
+gnokey query bank/balances/g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw -remote "$RPC"

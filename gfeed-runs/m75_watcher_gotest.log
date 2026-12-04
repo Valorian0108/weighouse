@@ -1,0 +1,20 @@
+=== M7.5 watcher go gates: 2026-12-01 15:39:13 +0100 ===
+== gofmt -l (empty = clean) ==
+== gofmt -w then re-check ==
+gofmt done
+
+== go vet ==
+vet OK
+
+== go build ==
+build OK
+
+== go test (whole bot module: watch + existing packages) ==
+?   	github.com/Valorian0108/the_waag/bot/cmd/feeder	[no test files]
+?   	github.com/Valorian0108/the_waag/bot/cmd/quote	[no test files]
+?   	github.com/Valorian0108/the_waag/bot/cmd/watcher	[no test files]
+ok  	github.com/Valorian0108/the_waag/bot/fetch	(cached)
+ok  	github.com/Valorian0108/the_waag/bot/poll	(cached)
+ok  	github.com/Valorian0108/the_waag/bot/submit	(cached)
+ok  	github.com/Valorian0108/the_waag/bot/watch	0.009s
+go test exit: 0

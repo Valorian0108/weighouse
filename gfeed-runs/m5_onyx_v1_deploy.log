@@ -1,0 +1,35 @@
+
+================ 0. RPC stability probe (3 consecutive good queries) ================
+2026-11-28 16:40:48 +0100
+RPC STABLE after 3 probe(s)
+
+================ deploy gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 ================
+2026-11-28 16:41:00 +0100
+   sim: GAS USED:   104841761
+   -> broadcast gw 121092235 fee 151365ugnot
+   tx: OK!
+   tx: HEIGHT:     1478594
+   tx: TX HASH:    LCTNc/RntP8CzjDSSDKQ+HCnExjIwYMX57lrd/Dulo4=
+
+================ deploy gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v1 ================
+2026-11-28 16:41:18 +0100
+   sim: GAS USED:   62578833
+   -> broadcast gw 72278552 fee 90348ugnot
+   tx: OK!
+   tx: HEIGHT:     1478597
+   tx: TX HASH:    +R5XL4OAD3PeKgyT2Hym39Q0nRV886PNiKTd88u8hTI=
+
+================ register the three sources on oracle/v1 (alice) ================
+2026-11-28 16:41:28 +0100
+   sim: GAS USED:   742469  -> gw 857552 fee 1071ugnot
+!! TX FAILED for RegisterSource:
+	/usr/local/go/src/runtime/panic.go:783 +0x132
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*defaultStore).GetBlockNode(0x1d10780?, {{0xc181a06730, 0x42}, {0x0, 0x0}, {{0x0, 0x0}, {0x0, 0x0}, 0x0}})
+	/gnoroot/gnovm/pkg/gnolang/store.go:926 +0xf4
+github.com/gnolang/gno/gno.land/pkg/sdk/vm.(*VMKeeper).Call(_, {{0x1ce82f8, 0xc181c68900}, 0x1, {0x1ce56e0, 0xc08a595390}, {0x1ce84f0, 0xc17cc7a840}, {0xc0f632e5d0, 0x6}, ...}, ...)
+	/gnoroot/gno.land/pkg/sdk/vm/keeper.go:1345 +0x1aa
+github.com/gnolang/gno/gno.land/pkg/sdk/vm.vmHandler.handleMsgCall({_}, {{0x1ce82f8, 0xc181c68900}, 0x1, {0x1ce56e0, 0xc08a595390}, {0x1ce84f0, 0xc17cc7a840}, {0xc0f632e5d0, 0x6}, ...}, ...)
+	/gnoroot/gno.land/pkg/sdk/vm/handler.go:56 +0x85
+github.com/gnolang/gno/gno.land/pkg/sdk/vm.vmHandler.Process({_}, {{0x1ce82f8, 0xc181c68900}, 0x1, {0x1ce56e0, 0xc08a595390}, {0x1ce84f0, 0xc17cc7a840}, {0xc0f632e5d0, 0x6}, ...}, ...)
+... 48 more lines elided
+--= /Error =--

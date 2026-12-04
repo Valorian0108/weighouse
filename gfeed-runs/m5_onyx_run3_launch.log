@@ -1,0 +1,18 @@
+== stop leftover local rehearsal stack ==
+gnodev stopped
+== stop any previous onyx run (run1/run2 pidfiles + name sweep) ==
+/mnt/c/Users/USER/computing  logic/gfeed-runs/m5_onyx_run1.pid already gone
+/mnt/c/Users/USER/computing  logic/gfeed-runs/m5_onyx_run2.pid already gone
+== preflight: binary + v1 registration + balances ==
+-rwxr-xr-x 1 user_realz user_realz 10194945 Nov 27 15:12 /home/user_realz/gfeed-feeder-onyx
+published median: none yet (waiting for 2 fresh sources)
+quorum:           0 of 3 sources fresh (0 consistent, needs 2)
+g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 -> data: "98066305ugnot"
+g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh -> data: "17518750ugnot"
+g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw -> data: "17576235ugnot"
+g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh -> data: "37551767ugnot"
+== launch run 3 (graded) 2026-11-28 16:52:14 +0100 ==
+launched pid 4312, log /mnt/c/Users/USER/computing  logic/gfeed-runs/m5_onyx_run3.log
+== first 20s of log ==
+feeder: 2026/11/28 16:52:14 start: interval=1m0s mode=BROADCAST remote=https://rpc.onyx.testnets.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/11/28 16:52:30 cycle 1 (HEALTHY, 16.298s): kucoin $0.050880 HEIGHT:     1478782 | kraken $0.050860 HEIGHT:     1478784 | coingecko $0.050840 HEIGHT:     1478785

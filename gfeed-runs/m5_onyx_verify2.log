@@ -1,0 +1,22 @@
+== tx 1: feedmath addpkg ==
+unknown request error
+== tx 2: oracle addpkg ==
+unknown request error
+== alice balance ==
+Log: --= Error =--
+Data: std.InvalidAddressError{abciError:std.abciError{}}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/std/errors.go:98 - invalid query address 
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:93
+    1  /gnoroot/tm2/pkg/std/errors.go:98
+    2  /gnoroot/tm2/pkg/sdk/bank/handler.go:115
+== render probe (enabled?) ==
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 1452529
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+no assets registered yet.

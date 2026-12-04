@@ -1,0 +1,152 @@
+=== M8.4 app-shapes gnodev rehearsal: 2026-12-03 15:25:23 +0100 ===
+
+=== 0. repo state ===
+ed8ddbc M7.5 DONE: liquidation-watcher bot (bot/watch + cmd/watcher) lands a live Onyx liquidation - HEIGHT 1557577 TX UJPhfT1nNHg8GEr1Yoi/2Vmng/HdFHp0xQiWON0kn8c= verified=true; gnodev rehearsal CLEAN 0 failed checks; 15 unit tests green; -simulate subcommand flag-position fix with position-asserting test
+
+=== 1. start gnodev detached (fresh chain), persistent log ===
+gnodev pid 451
+
+=== 2. readiness probe (FUNCTIONAL: a real balance query must succeed) ===
+node truly ready after ~6s
+
+=== 3. deploy.sh local deploy (all seven packages, simulate-first) ===
+-- [2/2] DEPLOY: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0 (gas-wanted 41833698)
+   tx: OK!
+   tx: HEIGHT:     3
+   sim: --= Error =--
+   sim:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:--= Error =--
+   sim: Data: std.UnauthorizedError{abciError:std.abciError{}}
+   sim: --= /Error =--
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0 (gas-wanted 132000000)
+   tx: OK!
+   tx: HEIGHT:     3
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0 (gas-wanted 78904820)
+   tx: OK!
+   tx: HEIGHT:     5
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 (gas-wanted 127725885)
+   tx: OK!
+   tx: HEIGHT:     7
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v1 (gas-wanted 78947551)
+   tx: OK!
+   tx: HEIGHT:     9
+-- [2/2] DEPLOY: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/lendmath/v0 (gas-wanted 91891461)
+   tx: OK!
+   tx: HEIGHT:     11
+   sim: --= Error =--
+   sim:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:--= Error =--
+   sim: Data: std.UnauthorizedError{abciError:std.abciError{}}
+   sim: --= /Error =--
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v1 (gas-wanted 363000000)
+   tx: OK!
+   tx: HEIGHT:     3
+
+=== 4. bank exists BEFORE any price (stricter than Onyx): render must survive ===
+  PASS: bank renders with an empty oracle
+  PASS: no invented price before sources exist
+
+=== 5. register the 3 sources, honest prices at 45000, bank picks the feed up ===
+  [sim] OK! GAS USED:   4509618 
+  [tx]  OK! HEIGHT:     5 
+  [sim] OK! GAS USED:   5092024 
+  [tx]  OK! HEIGHT:     7 
+  [sim] OK! GAS USED:   5630542 
+  [tx]  OK! HEIGHT:     9 
+  [sim] OK! GAS USED:   7478347 
+  [tx]  OK! HEIGHT:     11 
+  [sim] OK! GAS USED:   7614815 
+  [tx]  OK! HEIGHT:     13 
+  [sim] OK! GAS USED:   7806552 
+  [tx]  OK! HEIGHT:     15 
+  PASS: oracle answering at 0.045
+  PASS: bank picked the feed up live
+
+=== 6. fund demo-bob ===
+demo-bob address: g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+  bob funded: OK! HEIGHT:     17 
+
+=== 7. THE APP'S SEVEN SHAPES, simulate-then-real ===
+-- 7.1 saver: Faucet([500000000])
+  [sim] OK! GAS USED:   5995666 
+  [tx]  OK! HEIGHT:     19 
+-- 7.2 saver: Deposit([400000000])
+  [sim] OK! GAS USED:   8545632 
+  [tx]  OK! HEIGHT:     21 
+-- 7.3 borrower: AddCollateral([], send 1000000000ugnot)
+  [sim -send 1000000000ugnot] OK! GAS USED:   5652629 
+  [tx  -send 1000000000ugnot] OK! HEIGHT:     23 
+-- 7.4 borrower: Borrow([31500000]) = the exact 70% cap at 0.045
+  [sim] OK! GAS USED:   15709014 
+  [tx]  OK! HEIGHT:     25 
+  PASS: borrowed out 31.5
+  PASS: GNOT collateral 1000
+  PASS: bob vault row OK
+-- 7.5 borrower: Repay([1500000])
+  [sim] OK! GAS USED:   9156523 
+  [tx]  OK! HEIGHT:     27 
+-- 7.6 borrower: RemoveCollateral([10000000])
+  [sim] OK! GAS USED:   12899880 
+  [tx]  OK! HEIGHT:     29 
+-- 7.7 saver: Withdraw([100000000]) shares
+  [sim] OK! GAS USED:   9087387 
+  [tx]  OK! HEIGHT:     31 
+
+=== 8. refusal mirrors: the UI's five local refusals, on-chain ===
+  [Borrow over the 70% cap] --= Error =-- Data: bank: borrow exceeds the 70% LTV limit (headroom right now: 1184996 micro-WUSD)     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =-- 
+  PASS: Borrow over the 70% cap refused on-chain with the contract's own words
+  [Remove all collateral] --= Error =-- Data: bank: removal would push the position over the 70% borrow limit - repay some debt first     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =-- 
+  PASS: Remove all collateral refused on-chain with the contract's own words
+  [Withdraw one share over held] --= Error =-- Data: bank: not enough saver shares (hold 300000000)     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =-- 
+  PASS: Withdraw one share over held refused on-chain with the contract's own words
+  [Faucet over 1000 WUSD] --= Error =-- Data: lendmath: amount must be > 0 and <= MaxAmountMicro     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =-- 
+  PASS: Faucet over 1000 WUSD refused on-chain with the contract's own words
+  [Deposit over balance] --= Error =-- Data: bank: insufficient WUSD balance - the faucet mints test dollars: bank.Faucet(amount)     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =-- 
+  PASS: Deposit over balance refused on-chain with the contract's own words
+
+=== 9. the app's qeval read path (saver lane) ===
+  dot syntax works on this gnodev build
+  PoolSnapshot via dot syntax: supplied=1300000003 (first tuple element)
+  qrender savings supplied: 1300000003
+  PASS: qeval and qrender agree on supplied within 0.01 WUSD of interest dust (diff 0)
+  qeval SaverSharesOf(address("g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d")) => (300000000 int64)
+  qeval SaverBalanceMicro(address("g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d")) => (300000000 int64)
+  qeval BalanceOf(address("g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d")) => (230000001 int64)
+  qeval SeedSharesLocked() => (1000000000 int64)
+
+=== 10. final dashboard (receipt) ===
+height: 0
+data: # The Waag - bank (WUSD money market)
+
+chain height: 32
+collateral:   GNOT (real GNOT, held at g1f6pvfwccrpvrdegq2lyh459ny8daxfwj7lra7n)
+debt + savings: WUSD, the bank's own testnet dollar
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+
+## Feed
+
+status: ANSWERING at $0.045000 per GNOT (published at height 15, 17 blocks ago)
+
+## Pool
+
+savings supplied: 1300.000003 WUSD
+borrowed out:     30.000004 WUSD
+protocol reserve: 0.000000 WUSD
+liquidity (cash): 1269.999999 WUSD
+GNOT collateral:  990.000000 GNOT
+savers: 1   borrowers: 1
+utilization: 2.30%   borrow APR now: 12.07%   rate/block: 22 ppb
+WUSD in existence: 1500.000000 WUSD (unbounded testnet money, minted by the open faucet)
+protocol seed: 1000.000000 WUSD deposited at deploy, locked forever, redeemable by nobody (not even the admin)
+Rates are demo parameters, not a promise of returns.
+
+## Borrowers
+
+| g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 990.000000 GNOT | 30.000004 WUSD | 1.11 | OK |
+
+health factor is collateral value x 75% / debt; below 1.00 anyone may liquidate.
+
+############ REHEARSAL RESULT ############
+M8.4 APP-SHAPES REHEARSAL CLEAN (0 failed checks)
+OK!
+gnodev stopped
+receipt: /mnt/c/Users/USER/computing  logic/gfeed-runs/m8_4_rehearsal.log
+REHEARSAL_DONE

@@ -1,0 +1,64 @@
+=== RUN   TestDepositRejectsRealmCall
+--- PASS: TestDepositRejectsRealmCall (0.00s)
+--- GAS:  547994
+=== RUN   TestWithdrawRejectsRealmCall
+--- PASS: TestWithdrawRejectsRealmCall (0.00s)
+--- GAS:  466069
+=== RUN   TestSetThresholdRejectsRealmCall
+--- PASS: TestSetThresholdRejectsRealmCall (0.00s)
+--- GAS:  466300
+=== RUN   TestSetThresholdIsAdminOnly
+--- PASS: TestSetThresholdIsAdminOnly (0.00s)
+--- GAS:  679772
+=== RUN   TestWithdrawWithoutPosition
+--- PASS: TestWithdrawWithoutPosition (0.00s)
+--- GAS:  479933
+=== RUN   TestDepositValidation
+--- PASS: TestDepositValidation (0.00s)
+--- GAS:  2459851
+=== RUN   TestDepositRecordsEntryFromOracle
+--- PASS: TestDepositRecordsEntryFromOracle (0.00s)
+--- GAS:  3565589
+=== RUN   TestDepositOnePositionPerDepositor
+--- PASS: TestDepositOnePositionPerDepositor (0.01s)
+--- GAS:  5099796
+=== RUN   TestWithdrawClosesPosition
+--- PASS: TestWithdrawClosesPosition (0.00s)
+--- GAS:  5011342
+=== RUN   TestThresholdRetunesUnderwaterFlag
+--- PASS: TestThresholdRetunesUnderwaterFlag (0.01s)
+--- GAS:  14875637
+=== RUN   TestFeedFrozenByStaleness
+--- PASS: TestFeedFrozenByStaleness (0.02s)
+--- GAS:  20417043
+=== RUN   TestFeedFrozenByPause
+--- PASS: TestFeedFrozenByPause (0.01s)
+--- GAS:  9066064
+=== RUN   TestRenderDashboardHappy
+--- PASS: TestRenderDashboardHappy (0.02s)
+--- GAS:  40781198
+=== RUN   TestRenderFrozenDegrades
+--- PASS: TestRenderFrozenDegrades (0.01s)
+--- GAS:  20919355
+=== RUN   TestRenderHelpAndUnknownPath
+--- PASS: TestRenderHelpAndUnknownPath (0.01s)
+--- GAS:  26170491
+=== RUN   TestCrashUnderwaterAndRecovery
+--- PASS: TestCrashUnderwaterAndRecovery (0.03s)
+--- GAS:  26662313
+=== RUN   TestPnlBps
+--- PASS: TestPnlBps (0.00s)
+--- GAS:  395300
+=== RUN   TestValueMicroUSD
+--- PASS: TestValueMicroUSD (0.00s)
+--- GAS:  384548
+=== RUN   TestHealthPct
+--- PASS: TestHealthPct (0.00s)
+--- GAS:  373073
+=== RUN   TestIsUnderwater
+--- PASS: TestIsUnderwater (0.00s)
+--- GAS:  386846
+=== RUN   TestParseFreshCount
+--- PASS: TestParseFreshCount (0.00s)
+--- GAS:  975031
+ok      ./contracts/r/demo/v1 	2.60s

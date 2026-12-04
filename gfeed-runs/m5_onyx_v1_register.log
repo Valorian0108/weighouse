@@ -1,0 +1,44 @@
+== round 1 2026-11-28 16:48:52 +0100 ==
+   registering kucoin
+   HEIGHT:     1478727
+   TX HASH:    hQHaQwIrERxuFnz+vzfCFEkSYsHda2BNP0ngQFeH1KQ=
+   registering kraken
+   HEIGHT:     1478731
+   TX HASH:    TJrXiYImIvhHJ0VPlNXqKwpReHHpNGojR4wZMwi572c=
+   registering coingecko
+   HEIGHT:     1478734
+   TX HASH:    EFWWJJKmm9socjpnPAzZP8bSQ+ioM5V/dqpawohdbCk=
+== round 2 2026-11-28 16:49:46 +0100 ==
+ALL THREE SOURCES REGISTERED
+
+== final oracle/v1 render ==
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 1478741
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+## GNOT
+
+published median: none yet (waiting for 2 fresh sources)
+GetPrice status:  REFUSING (not enough fresh sources)
+quorum:           0 of 3 sources fresh (0 consistent, needs 2)
+
+| source | price | age (blocks) | status | key | rejected |
+
+== demo/v1 render (must work now) ==
+height: 0
+data: # The Waag - demo vault (MOCK)
+
+chain height: 1478742
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+asset:        GNOT
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+underwater threshold: 10.00% below entry
+
+MOCK vault: positions are test numbers. No real GNOT is held or moved.
+
+## Feed
+
+V1_REGISTER_DONE

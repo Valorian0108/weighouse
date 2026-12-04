@@ -1,0 +1,13 @@
+=== M8.6 Liquidate m_call simulate rehearsal (alice -> owner vault) 2026-12-03 17:18:40 +0100 ===
+Enter password.
+
+
+
+OK!
+GAS WANTED: 20000000
+GAS USED:   17527025
+HEIGHT:     0
+EVENTS:     [{"type":"Transfer","attrs":[{"key":"token","value":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v1.WUSD.0000000"},{"key":"from","value":"g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh"},{"key":"to","value":"g1f6pvfwccrpvrdegq2lyh459ny8daxfwj7lra7n"},{"key":"value","value":"59998"}],"pkg_path":"gno.land/p/nt/grc20/v0"},{"from":"g1f6pvfwccrpvrdegq2lyh459ny8daxfwj7lra7n","to":"g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh","coins":[{"denom":"ugnot","amount":1691711}]},{"type":"BankLiquidated","attrs":[{"key":"liquidator","value":"g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh"},{"key":"borrower","value":"g1kyhz2wtpvjd3quhs4c28pe46zt39qqzvrg0g0n"},{"key":"repaid_micro_wusd","value":"59998"},{"key":"seized_ugnot","value":"1691711"},{"key":"price_micro_usd","value":"39012"},{"key":"remaining_debt","value":"60001"},{"key":"remaining_collateral","value":"2308289"}],"pkg_path":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v1"}]
+INFO:       estimated gas usage: 17527025 (suggested, with 5% margin: 18403377), gas fee: 18404ugnot, current gas price: 1ugnot/1000gas
+
+TX HASH:    

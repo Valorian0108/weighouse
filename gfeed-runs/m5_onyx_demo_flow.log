@@ -1,0 +1,189 @@
+
+================ 0. citizen key: ensure demo-bob exists ================
+2026-11-27 19:26:38 +0100
+key already present
+demo-bob address: g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+
+================ 1. fund demo-bob: alice sends 1 GNOT (only if unfunded) ================
+2026-11-27 19:26:39 +0100
+   (keybase DB busy - feeder is signing; retry 1 in 3s)
+   sim: GAS USED:   1238010  -> gw 1429902 fee 1787ugnot
+OK!
+HEIGHT:     1456891
+TX HASH:    FMIlwUQZXru5tbGsvz40J6d3zzJUvIlHteoYGerYw7A=
+demo-bob balance now: data: "1000000ugnot"
+
+================ 2. oracle sanity render (expect ANSWERING, 3/3 fresh) ================
+2026-11-27 19:26:52 +0100
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 1456891
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+## GNOT
+
+published median: $0.045250  (45250 raw)
+  published at height 1456889, 2 ago, from 3 source(s)
+GetPrice status:  ANSWERING
+quorum:           3 of 3 sources fresh (3 consistent, needs 2)
+
+
+================ 3. demo vault render BEFORE deposits (expect empty/help) ================
+2026-11-27 19:26:53 +0100
+height: 0
+data: # The Waag - demo vault (MOCK)
+
+chain height: 1456891
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+asset:        GNOT
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0
+underwater threshold: 10.00% below entry
+
+MOCK vault: positions are test numbers. No real GNOT is held or moved.
+
+## Feed
+
+status: ANSWERING at $0.045250 (published at height 1456889, 2 blocks ago)
+
+## Positions
+
+(no open positions)
+
+
+================ 4. alice deposits 500 mock GNOT (500000000 ugnot) ================
+2026-11-27 19:26:54 +0100
+   sim: GAS USED:   10123999  -> gw 11693218 fee 14616ugnot
+OK!
+HEIGHT:     1456895
+STORAGE FEE:    212600ugnot
+EVENTS:     [{"type":"VaultPositionOpened","attrs":[{"key":"depositor","value":"g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh"},{"key":"asset","value":"GNOT"},{"key":"amount_ugnot","value":"500000000"},{"key":"entry_price","value":"45250"},{"key":"height","value":"1456895"}],"pkg_path":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0"},{"bytes_delta":2126,"fee_delta":{"denom":"ugnot","
+TX HASH:    1CByYY4OBh9WIJ/dzimqGBZ9hplIm87b+0xZ/1PZYNo=
+
+================ 5. demo-bob deposits 250 mock GNOT (250000000 ugnot) ================
+2026-11-27 19:27:04 +0100
+   sim: GAS USED:   10369986  -> gw 11977334 fee 14971ugnot
+OK!
+HEIGHT:     1456897
+STORAGE FEE:    311700ugnot
+EVENTS:     [{"type":"VaultPositionOpened","attrs":[{"key":"depositor","value":"g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d"},{"key":"asset","value":"GNOT"},{"key":"amount_ugnot","value":"250000000"},{"key":"entry_price","value":"45250"},{"key":"height","value":"1456897"}],"pkg_path":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0"},{"bytes_delta":3117,"fee_delta":{"denom":"ugnot","
+TX HASH:    1Znufzak7V1a+U4cZ7zslpy1JOT5Sw/P1mXb7GgBxVU=
+
+================ 6. demo vault render AFTER deposits (expect 2 positions, live USD values) ================
+2026-11-27 19:27:11 +0100
+height: 0
+data: # The Waag - demo vault (MOCK)
+
+chain height: 1456897
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+asset:        GNOT
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0
+underwater threshold: 10.00% below entry
+
+MOCK vault: positions are test numbers. No real GNOT is held or moved.
+
+## Feed
+
+status: ANSWERING at $0.045250 (published at height 1456889, 8 blocks ago)
+
+## Positions
+
+open positions: 2 (total mock 750.000000 GNOT)
+
+| depositor | mock GNOT | entry | value now | health | status |
+|-----------|-----------|-------|-----------|--------|--------|
+| g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh | 500.000000 GNOT | $0.045250 | $22.625000 | 100% | OK |
+| g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 250.000000 GNOT | $0.045250 | $11.312500 | 100% | OK |
+
+frozen positions keep their entry prices as evidence; nothing is hidden or deleted while the feed is down.
+
+
+================ 7. compute outlier price = published median + 20% ================
+2026-11-27 19:27:12 +0100
+median raw=45250 outlier=54300 (+20%, deviation limit is 10% -> must be REJECTED)
+
+================ 8. alice registers source 'outlier' keyed to demo-bob ================
+2026-11-27 19:27:16 +0100
+   sim: GAS USED:   5690263  -> gw 6572254 fee 8215ugnot
+OK!
+HEIGHT:     1456901
+STORAGE FEE:    324800ugnot
+EVENTS:     [{"type":"SourceRegistered","attrs":[{"key":"asset","value":"GNOT"},{"key":"source","value":"outlier"},{"key":"key","value":"g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d"}],"pkg_path":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0"},{"bytes_delta":3248,"fee_delta":{"denom":"ugnot","amount":324800},"pkg_path":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/ora
+TX HASH:    X/0t+F4wi6ganAuIFKLIjxp3IW3jjZgCYj4z57Us2gk=
+
+================ 9. demo-bob submits the outlier price (tx succeeds; oracle rejects the number) ================
+2026-11-27 19:27:24 +0100
+   sim: GAS USED:   8164726  -> gw 9430259 fee 11787ugnot
+OK!
+HEIGHT:     1456903
+STORAGE FEE:    4000ugnot
+EVENTS:     [{"type":"PriceRejected","attrs":[{"key":"asset","value":"GNOT"},{"key":"source","value":"outlier"},{"key":"price","value":"54300"},{"key":"reference","value":"45250"},{"key":"deviation_bps","value":"2000"},{"key":"limit_bps","value":"1000"}],"pkg_path":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0"},{"bytes_delta":40,"fee_delta":{"denom":"ugnot","amount":4000},"p
+TX HASH:    SCvOMLpARQnlOPF/5fIasuHUhpCXgsR+2QJT8DPU3Nc=
+
+================ 10. oracle render AFTER outlier (expect outlier row rejected=1, median unchanged) ================
+2026-11-27 19:27:31 +0100
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 1456903
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+## GNOT
+
+published median: $0.045250  (45250 raw)
+  published at height 1456889, 14 ago, from 3 source(s)
+GetPrice status:  ANSWERING
+quorum:           3 of 4 sources fresh (3 consistent, needs 2)
+
+| source | price | age (blocks) | status | key | rejected |
+|--------|-------|--------------|--------|-----|----------|
+| coingecko | $0.045236 | 33 | FRESH | g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw | 0 |
+| kraken | $0.045330 | 14 | FRESH | g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh | 0 |
+| kucoin | $0.045250 | 37 | FRESH | g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 | 0 |
+| outlier | n/a | n/a | NO DATA | g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 1 (last 20.00% off) |
+
+
+================ 11. demo-bob withdraws (realized pnl event; feed answering) ================
+2026-11-27 19:27:32 +0100
+   sim: GAS USED:   11496222  -> gw 13278137 fee 16597ugnot
+OK!
+HEIGHT:     1456905
+EVENTS:     [{"type":"VaultPositionClosed","attrs":[{"key":"depositor","value":"g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d"},{"key":"asset","value":"GNOT"},{"key":"amount_ugnot","value":"250000000"},{"key":"entry_price","value":"45250"},{"key":"exit_price","value":"45250"},{"key":"pnl_bps","value":"0"},{"key":"feed","value":"answering"}],"pkg_path":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnl
+TX HASH:    RKQvT6OBocA27E0YzRwJXUXgRE7ZFK8azL318wgo6tI=
+
+================ 12. demo vault FINAL render (expect 1 open position: alice 500) ================
+2026-11-27 19:27:38 +0100
+height: 0
+data: # The Waag - demo vault (MOCK)
+
+chain height: 1456905
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+asset:        GNOT
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0
+underwater threshold: 10.00% below entry
+
+MOCK vault: positions are test numbers. No real GNOT is held or moved.
+
+## Feed
+
+status: ANSWERING at $0.045250 (published at height 1456889, 16 blocks ago)
+
+## Positions
+
+open positions: 1 (total mock 500.000000 GNOT)
+
+| depositor | mock GNOT | entry | value now | health | status |
+|-----------|-----------|-------|-----------|--------|--------|
+| g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh | 500.000000 GNOT | $0.045250 | $22.625000 | 100% | OK |
+
+frozen positions keep their entry prices as evidence; nothing is hidden or deleted while the feed is down.
+
+
+================ 13. closing balance accounting ================
+2026-11-27 19:27:39 +0100
+alice:      data: "44078868ugnot"
+demo-bob:   data: "952145ugnot"
+
+== demo flow complete ==

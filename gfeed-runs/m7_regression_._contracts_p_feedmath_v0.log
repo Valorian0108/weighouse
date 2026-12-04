@@ -1,0 +1,211 @@
+=== RUN   TestValidPrice
+=== RUN   TestValidPrice/zero_is_not_a_quote
+--- PASS: TestValidPrice/zero_is_not_a_quote (0.00s)
+=== RUN   TestValidPrice/negative
+--- PASS: TestValidPrice/negative (0.00s)
+=== RUN   TestValidPrice/most_negative_int64
+--- PASS: TestValidPrice/most_negative_int64 (0.00s)
+=== RUN   TestValidPrice/smallest_positive
+--- PASS: TestValidPrice/smallest_positive (0.00s)
+=== RUN   TestValidPrice/real_GNOT_quote_($0.049050)
+--- PASS: TestValidPrice/real_GNOT_quote_($0.049050) (0.00s)
+=== RUN   TestValidPrice/exactly_one_dollar
+--- PASS: TestValidPrice/exactly_one_dollar (0.00s)
+=== RUN   TestValidPrice/at_the_cap
+--- PASS: TestValidPrice/at_the_cap (0.00s)
+=== RUN   TestValidPrice/one_above_the_cap
+--- PASS: TestValidPrice/one_above_the_cap (0.00s)
+--- PASS: TestValidPrice (0.01s)
+--- GAS:  4860099
+=== RUN   TestMustValidPrice
+--- PASS: TestMustValidPrice (0.00s)
+--- GAS:  434663
+=== RUN   TestAbsDiff
+=== RUN   TestAbsDiff/equal
+--- PASS: TestAbsDiff/equal (0.00s)
+=== RUN   TestAbsDiff/a_above_b
+--- PASS: TestAbsDiff/a_above_b (0.00s)
+=== RUN   TestAbsDiff/b_above_a
+--- PASS: TestAbsDiff/b_above_a (0.00s)
+=== RUN   TestAbsDiff/adjacent
+--- PASS: TestAbsDiff/adjacent (0.00s)
+=== RUN   TestAbsDiff/widest_possible_gap
+--- PASS: TestAbsDiff/widest_possible_gap (0.00s)
+--- PASS: TestAbsDiff (0.00s)
+--- GAS:  2825598
+=== RUN   TestMedian3
+=== RUN   TestMedian3/already_sorted
+--- PASS: TestMedian3/already_sorted (0.00s)
+=== RUN   TestMedian3/reverse_sorted
+--- PASS: TestMedian3/reverse_sorted (0.00s)
+=== RUN   TestMedian3/median_first
+--- PASS: TestMedian3/median_first (0.00s)
+=== RUN   TestMedian3/median_last
+--- PASS: TestMedian3/median_last (0.00s)
+=== RUN   TestMedian3/median_in_middle_slot,_high_pair
+--- PASS: TestMedian3/median_in_middle_slot,_high_pair (0.00s)
+=== RUN   TestMedian3/two_low_duplicates
+--- PASS: TestMedian3/two_low_duplicates (0.00s)
+=== RUN   TestMedian3/two_high_duplicates
+--- PASS: TestMedian3/two_high_duplicates (0.00s)
+=== RUN   TestMedian3/all_equal
+--- PASS: TestMedian3/all_equal (0.00s)
+=== RUN   TestMedian3/outlier_high_cannot_move_median
+--- PASS: TestMedian3/outlier_high_cannot_move_median (0.00s)
+=== RUN   TestMedian3/outlier_low_cannot_move_median
+--- PASS: TestMedian3/outlier_low_cannot_move_median (0.00s)
+=== RUN   TestMedian3/realistic_GNOT_spread
+--- PASS: TestMedian3/realistic_GNOT_spread (0.00s)
+=== RUN   TestMedian3/cap_values
+--- PASS: TestMedian3/cap_values (0.00s)
+--- PASS: TestMedian3 (0.01s)
+--- GAS:  7526572
+=== RUN   TestMedian3AllPermutations
+--- PASS: TestMedian3AllPermutations (0.00s)
+--- GAS:  487020
+=== RUN   TestMedian3RejectsInvalid
+--- PASS: TestMedian3RejectsInvalid (0.00s)
+--- GAS:  470125
+=== RUN   TestMedianN
+=== RUN   TestMedianN/single_element
+--- PASS: TestMedianN/single_element (0.00s)
+=== RUN   TestMedianN/two,_floor_of_average
+--- PASS: TestMedianN/two,_floor_of_average (0.00s)
+=== RUN   TestMedianN/two,_exact_average
+--- PASS: TestMedianN/two,_exact_average (0.00s)
+=== RUN   TestMedianN/two_equal
+--- PASS: TestMedianN/two_equal (0.00s)
+=== RUN   TestMedianN/three_unsorted
+--- PASS: TestMedianN/three_unsorted (0.00s)
+=== RUN   TestMedianN/four,_floor_of_middle_pair
+--- PASS: TestMedianN/four,_floor_of_middle_pair (0.00s)
+=== RUN   TestMedianN/five_unsorted
+--- PASS: TestMedianN/five_unsorted (0.00s)
+=== RUN   TestMedianN/duplicates_dominate
+--- PASS: TestMedianN/duplicates_dominate (0.00s)
+=== RUN   TestMedianN/all_equal
+--- PASS: TestMedianN/all_equal (0.00s)
+=== RUN   TestMedianN/outlier_excluded
+--- PASS: TestMedianN/outlier_excluded (0.00s)
+=== RUN   TestMedianN/at_the_cap
+--- PASS: TestMedianN/at_the_cap (0.00s)
+=== RUN   TestMedianN/one_below_cap_pair
+--- PASS: TestMedianN/one_below_cap_pair (0.00s)
+--- PASS: TestMedianN (0.01s)
+--- GAS:  7740854
+=== RUN   TestMedianNDoesNotMutateInput
+--- PASS: TestMedianNDoesNotMutateInput (0.00s)
+--- GAS:  486539
+=== RUN   TestMedianNAgreesWithMedian3
+--- PASS: TestMedianNAgreesWithMedian3 (0.00s)
+--- GAS:  1073810
+=== RUN   TestMedianNRejectsInvalid
+--- PASS: TestMedianNRejectsInvalid (0.00s)
+--- GAS:  523193
+=== RUN   TestDeviationOK
+=== RUN   TestDeviationOK/identical
+--- PASS: TestDeviationOK/identical (0.00s)
+=== RUN   TestDeviationOK/exactly_+10%_(boundary,_accepted)
+--- PASS: TestDeviationOK/exactly_+10%_(boundary,_accepted) (0.00s)
+=== RUN   TestDeviationOK/one_unit_over_+10%_(rejected)
+--- PASS: TestDeviationOK/one_unit_over_+10%_(rejected) (0.00s)
+=== RUN   TestDeviationOK/exactly_-10%_(boundary,_accepted)
+--- PASS: TestDeviationOK/exactly_-10%_(boundary,_accepted) (0.00s)
+=== RUN   TestDeviationOK/one_unit_under_-10%_(rejected)
+--- PASS: TestDeviationOK/one_unit_under_-10%_(rejected) (0.00s)
+=== RUN   TestDeviationOK/well_inside
+--- PASS: TestDeviationOK/well_inside (0.00s)
+=== RUN   TestDeviationOK/way_outside
+--- PASS: TestDeviationOK/way_outside (0.00s)
+=== RUN   TestDeviationOK/zero_bps,_identical
+--- PASS: TestDeviationOK/zero_bps,_identical (0.00s)
+=== RUN   TestDeviationOK/zero_bps,_off_by_one
+--- PASS: TestDeviationOK/zero_bps,_off_by_one (0.00s)
+=== RUN   TestDeviationOK/one_bp,_inside
+--- PASS: TestDeviationOK/one_bp,_inside (0.00s)
+=== RUN   TestDeviationOK/one_bp,_exactly_at_limit
+--- PASS: TestDeviationOK/one_bp,_exactly_at_limit (0.00s)
+=== RUN   TestDeviationOK/one_bp,_over
+--- PASS: TestDeviationOK/one_bp,_over (0.00s)
+=== RUN   TestDeviationOK/100%_guard_accepts_double
+--- PASS: TestDeviationOK/100%_guard_accepts_double (0.00s)
+=== RUN   TestDeviationOK/100%_guard_accepts_zero-ish_low
+--- PASS: TestDeviationOK/100%_guard_accepts_zero-ish_low (0.00s)
+=== RUN   TestDeviationOK/honest_kucoin_vs_kraken
+--- PASS: TestDeviationOK/honest_kucoin_vs_kraken (0.00s)
+=== RUN   TestDeviationOK/honest_spread_wide_side
+--- PASS: TestDeviationOK/honest_spread_wide_side (0.00s)
+=== RUN   TestDeviationOK/poisoned_source_rejected
+--- PASS: TestDeviationOK/poisoned_source_rejected (0.00s)
+=== RUN   TestDeviationOK/poisoned_low_rejected
+--- PASS: TestDeviationOK/poisoned_low_rejected (0.00s)
+--- PASS: TestDeviationOK (0.01s)
+--- GAS:  11995359
+=== RUN   TestDeviationOKIsSymmetric
+--- PASS: TestDeviationOKIsSymmetric (0.00s)
+--- GAS:  649412
+=== RUN   TestDeviationOKRejectsInvalidInput
+--- PASS: TestDeviationOKRejectsInvalidInput (0.00s)
+--- GAS:  552019
+=== RUN   TestDeviationBps
+=== RUN   TestDeviationBps/identical
+--- PASS: TestDeviationBps/identical (0.00s)
+=== RUN   TestDeviationBps/exactly_10%
+--- PASS: TestDeviationBps/exactly_10% (0.00s)
+=== RUN   TestDeviationBps/exactly_10%_below
+--- PASS: TestDeviationBps/exactly_10%_below (0.00s)
+=== RUN   TestDeviationBps/one_unit_over_truncates_down
+--- PASS: TestDeviationBps/one_unit_over_truncates_down (0.00s)
+=== RUN   TestDeviationBps/one_bp
+--- PASS: TestDeviationBps/one_bp (0.00s)
+=== RUN   TestDeviationBps/sub-bp_deviation_truncates_to_zero
+--- PASS: TestDeviationBps/sub-bp_deviation_truncates_to_zero (0.00s)
+=== RUN   TestDeviationBps/realistic_GNOT_30_bps
+--- PASS: TestDeviationBps/realistic_GNOT_30_bps (0.00s)
+=== RUN   TestDeviationBps/poisoned_source_over_100%
+--- PASS: TestDeviationBps/poisoned_source_over_100% (0.00s)
+--- PASS: TestDeviationBps (0.00s)
+--- GAS:  5214912
+=== RUN   TestDeviationBpsAgreesWithGuard
+--- PASS: TestDeviationBpsAgreesWithGuard (0.00s)
+--- GAS:  825203
+=== RUN   TestIsFresh
+=== RUN   TestIsFresh/same_block
+--- PASS: TestIsFresh/same_block (0.00s)
+=== RUN   TestIsFresh/one_block_old
+--- PASS: TestIsFresh/one_block_old (0.00s)
+=== RUN   TestIsFresh/exactly_at_window_(boundary,_fresh)
+--- PASS: TestIsFresh/exactly_at_window_(boundary,_fresh) (0.00s)
+=== RUN   TestIsFresh/one_past_window_(stale)
+--- PASS: TestIsFresh/one_past_window_(stale) (0.00s)
+=== RUN   TestIsFresh/very_old
+--- PASS: TestIsFresh/very_old (0.00s)
+=== RUN   TestIsFresh/zero_window,_same_block
+--- PASS: TestIsFresh/zero_window,_same_block (0.00s)
+=== RUN   TestIsFresh/zero_window,_one_block_old
+--- PASS: TestIsFresh/zero_window,_one_block_old (0.00s)
+=== RUN   TestIsFresh/genesis_submission
+--- PASS: TestIsFresh/genesis_submission (0.00s)
+=== RUN   TestIsFresh/FUTURE_dated_is_never_fresh
+--- PASS: TestIsFresh/FUTURE_dated_is_never_fresh (0.00s)
+=== RUN   TestIsFresh/FAR_future_dated_is_never_fresh
+--- PASS: TestIsFresh/FAR_future_dated_is_never_fresh (0.00s)
+=== RUN   TestIsFresh/chain_at_height_zero
+--- PASS: TestIsFresh/chain_at_height_zero (0.00s)
+--- PASS: TestIsFresh (0.00s)
+--- GAS:  7156342
+=== RUN   TestIsFreshRejectsNegativeWindow
+--- PASS: TestIsFreshRejectsNegativeWindow (0.00s)
+--- GAS:  381311
+=== RUN   TestBlockAge
+=== RUN   TestBlockAge/same_block
+--- PASS: TestBlockAge/same_block (0.00s)
+=== RUN   TestBlockAge/normal_age
+--- PASS: TestBlockAge/normal_age (0.00s)
+=== RUN   TestBlockAge/future_clamps_to_zero_(display_only)
+--- PASS: TestBlockAge/future_clamps_to_zero_(display_only) (0.00s)
+=== RUN   TestBlockAge/far_future_clamps_to_zero
+--- PASS: TestBlockAge/far_future_clamps_to_zero (0.00s)
+--- PASS: TestBlockAge (0.00s)
+--- GAS:  2768578
+ok      ./contracts/p/feedmath/v0 	2.20s

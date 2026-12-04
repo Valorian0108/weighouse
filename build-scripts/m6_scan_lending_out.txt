@@ -1,0 +1,129 @@
+﻿=== repo search: gnoland lending ===
+total: 1
+xenon231tech/tavern-finance | pushed 2026-11-29T22:24:49Z | A professional DeFi suite on Gno.land (Onyx testnet). Swap GNOT ↔ ALE on a constant-product AMM, lend and borrow with pe
+
+=== repo search: gno money market ===
+total: 0
+
+=== repo search: gno lending realm ===
+total: 0
+
+=== repo search: gno.land lending ===
+total: 4
+xenon231tech/tavern-finance | pushed 2026-11-29T22:24:49Z | A professional DeFi suite on Gno.land (Onyx testnet). Swap GNOT ↔ ALE on a constant-product AMM, lend and borrow with pe
+Mofofk/keel | pushed 2026-11-29T15:58:59Z | Keel: on-chain credit ratings, a lending vault and underwriting for autonomous agents on gno.land (Gnome Tavern hackatho
+gnoverse/volos | pushed 2025-09-22T13:35:57Z | Volos is the first lending protocol built on gno.land.
+stefann-01/gnolend | pushed 2025-02-11T17:13:32Z | Lending platform on gno.land blockchain.
+
+=== code search: GetPrice lending gno.land ===
+total: 6
+gnoverse/volos :: contract/r/volos/core/volos.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0/vault.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v1/vault.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0/oracle.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1/oracle.gno
+clockworkgr/gnoracle :: docs/ORACLE_NETWORKS_RESEARCH.md
+
+=== code search: liquidation gno.land/r realm ===
+total: 31
+xenon231tech/tavern-finance :: realm/ale_lend/ale_lend.gno
+gnoverse/volos :: contract/r/volos/render/market.gno
+xenon231tech/tavern-finance :: README.md
+artsbykriss/web3-audit-codespace-snapshot :: stage3/results/S3-777.md
+gnoverse/volos :: contract/r/volos/core/getter.gno
+gnoverse/volos :: contract/r/volos/core/types.gno
+xenon231tech/tavern-finance :: SUBMISSION.md
+gnoverse/volos :: contract/r/volos/core/volos.gno
+Intellihackz/gno-oracle :: HANDOFF.md
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1wxpdsh7kt77eg4pm4wc2jx9lm5q5afnx6y053r/ale_lend/ale_lend.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1udyt8ywv489087rn5td39m8t3peve3hxjz08w2/kolektif:4/render.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1udyt8ywv489087rn5td39m8t3peve3hxjz08w2/kolektif:3/render.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1udyt8ywv489087rn5td39m8t3peve3hxjz08w2/kolektif:2/render.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1udyt8ywv489087rn5td39m8t3peve3hxjz08w2/kolektif:5/render.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1udyt8ywv489087rn5td39m8t3peve3hxjz08w2/kolektif:6/render.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1udyt8ywv489087rn5td39m8t3peve3hxjz08w2/kolektif/render.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1udyt8ywv489087rn5td39m8t3peve3hxjz08w2/kolektif:1/render.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1udyt8ywv489087rn5td39m8t3peve3hxjz08w2/kolektif:7/render.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1udyt8ywv489087rn5td39m8t3peve3hxjz08w2/kolektif:8/render.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1udyt8ywv489087rn5td39m8t3peve3hxjz08w2/kolektif:9/render.gno
+gnolang/tx-exports :: topaz.gno.land/extracted/r/gnoswap/staker/v1/reward_calculation_tick.gno
+gnolang/tx-exports :: sapphire.gno.land/extracted/r/gnoswap/staker/v1/reward_calculation_tick.gno
+gnolang/tx-exports :: sapphire.gno.land/extracted/r/gnoswap/staker/v2/reward_calculation_tick.gno
+artsbykriss/web3-audit-codespace-snapshot :: stage3/results/S3-777.json
+clockworkgr/gnoracle :: docs/ORACLE_NETWORKS_RESEARCH.md
+gnolang/tx-exports :: pearl.gno.land/backup_0397108-0400388.jsonl
+imxm/Audits :: data/reports.json
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1thug63es793ckaw63l2704qzp3a92y58kekda0/cbtrial1/fund/render.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1thug63es793ckaw63l2704qzp3a92y58kekda0/charterbook/fund/render.gno
+gnolang/tx-exports :: test13.gno.land/extracted/r/gnoswap/staker/v1/reward_calculation_tick.gno
+
+=== code search: healthFactor gno realm ===
+total: 668
+xenon231tech/tavern-finance :: realm/ale_lend/ale_lend.gno
+gnoverse/volos :: contract/r/volos/core/getter.gno
+nesdown/Lunara :: lunara/Views/JournalView.swift
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1wxpdsh7kt77eg4pm4wc2jx9lm5q5afnx6y053r/ale_lend/ale_lend.gno
+ZDoom/gzdoom :: src/playsim/p_mobj.cpp
+nightly-labs/openbot :: packages/i18n/src/messages/pt/marketplace.ts
+nightly-labs/openbot :: packages/i18n/src/messages/es/marketplace.ts
+Looking4Group/L4G_Core :: src/game/SpellEffects.cpp
+UZDoom/UZDoom :: src/playsim/p_mobj.cpp
+xenon231tech/tavern-finance :: frontend/app.js
+android/skills :: play/play-policy-insights/resources/scanner_config.json
+hellground-tbc/core :: src/game/SpellEffects.cpp
+Hellfire-Core/core :: src/game/Spells/SpellEffects.cpp
+vs-shirokii/gzdoom-rt :: src/playsim/p_mobj.cpp
+glKarin/com.n0n3m4.diii4a :: Q3E/src/main/jni/zdoom/src/playsim/p_mobj.cpp
+inmny/Cultiway-Reborn :: Source/Core/Combat/Tactical/CombatRuntime.cs
+tbcmangos/core :: src/game/Spells/SpellEffects.cpp
+XingTuLab/KEYSENTINEL :: data/file_extension.txt
+tintinweb/smart-contract-sanctuary-polygon :: contracts/mainnet/45/45ddd46bc2fbc2dadb58751498873210df297165_EscrowFacet.sol
+0xCazador/defi-simulator :: hooks/useAaveData.ts
+haterade22/TAOM :: docs/features/long-defeat.md
+rosuH/EasyWatermark :: skills/play-policy-insights/resources/scanner_config.json
+cirosantilli/expired-domain-names-by-day-2022 :: 10/23/47
+headshot2017/gzdoom-sm64 :: src/p_mobj.cpp
+cirosantilli/expired-domain-names-by-day-2013 :: 04/10/18
+Xadras/looking4group-core :: src/game/SpellEffects.cpp
+boom8866/ptc2 :: src/game/SpellEffects.cpp
+Acrivec/Hellground_core :: src/game/SpellEffects.cpp
+cirosantilli/expired-domain-names-by-day-2015 :: 12/11/31
+cirosantilli/expired-domain-names-by-day-2015 :: 06/06/06
+
+=== code search: borrow collateral gno.land ===
+total: 49
+gnoverse/volos :: frontend/app/services/tx.service.ts
+gnoverse/volos :: README.md
+gnoverse/volos :: contract/r/volos/README.md
+xenon231tech/tavern-finance :: README.md
+gnoverse/volos :: contract/r/volos/core/getter.gno
+gnoverse/volos :: contract/r/volos/render/market.gno
+gnoverse/volos :: contract/r/volos/core/events.gno
+xenon231tech/tavern-finance :: SUBMISSION.md
+gnoverse/volos :: backend/services/processor/core_processor.go
+gnoverse/volos :: contract/r/volos/core/types.gno
+samouraiworld/peerdev :: gno-tutorials/tutorials/3-grc20/slides.md
+gnoverse/volos :: backend/model/types.go
+gnoverse/volos :: contract/r/volos/render/home.gno
+artsbykriss/web3-audit-codespace-snapshot :: stage3/results/S3-777.md
+jaekwon/kourt :: p/cshares/cshares.gno
+jaekwon/kourt :: r/kourtv1/court.gno
+artsbykriss/web3-audit-codespace-snapshot :: stage3/results/S3-726.md
+gnoverse/volos :: contract/r/volos/core/periphery.gno
+xenon231tech/tavern-finance :: realm/ale_lend/ale_lend.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1wxpdsh7kt77eg4pm4wc2jx9lm5q5afnx6y053r/ale_lend/ale_lend.gno
+gnoverse/gnoscope :: pkg/httpapi/apps_category.go
+gnoverse/volos :: contract/r/volos/core/volos.gno
+xenon231tech/tavern-finance :: frontend/app.js
+clockworkgr/gnoracle :: docs/RESEARCH.md
+gnoverse/volos :: contract/r/volos/render/user.gno
+xenon231tech/tavern-finance :: frontend/index.html
+gnoverse/volos :: contract/r/volos/core/json.gno
+jaekwon/kourt :: p/tickbook/tickbook.gno
+jaekwon/kourt :: MODERATION.md
+jaekwon/kourt :: r/kourtv2/court.gno
+
+=== tx-exports tree filter (onyx + mainnet extracted pkgs) ===
+ERR: The remote server returned an error: (404) Not Found.
+
+SCAN_DONE

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Waag — the voice: every descriptive text in the app</title>
+<style>
+  @font-face { font-family:'Manrope'; src:url('fonts/Manrope.ttf'); font-weight:200 800; font-display:block; }
+  @font-face { font-family:'Figtree'; src:url('fonts/Figtree.ttf'); font-weight:300 900; font-display:block; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Figtree', ui-sans-serif, sans-serif; background:linear-gradient(150deg,#2e6e63 0%,#417f70 55%,#5aa387 100%);
+         color:#f6f3ec; padding:0 0 90px; }
+  .tag { padding:12px 24px; font-size:13px; background:#1c2440; color:#f6f3ec; position:sticky; top:0; z-index:9; font-family:'Figtree'; }
+  .tag b { color:#ee7540; }
+  .wrap { padding:36px 6vw 0; max-width:1000px; margin:0 auto; }
+  .rules { background:rgba(246,243,236,.1); border:1px solid rgba(246,243,236,.22); border-radius:18px; padding:20px 24px; font-size:13px; line-height:1.7; }
+  .rules h2 { font-family:'Manrope'; font-size:15px; font-weight:700; margin-bottom:8px; letter-spacing:-.01em; }
+  h3.sec { font-family:'Manrope'; font-size:12px; letter-spacing:.16em; text-transform:uppercase; opacity:.65; margin:40px 0 12px; font-weight:700; }
+  .panel { background:#f8f6f1; color:#1c2440; border-radius:20px; padding:22px 26px; margin-top:12px;
+           box-shadow:0 14px 34px rgba(10,40,34,.28); }
+  .panel .eyebrow { font-size:11px; letter-spacing:.16em; text-transform:uppercase; opacity:.55; font-weight:700; margin-bottom:6px; }
+  .panel h4 { font-family:'Manrope'; font-size:19px; font-weight:700; letter-spacing:-.015em; margin-bottom:8px; }
+  .panel p { font-size:14px; line-height:1.65; color:rgba(28,36,64,.78); }
+  .panel p + p { margin-top:8px; }
+  .ctx { font-size:11px; letter-spacing:.1em; text-transform:uppercase; opacity:.55; margin:18px 2px 0; font-weight:700; }
+  .banner { background:#ee7540; color:#fff; border-radius:14px; padding:14px 20px; font-size:14px; font-weight:600; margin-top:12px; line-height:1.55; }
+  .msg { border-radius:14px; padding:14px 20px; font-size:14px; margin-top:12px; line-height:1.55; }
+  .msg.ok { background:rgba(47,107,95,.16); border:1px solid rgba(47,107,95,.4); color:#eaffe9; }
+  .msg.bad { background:rgba(192,57,43,.14); border:1px solid rgba(192,57,43,.45); color:#ffd9d4; }
+  .confirm { border:1px dashed rgba(28,36,64,.35); border-radius:14px; padding:16px 20px; margin-top:12px; font-size:14px; line-height:1.7; }
+  .confirm b { font-weight:700; }
+  .confirm .line { display:flex; justify-content:space-between; padding:4px 0; font-variant-numeric:tabular-nums; }
+  .tooltip { display:inline-block; background:#1c2440; color:#f6f3ec; border-radius:12px; padding:10px 16px; font-size:13px; margin-top:12px; line-height:1.55; max-width:520px; }
+  .empty { border:1px dashed rgba(246,243,236,.4); border-radius:18px; padding:22px 26px; margin-top:12px; font-size:14px; line-height:1.65; }
+  .empty h4 { font-family:'Manrope'; font-size:17px; font-weight:700; margin-bottom:6px; }
+  .hero { margin-top:12px; }
+  .hero .eyebrow { font-size:12px; letter-spacing:.18em; text-transform:uppercase; opacity:.7; font-weight:600; }
+  .hero .price { font-family:'Manrope'; font-size:64px; font-weight:700; letter-spacing:-.03em; line-height:1; margin:8px 0 10px; font-variant-numeric:tabular-nums; }
+  .hero p { font-size:15px; line-height:1.65; color:rgba(246,243,236,.78); max-width:640px; }
+  .foot { margin-top:44px; font-size:12px; opacity:.6; line-height:1.7; }
+</style>
+</head>
+<body>
+<div class="tag">The Waag voice specimen — <b>every descriptive text the app will ever speak</b>, set in Manrope + Figtree (O37), on real surfaces. Read it aloud; this is how the bank talks.</div>
+
+<div class="wrap">
+
+<div class="rules">
+  <h2>The voice rules (binding, proposed for your approval)</h2>
+  Plain sentences. Facts only, no hype words, no exclamation marks. Second person: you, your. Every refusal names its reason and says what stays open. Numbers exact to six decimals, never rounded in confirmations. No em dashes in public text. Short beats long. The bank never promises returns; it states mechanics.
+</div>
+
+<h3 class="sec">1 · Home hero sub — under the big price</h3>
+<div class="hero">
+  <div class="eyebrow">GNOT / USD · median of 3 sources</div>
+  <div class="price">$0.045759</div>
+  <p>Three independent feeders publish GNOT prices. The median of the fresh ones is the price. If fewer than two are fresh, the feed refuses rather than guess.</p>
+</div>
+
+<h3 class="sec">2 · Pool panel description</h3>
+<div class="panel">
+  <div class="eyebrow">The Bank · pool</div>
+  <h4>Where savers' WUSD lives</h4>
+  <p>Borrowers pay interest on what they take. Ninety percent of it flows to savers, ten percent to the protocol reserve. The rate rises as the pool fills: 10% APR when idle, 100% when every deposited dollar is lent.</p>
+</div>
+
+<h3 class="sec">3 · Borrow form helper — above the amount field</h3>
+<div class="panel">
+  <div class="eyebrow">Borrower · borrow</div>
+  <h4>Borrow WUSD</h4>
+  <p>You may borrow up to 70% of your collateral's worth at the live median price. Interest accrues every block at the pool's current APR. There is no due date. Your vault stays healthy while its health factor stays above 1.00.</p>
+</div>
+
+<h3 class="sec">4 · Pre-sign confirmation summary — before Adena opens</h3>
+<div class="panel">
+  <div class="eyebrow">Confirm before signing</div>
+  <div class="confirm">
+    <div class="line"><span>You will receive</span><b>3.000000 WUSD</b></div>
+    <div class="line"><span>Your debt becomes</span><b>3.148993 WUSD</b></div>
+    <div class="line"><span>Your health factor becomes</span><b>1.21</b></div>
+    <div class="line"><span>Network fee</span><b>about 0.000007 GNOT</b></div>
+  </div>
+  <p style="margin-top:10px">Adena will ask you to approve one transaction. If you reject it, nothing changes.</p>
+</div>
+
+<h3 class="sec">5 · Refusal message — when the chain says no</h3>
+<div class="msg bad">Borrow refused: the feed is stale. No source has published within 300 blocks, so the bank freezes new risk. Repay and withdraw stay open.</div>
+
+<h3 class="sec">6 · Success message — after the tx lands</h3>
+<div class="msg ok">Borrowed 3.000000 WUSD at block 1569612. Transaction 8f3a…c21d. Your vault now holds 5.794082 GNOT against 3.148993 WUSD of debt.</div>
+
+<h3 class="sec">7 · Freeze banner — full width under the navbar</h3>
+<div class="banner">Feed frozen. Borrow, remove collateral and liquidate refuse until two sources are fresh again. Repay, withdraw and faucet stay open.</div>
+
+<h3 class="sec">8 · Disabled button reason — hover or tap the greyed button</h3>
+<div class="tooltip">Remove collateral refused: removing 5 GNOT would drop your health factor to 0.87. Repay first, or remove less.</div>
+
+<h3 class="sec">9 · Watcher empty state — zero red rows</h3>
+<div class="empty">
+  <h4>All vaults healthy</h4>
+  The watcher checks every vault on chain every cycle. When one falls below a health factor of 1.00 it appears here in red, with a liquidate button beside it. Nothing to do right now.
+</div>
+
+<h3 class="sec">10 · Watcher explainer — under the vault table</h3>
+<div class="panel">
+  <div class="eyebrow">Watcher · how liquidation works</div>
+  <h4>The emergency repair, paid to whoever arrives</h4>
+  <p>Liquidation is the bank's emergency repair. Anyone who repays half of a red vault's debt may take that vault's collateral at a 10% discount. The discount is the wage that keeps strangers patrolling, so no central liquidator is needed.</p>
+</div>
+
+<h3 class="sec">11 · About story — the opening paragraph</h3>
+<div class="panel">
+  <div class="eyebrow">About</div>
+  <h4 style="font-size:26px">We freeze before we lie.</h4>
+  <p>The name weighhouse is the old word for the city weighing house, like Amsterdam's, where every trade began with an honest weight. On gno.land it weighs GNOT against the dollar through three independent feeders, and lends against that weight. When the feed cannot be trusted, the bank freezes new risk instead of publishing a number it cannot stand behind.</p>
+</div>
+
+<h3 class="sec">12 · Footer line</h3>
+<p class="foot">We freeze before we lie. · Onyx testnet · every receipt in the open · prior art: ale_lend and Tapster, cited with respect</p>
+
+</div>
+</body>
+</html>

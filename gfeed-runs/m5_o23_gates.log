@@ -1,0 +1,91 @@
+=== 1. independent python cross-check of the O23 rule + live incident ===
+live-incident tie-in OK: old rule reproduces 1397/1411 bps rejections + frozen 47744
+self-heal OK: 47744@100 -> healed 41038@401
+boundary OK: 400 rejected / 401 aside
+window-close OK: post-recovery outlier rejected
+poison-pair OK: stored-but-culled, honest cluster heals to 41050
+ALL O23 PYTHON CROSS-CHECKS PASSED
+
+=== 2. fmt -diff oracle (must be empty) ===
+=== applying fmt ===
+=== fmt -diff again (must be empty) ===
+
+=== 3. lint oracle ===
+
+=== 4. test oracle (verbose tail) ===
+=== RUN   TestRegisterSourceIsAdminOnly
+--- PASS: TestRegisterSourceIsAdminOnly (0.00s)
+--- GAS:  740435
+=== RUN   TestRegisterSourceRejectsRealmCall
+--- PASS: TestRegisterSourceRejectsRealmCall (0.00s)
+--- GAS:  553207
+=== RUN   TestSubmitPriceRejectsRealmCall
+--- PASS: TestSubmitPriceRejectsRealmCall (0.00s)
+--- GAS:  914806
+=== RUN   TestRegisterSourceValidation
+--- PASS: TestRegisterSourceValidation (0.00s)
+--- GAS:  746460
+=== RUN   TestSubmitPriceRejectsWrongKey
+--- PASS: TestSubmitPriceRejectsWrongKey (0.00s)
+--- GAS:  1246113
+=== RUN   TestSubmitPriceRejectsBadNumbers
+--- PASS: TestSubmitPriceRejectsBadNumbers (0.00s)
+--- GAS:  1307380
+=== RUN   TestSubmitPriceUnknownAsset
+--- PASS: TestSubmitPriceUnknownAsset (0.00s)
+--- GAS:  878547
+=== RUN   TestPublishesMedianOfThree
+--- PASS: TestPublishesMedianOfThree (0.01s)
+--- GAS:  3370590
+=== RUN   TestNoQuorumMeansNoAnswer
+--- PASS: TestNoQuorumMeansNoAnswer (0.00s)
+--- GAS:  2374813
+=== RUN   TestGetPriceRevertsWhenStale
+--- PASS: TestGetPriceRevertsWhenStale (0.01s)
+--- GAS:  2853327
+=== RUN   TestStaleSourceDoesNotCountTowardQuorum
+--- PASS: TestStaleSourceDoesNotCountTowardQuorum (0.01s)
+--- GAS:  3165707
+=== RUN   TestFutureDatedSubmissionDoesNotCountTowardQuorum
+--- PASS: TestFutureDatedSubmissionDoesNotCountTowardQuorum (0.01s)
+--- GAS:  2519854
+=== RUN   TestPauseFreezesReadsAndWrites
+--- PASS: TestPauseFreezesReadsAndWrites (0.01s)
+--- GAS:  2865851
+=== RUN   TestPauseIsAdminOnly
+--- PASS: TestPauseIsAdminOnly (0.00s)
+--- GAS:  880734
+=== RUN   TestSetConfig
+--- PASS: TestSetConfig (0.00s)
+--- GAS:  1180311
+=== RUN   TestTighterConfigTakesEffectImmediately
+--- PASS: TestTighterConfigTakesEffectImmediately (0.01s)
+--- GAS:  2993699
+=== RUN   TestRemoveSourceDropsQuorum
+--- PASS: TestRemoveSourceDropsQuorum (0.01s)
+--- GAS:  3058747
+=== RUN   TestGetSourcesSnapshot
+--- PASS: TestGetSourcesSnapshot (0.01s)
+--- GAS:  4428794
+=== RUN   TestRenderNeverPanics
+--- PASS: TestRenderNeverPanics (0.02s)
+--- GAS:  23396528
+=== RUN   TestRenderShowsPausedState
+--- PASS: TestRenderShowsPausedState (0.01s)
+--- GAS:  6605261
+=== RUN   TestFormatHelpers
+--- PASS: TestFormatHelpers (0.00s)
+--- GAS:  620266
+=== RUN   TestScenario_SourceDeath
+--- PASS: TestScenario_SourceDeath (0.02s)
+--- GAS:  7994258
+=== RUN   TestScenario_PoisonedSourceDuringOutage
+--- PASS: TestScenario_PoisonedSourceDuringOutage (0.03s)
+--- GAS:  9315137
+ok      ./contracts/r/oracle/v0 	2.85s
+
+=== 5. regression: feedmath + demo still green ===
+ok      ./contracts/p/feedmath/v0 	2.14s
+ok      ./contracts/r/demo/v0 	2.72s
+
+=== DONE 2026-11-28T07:18:20Z ===

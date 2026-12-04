@@ -1,0 +1,21 @@
+== M6 prereq: gno.land security guide + threat taxonomy READ ==
+2026-11-28 18:57:02 +0100
+source tree: v1.8.0 commit fc79041
+
+f6c16e6ee90c04bb8afe03b10d6ac8afb53314545f87d0c44059933d3d02c747  docs/resources/gno-security.md
+88505a066785e7a59f7d327d592b98f3f6443ed7d6e2bd64e4ba2359e6d4753f  docs/resources/gno-security-guide.md
+ec4a41b62d860b638831b9d9cb796dca1f55e656f0e3686fc434dc850b159c5c  examples/gno.land/r/docs/security_patterns/security_patterns.gno
+
+Read in full this session:
+  - gno-security.md (55 lines): 5 threat classes 1a/1b/2/3/4 + defenses + sealing-is-not-a-boundary
+  - gno-security-guide.md (632 lines): threat model, 4 structural defenses, safety hypothesis A/B/C,
+    GRC20 encapsulation, anti-patterns 5.1-5.8, strengtheners 6.1/6.2, surprises 7.1-7.3,
+    10-item deploy checklist (section 8), worked counter example
+  - security_patterns realm (68 lines): assertAdmin(cur) + IsCurrent + Previous().Address + sanitized Render
+Key takeaways for The Waag audit:
+  * Class 2 (designation-forgery): never trust address params as caller identity
+  * Anti-pattern 5.1a: avl.Tree has exported mutators despite unexported fields - never return tree pointers
+  * Anti-pattern 5.2/(B): avl.Node.Iterate(cb) is a NAMED B-class laundering vector if tree reachable
+  * 5.7: realm values cannot be persisted (we store Address strings)
+  * Section 8 checklist = the M6 SECURITY.md skeleton
+PREREQ_READING_DONE

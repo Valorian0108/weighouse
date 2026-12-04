@@ -1,0 +1,16 @@
+== deploy.sh: chain=onyx (onyx-1) mode=deploy rpc=https://rpc.onyx.testnets.gno.land:443 ==
+-- [1/2] simulate: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0
+-- onyx fee per formula: 50764ugnot for gas-wanted 40611499
+   sim: GAS USED:   35161471
+-- [2/2] DEPLOY: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0 (gas-wanted 40611499)
+   tx: OK!
+   tx: HEIGHT:     1452488
+   tx: TX HASH:    HMtDFOgsuzrdSVYRnD2rqt5HDClU9QbraXyy55Z2HjY=
+-- [1/2] simulate: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0
+-- onyx fee per formula: 134117ugnot for gas-wanted 107294155
+   sim: GAS USED:   92895372
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0 (gas-wanted 107294155)
+   tx: OK!
+   tx: HEIGHT:     1452492
+   tx: TX HASH:    6JLasRHfaImHLgl6Z2/Z46WF9Zo9v9pZKiEYRcugte8=
+== deploy.sh done: deploy on onyx ==

@@ -1,0 +1,31 @@
+# The Waag - bank (WUSD money market)
+
+chain height: 1600000
+collateral:   GNOT (real GNOT, held at g1f6pvfwccrpvrdegq2lyh459ny8daxfwj7lra7n)
+debt + savings: WUSD, the bank's own testnet dollar
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+
+## Feed
+
+status: ANSWERING at $0.045759 per GNOT (published at height 1599994, 6 blocks ago)
+
+## Pool
+
+savings supplied: 1000.000000 WUSD
+borrowed out:     0.448993 WUSD
+protocol reserve: 0.000045 WUSD
+liquidity (cash): 999.551007 WUSD
+GNOT collateral:  13.794082 GNOT
+savers: 2   borrowers: 2
+utilization: 0.04%   borrow APR now: 10.01%   rate/block: 19 ppb
+WUSD in existence: 1040.000000 WUSD (unbounded testnet money, minted by the open faucet)
+protocol seed: 1000.000000 WUSD deposited at deploy, locked forever, redeemable by nobody (not even the admin)
+Rates are demo parameters, not a promise of returns.
+
+## Borrowers
+
+| g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 5.794082 GNOT | 0.148993 WUSD | 1.33 | OK |
+| g1x9q8v2f4t6d8s3jn54khce6mua7lq9x8gf2tvdw | 8.000000 GNOT | 0.300000 WUSD | 0.91 | LIQUIDATABLE |
+
+health factor is collateral value x 75% / debt; below 1.00 anyone may liquidate.
+frozen rows keep their numbers as evidence; nothing is hidden or guessed while the feed is down.

@@ -1,0 +1,49 @@
+M8.3 BANK BORROWER LANE — geometry + math receipts — 2026-12-03
+
+LAYER 1 (geometry harness, app/qa/layout-invariants.js, six same-origin iframes):
+  RUN A (first run with bank page):
+    bank1440 7/7, bank1100 7/7, bank390 7/7   (vault panel fed by simulated waag:wallet
+    event carrying demo-bob address g1upy26...j78d; numbers shown are REAL chain data)
+    home1440 12/13 FAIL contain:stage (escaper DIV.fcard card-feed)
+    home1100 12/13 FAIL contain:stage (same)
+    home390  13/13
+    cause: the owner-clip fix (feed card moved down to clear the pool card's numbers)
+    pushed the feed card 3px past the 300px stage at rest, +6px float on top.
+  FIX: stage height 300 -> 375 desktop / 380 phone; feed top 140 -> 188 / 150 -> 196.
+  RUN B (final): home 13/13 x3, bank 7/7 x3. Zero failures.
+  CLEARANCE PROOF (stage coords, captured mid-float):
+    1440: pool content bottom 174, feed top 180 -> 6px clear; overlap band 25px (depth kept)
+    390 : pool content bottom 184, feed top 188 -> 4px clear; overlap band 27px
+    worst case both floats opposed: 2px into the last row's padding, never into ink.
+
+LAYER 2 (independent Python cross-check of the bank page's client math):
+  app/qa/crosscheck_bank_math.py -> gfeed-runs/m8_3_crosscheck_bank_math.log
+  BigInt mirror in bank.astro vs Python implementation of lendmath.gno primary source
+  (value = coll/1e6*p + coll%1e6*p/1e6; HF100 = value*7500/10000*100/debt;
+   maxBorrow = value*7000/10000 - debt):
+    synthetic answering fixture: bob HF 1.33 == 1.33, underwater row 0.91 == 0.91,
+    bob maxBorrow 0.036598 WUSD; live frozen fixture: bob row renders n/a, skipped honestly.
+  OK!
+
+SAME-MINUTE INDEPENDENT CURL (14:47:38, chain height 1597174):
+  bank qrender vault row: | g1upy26...j78d | 5.794082 GNOT | 0.148993 WUSD | n/a | FROZEN |
+  on bank screen same minute: Collateral 5.794082 GNOT, Debt 0.148993 WUSD. MATCH.
+
+MARQUEE HOVER-PAUSE: rule present in built bundle
+  (dist/_astro/BaseLayout.*.css contains .marquee:hover .marquee-track{animation-play-state:paused});
+  marquee is aria-hidden decor so no a11y ref exists for a headless hover; owner hover
+  check stays in the review loop.
+REDUCED MOTION: @media (prefers-reduced-motion: reduce) block present in built bundle
+  (float/parallax/marquee off, cards keep their tilts); OS-toggle check stays with owner.
+
+SCREENSHOT ARTIFACT NOTE: full-page captures do NOT paint background-attachment:fixed
+  below the first viewport, which faked a "light field + ghost headings" defect in
+  earlier full-page shots. Viewport screenshots at real scroll positions show the truth:
+  whole page on the green canvas, off-white headings and quiet footer readable.
+  Archive therefore stores viewport shots: m8_3_hero_1440_clipfix.jpeg,
+  m8_3_bank_borrower_1440.jpeg, m8_3_home_oracle_viewport.jpeg,
+  m8_3_home_footer_viewport.jpeg, plus m8_3_six_frames_final.jpeg (harness driver).
+
+Temporary QA files (public/qa-driver.html, public/qa-harness.js) deleted after the run.
+Build green after cleanup (4 pages).
+OK!

@@ -1,0 +1,53 @@
+feeder: 2026/11/28 16:52:14 start: interval=1m0s mode=BROADCAST remote=https://rpc.onyx.testnets.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/11/28 16:52:30 cycle 1 (HEALTHY, 16.298s): kucoin $0.050880 HEIGHT:     1478782 | kraken $0.050860 HEIGHT:     1478784 | coingecko $0.050840 HEIGHT:     1478785
+feeder: 2026/11/28 16:54:15 cycle 2 (HEALTHY, 44.984s): kucoin $0.050920 HEIGHT:     1478807 | kraken $0.050860 HEIGHT:     1478809 | coingecko $0.050851 HEIGHT:     1478813
+feeder: 2026/11/28 16:55:54 cycle 3 (BELOW-QUORUM, 36.757s): kucoin $0.050330 HEIGHT:     1478836 | kraken 50250 SUBMIT-ERR(kraken: gnokey failed: exit status 1 (output: error initializing DB: resource temporarily unavailable)) | coingecko 50888 SUBMIT-ERR(coingecko: gnokey failed: exit status 1 (output: Enter password.
+--= Error =--
+Data: unable to sign transaction: unable to sign transaction bytes, error initializing DB: resource temporarily unavailable
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:352 - broadcast tx
+--= /Error =--))
+feeder: 2026/11/28 16:57:30 cycle 4 (HEALTHY, 36.276s): kucoin $0.050340 HEIGHT:     1478864 | kraken $0.050290 HEIGHT:     1478866 | coingecko $0.050256 HEIGHT:     1478870
+feeder: 2026/11/28 16:58:55 cycle 5 (HEALTHY, 25.174s): kucoin $0.050450 HEIGHT:     1478890 | kraken $0.050300 HEIGHT:     1478892 | coingecko $0.050298 HEIGHT:     1478894
+feeder: 2026/11/28 17:00:18 cycle 6 (HEALTHY, 22.52s): kucoin $0.050380 HEIGHT:     1478914 | kraken $0.050270 HEIGHT:     1478916 | coingecko $0.050378 HEIGHT:     1478918
+feeder: 2026/11/28 17:01:59 cycle 7 (HEALTHY, 40.568s): kucoin $0.050460 HEIGHT:     1478939 | kraken $0.050270 HEIGHT:     1478945 | coingecko $0.050346 HEIGHT:     1478947
+feeder: 2026/11/28 17:03:32 cycle 8 (HEALTHY, 33.693s): kucoin $0.050470 HEIGHT:     1478966 | kraken $0.050270 HEIGHT:     1478969 | coingecko $0.050385 HEIGHT:     1478972
+feeder: 2026/11/28 17:04:45 cycle 9 (BELOW-QUORUM, 12.796s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": dial tcp: lookup api.kucoin.com on 10.255.255.254:53: read udp 10.255.255.254:33346->10.255.255.254:53: i/o timeout (after 2 attempts)) | kraken FETCH-ERR(kraken: request failed: Get "https://api.kraken.com/0/public/Ticker?pair=GNOTUSD": dial tcp: lookup api.kraken.com on 10.255.255.254:53: read udp 10.255.255.254:39472->10.255.255.254:53: i/o timeout (after 2 attempts)) | coingecko FETCH-ERR(coingecko: request failed: Get "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd": dial tcp: lookup api.coingecko.com on 10.255.255.254:53: read udp 10.255.255.254:56257->10.255.255.254:53: i/o timeout (after 2 attempts))
+feeder: 2026/11/28 17:06:42 cycle 10 (HEALTHY, 55.85s): kucoin $0.050630 HEIGHT:     1479022 | kraken $0.050450 HEIGHT:     1479024 | coingecko $0.050534 HEIGHT:     1479026
+feeder: 2026/11/28 17:08:23 cycle 11 (HEALTHY, 41.684s): kucoin $0.050710 HEIGHT:     1479049 | kraken $0.050590 HEIGHT:     1479053 | coingecko $0.050545 HEIGHT:     1479055
+feeder: 2026/11/28 17:09:46 cycle 12 (HEALTHY, 22.508s): kucoin $0.050790 HEIGHT:     1479074 | kraken $0.050920 HEIGHT:     1479076 | coingecko $0.050693 HEIGHT:     1479078
+feeder: 2026/11/28 17:11:36 cycle 13 (HEALTHY, 49.654s): kucoin $0.050780 HEIGHT:     1479104 | kraken $0.050690 HEIGHT:     1479107 | coingecko $0.050835 HEIGHT:     1479109
+feeder: 2026/11/28 17:12:58 cycle 14 (HEALTHY, 22.203s): kucoin $0.050770 HEIGHT:     1479128 | kraken $0.050690 HEIGHT:     1479130 | coingecko $0.050810 HEIGHT:     1479132
+feeder: 2026/11/28 17:14:39 cycle 15 (HEALTHY, 40.725s): kucoin $0.050860 HEIGHT:     1479153 | kraken $0.050970 HEIGHT:     1479157 | coingecko $0.050813 HEIGHT:     1479162
+feeder: 2026/11/28 17:16:03 cycle 16 (HEALTHY, 24.287s): kucoin $0.050940 HEIGHT:     1479181 | kraken $0.050820 HEIGHT:     1479183 | coingecko $0.050892 HEIGHT:     1479185
+feeder: 2026/11/28 17:17:23 cycle 17 (HEALTHY, 20.338s): kucoin $0.050990 HEIGHT:     1479204 | kraken $0.050960 HEIGHT:     1479206 | coingecko $0.050953 HEIGHT:     1479208
+feeder: 2026/11/28 17:18:49 cycle 18 (HEALTHY, 25.689s): kucoin $0.051110 HEIGHT:     1479228 | kraken $0.050880 HEIGHT:     1479230 | coingecko $0.050960 HEIGHT:     1479232
+feeder: 2026/11/28 17:20:19 cycle 19 (HEALTHY, 29.787s): kucoin $0.051010 HEIGHT:     1479252 | kraken $0.050880 HEIGHT:     1479255 | coingecko $0.051012 HEIGHT:     1479257
+feeder: 2026/11/28 17:21:40 cycle 20 (HEALTHY, 21.197s): kucoin $0.051110 HEIGHT:     1479276 | kraken $0.050990 HEIGHT:     1479278 | coingecko $0.051137 HEIGHT:     1479280
+feeder: 2026/11/28 17:23:03 cycle 21 (HEALTHY, 23.126s): kucoin $0.051090 HEIGHT:     1479300 | kraken $0.050960 HEIGHT:     1479302 | coingecko $0.050966 HEIGHT:     1479304
+feeder: 2026/11/28 17:24:26 cycle 22 (HEALTHY, 22.451s): kucoin $0.051100 HEIGHT:     1479323 | kraken $0.050960 HEIGHT:     1479325 | coingecko $0.051034 HEIGHT:     1479327
+feeder: 2026/11/28 17:25:53 cycle 23 (HEALTHY, 27.238s): kucoin $0.051080 HEIGHT:     1479347 | kraken $0.050970 HEIGHT:     1479349 | coingecko $0.051025 HEIGHT:     1479351
+feeder: 2026/11/28 17:27:36 cycle 24 (HEALTHY, 41.061s): kucoin $0.051190 HEIGHT:     1479375 | kraken $0.050990 HEIGHT:     1479378 | coingecko $0.050969 HEIGHT:     1479380
+feeder: 2026/11/28 17:28:50 cycle 25 (HEALTHY, 13.085s): kucoin $0.050570 HEIGHT:     1479397 | kraken $0.049050 HEIGHT:     1479398 | coingecko $0.051150 HEIGHT:     1479399
+feeder: 2026/11/28 17:30:10 cycle 26 (HEALTHY, 20.819s): kucoin $0.050520 HEIGHT:     1479420 | kraken $0.050420 HEIGHT:     1479422 | coingecko $0.050547 HEIGHT:     1479423
+feeder: 2026/11/28 17:31:27 cycle 27 (HEALTHY, 16.482s): kucoin $0.050010 HEIGHT:     1479442 | kraken $0.049870 HEIGHT:     1479443 | coingecko $0.050485 HEIGHT:     1479445
+feeder: 2026/11/28 17:32:43 cycle 28 (HEALTHY, 15.658s): kucoin $0.049920 HEIGHT:     1479464 | kraken $0.049870 HEIGHT:     1479465 | coingecko $0.049974 HEIGHT:     1479466
+feeder: 2026/11/28 17:33:58 cycle 29 (HEALTHY, 15.423s): kucoin $0.050060 HEIGHT:     1479486 | kraken $0.049870 HEIGHT:     1479487 | coingecko $0.049917 HEIGHT:     1479488
+feeder: 2026/11/28 17:35:17 cycle 30 (HEALTHY, 19.365s): kucoin $0.050090 HEIGHT:     1479507 | kraken $0.050120 HEIGHT:     1479509 | coingecko $0.049983 HEIGHT:     1479510
+feeder: 2026/11/28 17:36:40 cycle 31 (HEALTHY, 22.245s): kucoin $0.050090 HEIGHT:     1479530 | kraken $0.050120 HEIGHT:     1479532 | coingecko $0.050074 HEIGHT:     1479534
+feeder: 2026/11/28 17:37:57 cycle 32 (HEALTHY, 17.753s): kucoin $0.050030 HEIGHT:     1479553 | kraken $0.050020 HEIGHT:     1479554 | coingecko $0.050084 HEIGHT:     1479556
+feeder: 2026/11/28 17:39:11 cycle 33 (HEALTHY, 13.833s): kucoin $0.050250 HEIGHT:     1479576 | kraken $0.050020 HEIGHT:     1479577 | coingecko $0.050038 HEIGHT:     1479578
+feeder: 2026/11/28 17:40:32 cycle 34 (HEALTHY, 20.488s): kucoin $0.050290 HEIGHT:     1479596 | kraken $0.050090 HEIGHT:     1479598 | coingecko $0.050181 HEIGHT:     1479600
+feeder: 2026/11/28 17:41:46 cycle 35 (HEALTHY, 14.611s): kucoin $0.050210 HEIGHT:     1479620 | kraken $0.050090 HEIGHT:     1479621 | coingecko $0.050281 HEIGHT:     1479622
+feeder: 2026/11/28 17:43:06 cycle 36 (HEALTHY, 19.201s): kucoin $0.050270 HEIGHT:     1479642 | kraken $0.050120 HEIGHT:     1479643 | coingecko $0.050155 HEIGHT:     1479644
+feeder: 2026/11/28 17:44:21 cycle 37 (HEALTHY, 15.647s): kucoin $0.050360 HEIGHT:     1479662 | kraken $0.050260 HEIGHT:     1479663 | coingecko $0.050248 HEIGHT:     1479665
+feeder: 2026/11/28 17:45:33 cycle 38 (HEALTHY, 12.024s): kucoin $0.050270 HEIGHT:     1479683 | kraken $0.050370 HEIGHT:     1479684 | coingecko $0.050221 HEIGHT:     1479685
+feeder: 2026/11/28 17:46:47 cycle 39 (HEALTHY, 13.955s): kucoin $0.050380 HEIGHT:     1479705 | kraken $0.050290 HEIGHT:     1479706 | coingecko $0.050235 HEIGHT:     1479707
+feeder: 2026/11/28 17:48:06 cycle 40 (HEALTHY, 18.704s): kucoin $0.050490 HEIGHT:     1479726 | kraken $0.050300 HEIGHT:     1479727 | coingecko $0.050345 HEIGHT:     1479729
+feeder: 2026/11/28 17:49:19 cycle 41 (HEALTHY, 12.643s): kucoin $0.050550 HEIGHT:     1479748 | kraken $0.050460 HEIGHT:     1479749 | coingecko $0.050423 HEIGHT:     1479750
+feeder: 2026/11/28 17:50:30 cycle 42 (HEALTHY, 11.391s): kucoin $0.050600 HEIGHT:     1479768 | kraken $0.050530 HEIGHT:     1479769 | coingecko $0.050497 HEIGHT:     1479770
+feeder: 2026/11/28 17:51:43 cycle 43 (HEALTHY, 13.15s): kucoin $0.050650 HEIGHT:     1479788 | kraken $0.050510 HEIGHT:     1479789 | coingecko $0.050560 HEIGHT:     1479790
+feeder: 2026/11/28 17:53:03 cycle 44 (HEALTHY, 19.181s): kucoin $0.050710 HEIGHT:     1479810 | kraken $0.050520 HEIGHT:     1479811 | coingecko $0.050604 HEIGHT:     1479812
+feeder: 2026/11/28 17:54:16 cycle 45 (HEALTHY, 13.776s): kucoin $0.050600 HEIGHT:     1479832 | kraken $0.050680 HEIGHT:     1479833 | coingecko $0.050671 HEIGHT:     1479834
+feeder: 2026/11/28 17:55:36 cycle 46 (HEALTHY, 19.173s): kucoin $0.050700 HEIGHT:     1479854 | kraken $0.050550 HEIGHT:     1479856 | coingecko $0.050661 HEIGHT:     1479857
+feeder: 2026/11/28 17:55:44 shutdown signal received; exiting

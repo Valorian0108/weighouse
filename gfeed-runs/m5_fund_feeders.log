@@ -1,0 +1,80 @@
+=== m5_fund_feeders: 2026-11-27 11:44:55 +0100 ===
+--- send 20 GNOT to feeder-kucoin (g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0) ---
+  [attempt 1] fee 3000ugnot gw 30000000
+    a1: --= Error =--
+    a1: Data: insufficient fee error
+    a1:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - check transaction failed: log:--= Error =--
+    a1: Data: std.InsufficientFeeError{abciError:std.abciError{}}
+    a1:     0  /gnoroot/tm2/pkg/std/errors.go:137 - insufficient fees; got: {Gas-Wanted: 30000000, Gas-Fee 3000ugnot}, fee required: 1ugnot/1000gas as block gas price
+    a1:     0  /gnoroot/tm2/pkg/errors/errors.go:93
+    a1:     1  /gnoroot/tm2/pkg/std/errors.go:137
+    a1: --= /Error =--
+  [attempt 2] fee 100000ugnot gw 500000
+    a2: HEIGHT:     0
+    a2: TX HASH:    
+    a2: --= Error =--
+    a2: Data: out of gas error
+    a2:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:gas used (932708) exceeds tx's gas wanted (500000) during operation: simulation
+    a2: --= /Error =--
+  RESULT: BOTH ATTEMPTS FAILED — see lines above; NO funds moved for feeder-kucoin
+--- send 20 GNOT to feeder-kraken (g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh) ---
+  [attempt 1] fee 3000ugnot gw 30000000
+    a1: --= Error =--
+    a1: Data: insufficient fee error
+    a1:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - check transaction failed: log:--= Error =--
+    a1: Data: std.InsufficientFeeError{abciError:std.abciError{}}
+    a1:     0  /gnoroot/tm2/pkg/std/errors.go:137 - insufficient fees; got: {Gas-Wanted: 30000000, Gas-Fee 3000ugnot}, fee required: 1ugnot/1000gas as block gas price
+    a1:     0  /gnoroot/tm2/pkg/errors/errors.go:93
+    a1:     1  /gnoroot/tm2/pkg/std/errors.go:137
+    a1: --= /Error =--
+  [attempt 2] fee 100000ugnot gw 500000
+    a2: HEIGHT:     0
+    a2: TX HASH:    
+    a2: --= Error =--
+    a2: Data: out of gas error
+    a2:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:gas used (1238044) exceeds tx's gas wanted (500000) during operation: simulation
+    a2: --= /Error =--
+  RESULT: BOTH ATTEMPTS FAILED — see lines above; NO funds moved for feeder-kraken
+--- send 20 GNOT to feeder-coingecko (g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw) ---
+  [attempt 1] fee 3000ugnot gw 30000000
+    a1: --= Error =--
+    a1: Data: insufficient fee error
+    a1:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - check transaction failed: log:--= Error =--
+    a1: Data: std.InsufficientFeeError{abciError:std.abciError{}}
+    a1:     0  /gnoroot/tm2/pkg/std/errors.go:137 - insufficient fees; got: {Gas-Wanted: 30000000, Gas-Fee 3000ugnot}, fee required: 1ugnot/1000gas as block gas price
+    a1:     0  /gnoroot/tm2/pkg/errors/errors.go:93
+    a1:     1  /gnoroot/tm2/pkg/std/errors.go:137
+    a1: --= /Error =--
+  [attempt 2] fee 100000ugnot gw 500000
+    a2: HEIGHT:     0
+    a2: TX HASH:    
+    a2: --= Error =--
+    a2: Data: out of gas error
+    a2:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:gas used (1238044) exceeds tx's gas wanted (500000) during operation: simulation
+    a2: --= /Error =--
+  RESULT: BOTH ATTEMPTS FAILED — see lines above; NO funds moved for feeder-coingecko
+=== post-balances (receipt) ===
+alice (g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh): height: 0 data: "93459900ugnot" 
+feeder-kucoin (g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0): height: 0 data: "100000000ugnot" 
+feeder-kraken (g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh): height: 0 data: "" 
+feeder-coingecko (g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw): height: 0 data: "" 
+=== done 2026-11-27 11:45:17 +0100 ===
+FUND_DONE
+=== m5_fund_feeders set2: 2026-11-27 11:46:35 +0100 ===
+--- send 20 GNOT to feeder-kraken (g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh) [gw 2000000 fee 2500ugnot] ---
+    tx: OK!
+    tx: HEIGHT:     1449123
+    tx: TX HASH:    2wWjyxDGZ0kDsZ1npij5dlZJhMtl5LiajrmqkmEkzUg=
+  RESULT: ACCEPTED
+--- send 20 GNOT to feeder-coingecko (g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw) [gw 2000000 fee 2500ugnot] ---
+    tx: OK!
+    tx: HEIGHT:     1449124
+    tx: TX HASH:    jhtfFvUzVGJ1stESVAVNc1BcXtmtozd2KDisVmqeehI=
+  RESULT: ACCEPTED
+=== post-balances (receipt) ===
+alice (g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh): height: 0 data: "53454900ugnot" 
+feeder-kucoin (g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0): height: 0 data: "100000000ugnot" 
+feeder-kraken (g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh): height: 0 data: "20000000ugnot" 
+feeder-coingecko (g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw): height: 0 data: "20000000ugnot" 
+=== done 2026-11-27 11:46:50 +0100 ===
+FUND2_DONE

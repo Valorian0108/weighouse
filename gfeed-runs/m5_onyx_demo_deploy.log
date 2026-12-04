@@ -1,0 +1,15 @@
+== demo deploy started 2026-11-27 19:23:52 +0100 ==
+== deploy.sh: chain=onyx (onyx-1) mode=deploy rpc=https://rpc.onyx.testnets.gno.land:443 ==
+-- [1/2] simulate: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0
+-- SKIP (already on chain): gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0
+-- [1/2] simulate: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0
+-- SKIP (already on chain): gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0
+-- [1/2] simulate: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0
+-- onyx fee per formula: 90348ugnot for gas-wanted 72278552
+   sim: GAS USED:   62578833
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0 (gas-wanted 72278552)
+   tx: OK!
+   tx: HEIGHT:     1456849
+   tx: TX HASH:    EtSAFcvSx0kMJ82Ie1nM0+FY5RtEZ+/loKy1gPS/nRc=
+== deploy.sh done: deploy on onyx ==
+== demo deploy finished 2026-11-27 19:24:23 +0100 ==

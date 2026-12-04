@@ -1,0 +1,61 @@
+M8.5 ABOUT + ANCHORS + COPY PASS — receipts — 2026-12-03
+
+COPY PASS (the M8.5 exit gate: zero unplanned public strings):
+  machine: app/qa/copy_diff.py + app/qa/copy_ledger.py
+  primary source: design-refs/mocks/copy-specimen.html, parsed by the tool
+  itself (not from memory); specimen text length 3490 normalized chars.
+  method: every visible text node of the four BUILT pages (dist/*.html) is
+  extracted (script/style/svg/title skipped); a chunk passes when it is
+  (a) verbatim specimen text (auto-checked against the parsed mock),
+  (b) in the explicit ledger as PROPOSAL (awaiting owner ratification) or
+  LABEL (ui labels, table headers, button names, a11y strings),
+  (c) matched by a MECHANICAL regex (numbers, skeletons, addresses, status),
+  and every DYNAMIC runtime template must exist verbatim in its named source
+  file so browser-injected voice is ledged too. Explicit SPECIMEN_TAGGED
+  entries are re-proven against the mock (mistag guard).
+  counts: index 72 chunks, bank 80, watcher 36, about 45 (233 total).
+  result: zero unplanned, zero mistags, zero stale ledger entries.
+  receipt: gfeed-runs/m8_5_copy_diff.log -> OK!
+  alignments the pass forced (voice law over my drift):
+    watcher explainer replaced by specimen context 10 verbatim (my M8.4
+    three-sentence version drifted from the voice);
+    bank frozen-borrow refusal now speaks specimen context 5 verbatim; the
+    remove-button mirror of it is flagged COPY-PROPOSAL;
+    the confirm box network-fee line is flagged COPY-PROPOSAL with its reason
+    (the specimen shows an example fee; this app refuses to guess one).
+
+ANCHOR + NAV WALK-THROUGH (live browser, 2026-12-03):
+  home: #oracle and #pool exist and scroll into view; bank: #borrower and
+  #saver exist and scroll into view; deep link /bank#saver lands on the saver
+  section with the hash preserved; nav hrefs identical on all four pages
+  (/, /bank/, /watcher/, /about/); about renders all five budget blocks
+  (story, law, wall, credits, receipts) with six law rows.
+
+GEOMETRY (O43 layer 1, twelve same-origin iframes, first run green):
+  home 13/13 x3 (1440/1100/390), bank 8/8 x3 (wallet simulated, display-only),
+  watcher 9/9 x3, about 10/10 x3. Zero failures, zero escapes, no h-scroll,
+  touch targets >= 44px.
+
+BUDGET BARS (design-refs/mocks/content-budget.html, option A plan vs built):
+  home planned 93%  - 5 of 5 blocks built (hero, marquee, feeders table,
+                      pool panel, sparkline) + freeze slot
+  bank planned 86%  - 6 of 6 blocks built (wallet strip, borrower zone,
+                      borrower buttons+form, saver zone, saver buttons+form,
+                      freeze banner slot)
+  watcher planned 78% - 5 of 5 blocks built (headline+chip, vault table with
+                      HF bars, rules panel, scan line, explainer)
+  about planned 91% - 5 of 5 blocks built (motto hero, story, parameters
+                      table, security wall + credits, receipt links)
+
+CATCH FROM MY OWN SCREENSHOT: the footer separator dot sat glued to
+  "Contract receipts" and the status line because the 44px inline-flex link
+  box eats inter-element space; fixed with margin on the aria-hidden
+  separator (global.css), rebuild green, copy pass still OK!.
+
+SCREENSHOTS (viewport, honest per the M8.3 artifact note):
+  m8_5_about_top_1440.jpeg (motto + story), m8_5_about_law_1440.jpeg (product
+  law table + security wall), m8_5_about_credits_footer_1440.jpeg (credits,
+  receipts panel, footer).
+Temporary QA files (public/qa-driver.html, public/qa-harness.js) deleted after
+the run; build green after cleanup (4 pages).
+OK!

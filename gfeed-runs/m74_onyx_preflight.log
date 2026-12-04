@@ -1,0 +1,34 @@
+=== M7.4 Onyx pre-flight: 2026-12-01 14:10:27 +0100 ===
+
+== alice balance (deploy signer; needs ~6 GNOT headroom) ==
+height: 0
+data: "37324564ugnot"
+
+== oracle v1 live state (first 14 lines of dashboard) ==
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 1549252
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+## GNOT
+
+published median: $0.050661  (50661 raw)
+  published at height 1479857, 69395 ago, from 3 source(s)
+GetPrice status:  REFUSING (median is stale)
+quorum:           0 of 3 sources fresh (0 consistent, needs 2)
+
+
+== bank path must NOT exist yet (expect 'package not found' or empty) ==
+Log: --= Error =--
+Data: vm.InvalidPkgPathError{abciError:vm.abciError{}}
+Msg Traces:
+    0  /gnoroot/gno.land/pkg/sdk/vm/errors.go:89 - package not found: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v1
+
+== lendmath path must NOT exist yet ==
+Log: --= Error =--
+Data: std.InternalError{abciError:std.abciError{}}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/std/errors.go:74 - recovered: expected <pkgpath>.<expression> syntax in query input data
+PREFLIGHT_DONE

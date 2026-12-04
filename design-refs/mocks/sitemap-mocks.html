@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Waag — sitemap mocks A (4 pages) / B (6 pages)</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif; background:#e9e5db; color:#1c2440; }
+  .tag { padding:12px 24px; font-size:13px; letter-spacing:.06em; background:#1c2440; color:#f6f3ec; position:sticky; top:0; z-index:9; }
+  .tag b { color:#ee7540; }
+  .wrap { padding:36px 5vw 10px; }
+  .note { font-size:12px; opacity:.65; margin:10px 2px 0; }
+
+  /* browser frame */
+  .frame { border-radius:18px; overflow:hidden; box-shadow:0 18px 44px rgba(10,40,34,.22); background:#f8f6f1; }
+  .navbar { display:flex; align-items:center; gap:6px; padding:12px 18px; background:#20304c; color:#f6f3ec; flex-wrap:wrap; }
+  .wm { font-weight:700; letter-spacing:.2em; font-size:13px; margin-right:14px; }
+  .navbtn { border:0; background:transparent; color:#f6f3ec; opacity:.65; font-size:13px; font-weight:600; padding:7px 14px; border-radius:9999px; cursor:pointer; }
+  .navbtn.sel { background:#ee7540; opacity:1; }
+  .connect { margin-left:auto; font-size:12px; font-weight:600; padding:7px 16px; border-radius:9999px; background:transparent; border:1px solid rgba(246,243,236,.5); color:#f6f3ec; cursor:pointer; }
+
+  .view { display:none; }
+  .view.on { display:block; }
+  .page { min-height:440px; padding:34px 5% 30px; position:relative; overflow:hidden;
+          background:linear-gradient(150deg,#2e6e63 0%,#417f70 55%,#5aa387 100%); color:#f6f3ec; }
+  .blob { position:absolute; width:340px; height:340px; right:-120px; top:-140px; background:#ee7540;
+          border-radius:38% 62% 55% 45% / 45% 40% 60% 55%; opacity:.9; }
+  .eyebrow { font-size:11px; letter-spacing:.18em; text-transform:uppercase; opacity:.7; margin-bottom:10px; }
+  .price { font-size:56px; font-weight:650; letter-spacing:-.03em; line-height:1; }
+  .chip { display:inline-block; margin-top:12px; padding:6px 16px; border-radius:9999px; font-size:12px; font-weight:600;
+          background:rgba(246,243,236,.16); color:#eaffe9; }
+  .panels { display:flex; gap:20px; flex-wrap:wrap; margin-top:26px; position:relative; }
+  .panel { background:#f8f6f1; color:#1c2440; border-radius:20px; padding:22px 24px; flex:1; min-width:250px; max-width:430px;
+           box-shadow:0 12px 30px rgba(10,40,34,.25); }
+  .panel h3 { font-size:11px; letter-spacing:.14em; text-transform:uppercase; opacity:.55; font-weight:700; margin-bottom:14px; }
+  .row { display:flex; justify-content:space-between; font-size:14px; padding:6px 0; border-bottom:1px solid rgba(28,36,64,.08); }
+  .row:last-child { border-bottom:0; }
+  .ok { color:#2f6b5f; font-weight:700; }
+  .bad { color:#c0392b; font-weight:700; }
+  table.src { width:100%; border-collapse:collapse; font-size:13px; }
+  table.src th { text-align:left; font-size:10px; letter-spacing:.12em; text-transform:uppercase; opacity:.5; padding:4px 8px 8px 0; }
+  table.src td { padding:6px 8px 6px 0; border-top:1px solid rgba(28,36,64,.08); }
+  .btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  .btn { padding:10px 22px; border-radius:9999px; font-size:13px; font-weight:600; border:0; cursor:pointer; }
+  .btn.p { background:#ee7540; color:#fff; }
+  .btn.n { background:#20304c; color:#f6f3ec; }
+  .btn.g { background:transparent; border:1px solid rgba(28,36,64,.35); color:#1c2440; }
+  .btn.sm { padding:5px 14px; font-size:12px; }
+  .about p { font-size:14px; line-height:1.7; max-width:640px; margin-top:10px; }
+  .motto { font-size:30px; font-weight:650; letter-spacing:-.02em; margin-top:8px; }
+  footer.pg { margin-top:26px; font-size:11px; opacity:.6; letter-spacing:.05em; }
+</style>
+</head>
+<body>
+
+<!-- ================= OPTION A : 4 PAGES ================= -->
+<div class="wrap">
+<div class="tag">Option <b>A</b> — 4 pages: Home · Bank · Watcher · About &nbsp;—&nbsp; click the nav buttons, they work</div>
+<div class="frame">
+  <div class="navbar">
+    <span class="wm">THE WAAG</span>
+    <button class="navbtn sel" data-view="a-home">Home</button>
+    <button class="navbtn" data-view="a-bank">Bank</button>
+    <button class="navbtn" data-view="a-watcher">Watcher</button>
+    <button class="navbtn" data-view="a-about">About</button>
+    <button class="connect">Connect Adena</button>
+  </div>
+
+  <div class="view on" id="a-home"><div class="page">
+    <div class="blob"></div>
+    <div class="eyebrow">GNOT / USD · median of 3 sources</div>
+    <div class="price">$0.045759</div>
+    <div class="chip">ANSWERING · 3/3 FRESH · height 1569606</div>
+    <div class="panels">
+      <div class="panel"><h3>Sources</h3>
+        <table class="src">
+          <tr><th>source</th><th>price</th><th>age</th><th>status</th></tr>
+          <tr><td>kucoin</td><td>$0.045759</td><td>4 blocks</td><td class="ok">FRESH</td></tr>
+          <tr><td>kraken</td><td>$0.045930</td><td>5 blocks</td><td class="ok">FRESH</td></tr>
+          <tr><td>coingecko</td><td>$0.045759</td><td>9 blocks</td><td class="ok">FRESH</td></tr>
+        </table>
+      </div>
+      <div class="panel"><h3>The Bank · pool</h3>
+        <div class="row"><span>Total supplied</span><b>1,000.00 WUSD</b></div>
+        <div class="row"><span>Total borrowed</span><b>0.15 WUSD</b></div>
+        <div class="row"><span>Borrow APR</span><b>10.0%</b></div>
+        <div class="row"><span>Utilization</span><b>0%</b></div>
+      </div>
+    </div>
+    <footer class="pg">HOME = the face: live price, oracle health, sources, pool at a glance</footer>
+  </div></div>
+
+  <div class="view" id="a-bank"><div class="page">
+    <div class="eyebrow">The Bank · your positions</div>
+    <div class="motto" style="font-size:34px">My money</div>
+    <div class="panels">
+      <div class="panel"><h3>My vault (borrower)</h3>
+        <div class="row"><span>Collateral</span><b>5.794082 GNOT</b></div>
+        <div class="row"><span>Debt</span><b>0.148993 WUSD</b></div>
+        <div class="row"><span>Health factor</span><b class="ok">1.33 · OK</b></div>
+        <div class="btns">
+          <button class="btn n">Add collateral</button><button class="btn p">Borrow</button>
+          <button class="btn g">Repay</button><button class="btn g">Remove collateral</button>
+        </div>
+      </div>
+      <div class="panel"><h3>My savings (saver)</h3>
+        <div class="row"><span>Deposited</span><b>0.00 WUSD</b></div>
+        <div class="row"><span>Earning</span><b>—</b></div>
+        <div class="row"><span>Wallet balance</span><b>999.85 WUSD · 2.51 GNOT</b></div>
+        <div class="btns">
+          <button class="btn p">Deposit</button><button class="btn g">Withdraw</button><button class="btn g">Faucet</button>
+        </div>
+      </div>
+    </div>
+    <footer class="pg">BANK = all 7 buttons live here, borrower panel + saver panel on one page</footer>
+  </div></div>
+
+  <div class="view" id="a-watcher"><div class="page">
+    <div class="eyebrow">The Watcher · every vault, ranked by danger</div>
+    <div class="motto" style="font-size:34px">Liquidation board</div>
+    <div class="panels">
+      <div class="panel" style="max-width:640px"><h3>Vaults</h3>
+        <table class="src">
+          <tr><th>owner</th><th>collateral</th><th>debt</th><th>HF</th><th></th></tr>
+          <tr><td>carol g1q8…</td><td>2.10 GNOT</td><td>0.065 WUSD</td><td class="bad">0.94</td><td><button class="btn p sm">Liquidate</button></td></tr>
+          <tr><td>bob g1up…</td><td>5.79 GNOT</td><td>0.149 WUSD</td><td class="ok">1.33</td><td></td></tr>
+          <tr><td>dave g1t2…</td><td>40.0 GNOT</td><td>0.40 WUSD</td><td class="ok">4.6</td><td></td></tr>
+        </table>
+      </div>
+    </div>
+    <footer class="pg">WATCHER = the hunting ground. Red rows are liquidatable by anyone; the Liquidate button is the 8th action (your separate yes/no)</footer>
+  </div></div>
+
+  <div class="view" id="a-about"><div class="page about">
+    <div class="eyebrow">About</div>
+    <div class="motto">We freeze before we lie.</div>
+    <p>The Waag is a multi-source GNOT/USD oracle and a WUSD lending bank on gno.land. Three feeders, median-of-fresh, a 10% deviation guard, and a staleness quorum: when the feed cannot be trusted, the bank refuses to create risk — exits stay open, entries freeze.</p>
+    <div class="panels">
+      <div class="panel"><h3>Honesty</h3>
+        <div class="row"><span>Prior art</span><b>ale_lend · Tapster</b></div>
+        <div class="row"><span>Keys</span><b>yours alone, never ours</b></div>
+        <div class="row"><span>Network</span><b>Onyx testnet</b></div>
+      </div>
+    </div>
+    <footer class="pg">ABOUT = story, motto, security wall, credits, receipt links</footer>
+  </div></div>
+</div>
+<p class="note">A: everything reachable in 1 click from anywhere. Bank = one page holding all 7 actions. Borrow flow: connect → Bank → Borrow = 2 clicks.</p>
+</div>
+
+<!-- ================= OPTION B : 6 PAGES ================= -->
+<div class="wrap" style="padding-bottom:60px">
+<div class="tag">Option <b>B</b> — 6 pages: Oracle · Pool · Saver · Borrower · Watcher · About &nbsp;—&nbsp; same content, split finer</div>
+<div class="frame">
+  <div class="navbar">
+    <span class="wm">THE WAAG</span>
+    <button class="navbtn sel" data-view="b-oracle">Oracle</button>
+    <button class="navbtn" data-view="b-pool">Pool</button>
+    <button class="navbtn" data-view="b-saver">Saver</button>
+    <button class="navbtn" data-view="b-borrower">Borrower</button>
+    <button class="navbtn" data-view="b-watcher">Watcher</button>
+    <button class="navbtn" data-view="b-about">About</button>
+    <button class="connect">Connect Adena</button>
+  </div>
+
+  <div class="view on" id="b-oracle"><div class="page">
+    <div class="blob"></div>
+    <div class="eyebrow">GNOT / USD · median of 3 sources</div>
+    <div class="price">$0.045759</div>
+    <div class="chip">ANSWERING · 3/3 FRESH · height 1569606</div>
+    <div class="panels">
+      <div class="panel"><h3>Sources</h3>
+        <table class="src">
+          <tr><th>source</th><th>price</th><th>age</th><th>status</th></tr>
+          <tr><td>kucoin</td><td>$0.045759</td><td>4 blocks</td><td class="ok">FRESH</td></tr>
+          <tr><td>kraken</td><td>$0.045930</td><td>5 blocks</td><td class="ok">FRESH</td></tr>
+          <tr><td>coingecko</td><td>$0.045759</td><td>9 blocks</td><td class="ok">FRESH</td></tr>
+        </table>
+      </div>
+    </div>
+    <footer class="pg">ORACLE = price + sources only (was the top half of A's Home)</footer>
+  </div></div>
+
+  <div class="view" id="b-pool"><div class="page">
+    <div class="eyebrow">The Bank · pool state</div>
+    <div class="motto" style="font-size:34px">The pool</div>
+    <div class="panels">
+      <div class="panel"><h3>Pool</h3>
+        <div class="row"><span>Total supplied</span><b>1,000.00 WUSD</b></div>
+        <div class="row"><span>Total borrowed</span><b>0.15 WUSD</b></div>
+        <div class="row"><span>Borrow APR</span><b>10.0%</b></div>
+        <div class="row"><span>Utilization</span><b>0%</b></div>
+      </div>
+    </div>
+    <footer class="pg">POOL = the shared numbers only (was the bottom half of A's Home)</footer>
+  </div></div>
+
+  <div class="view" id="b-saver"><div class="page">
+    <div class="eyebrow">Saver side</div>
+    <div class="motto" style="font-size:34px">My savings</div>
+    <div class="panels">
+      <div class="panel"><h3>Savings</h3>
+        <div class="row"><span>Deposited</span><b>0.00 WUSD</b></div>
+        <div class="row"><span>Wallet balance</span><b>999.85 WUSD</b></div>
+        <div class="btns">
+          <button class="btn p">Deposit</button><button class="btn g">Withdraw</button><button class="btn g">Faucet</button>
+        </div>
+      </div>
+    </div>
+    <footer class="pg">SAVER = 3 buttons: Faucet, Deposit, Withdraw</footer>
+  </div></div>
+
+  <div class="view" id="b-borrower"><div class="page">
+    <div class="eyebrow">Borrower side</div>
+    <div class="motto" style="font-size:34px">My vault</div>
+    <div class="panels">
+      <div class="panel"><h3>Vault</h3>
+        <div class="row"><span>Collateral</span><b>5.794082 GNOT</b></div>
+        <div class="row"><span>Debt</span><b>0.148993 WUSD</b></div>
+        <div class="row"><span>Health factor</span><b class="ok">1.33 · OK</b></div>
+        <div class="btns">
+          <button class="btn n">Add collateral</button><button class="btn p">Borrow</button>
+          <button class="btn g">Repay</button><button class="btn g">Remove collateral</button>
+        </div>
+      </div>
+    </div>
+    <footer class="pg">BORROWER = 4 buttons: AddCollateral, Borrow, Repay, RemoveCollateral</footer>
+  </div></div>
+
+  <div class="view" id="b-watcher"><div class="page">
+    <div class="eyebrow">The Watcher</div>
+    <div class="motto" style="font-size:34px">Liquidation board</div>
+    <div class="panels">
+      <div class="panel" style="max-width:640px"><h3>Vaults</h3>
+        <table class="src">
+          <tr><th>owner</th><th>collateral</th><th>debt</th><th>HF</th><th></th></tr>
+          <tr><td>carol g1q8…</td><td>2.10 GNOT</td><td>0.065 WUSD</td><td class="bad">0.94</td><td><button class="btn p sm">Liquidate</button></td></tr>
+          <tr><td>bob g1up…</td><td>5.79 GNOT</td><td>0.149 WUSD</td><td class="ok">1.33</td><td></td></tr>
+          <tr><td>dave g1t2…</td><td>40.0 GNOT</td><td>0.40 WUSD</td><td class="ok">4.6</td><td></td></tr>
+        </table>
+      </div>
+    </div>
+    <footer class="pg">WATCHER = identical in both options</footer>
+  </div></div>
+
+  <div class="view" id="b-about"><div class="page about">
+    <div class="eyebrow">About</div>
+    <div class="motto">We freeze before we lie.</div>
+    <p>The Waag is a multi-source GNOT/USD oracle and a WUSD lending bank on gno.land. Three feeders, median-of-fresh, a 10% deviation guard, and a staleness quorum: when the feed cannot be trusted, the bank refuses to create risk — exits stay open, entries freeze.</p>
+    <footer class="pg">ABOUT = identical in both options</footer>
+  </div></div>
+</div>
+<p class="note">B: Oracle and Pool replace Home (price and pool numbers now live on separate pages); Bank splits into Saver + Borrower. Borrow flow: connect → Borrower → Borrow = still 2 clicks, but checking "price + my vault" together takes 2 page visits instead of 0.</p>
+</div>
+
+<script>
+  document.querySelectorAll('.navbtn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var frame = b.closest('.frame');
+      frame.querySelectorAll('.view').forEach(function (v) { v.classList.remove('on'); });
+      frame.querySelectorAll('.navbtn').forEach(function (x) { x.classList.remove('sel'); });
+      document.getElementById(b.dataset.view).classList.add('on');
+      b.classList.add('sel');
+    });
+  });
+</script>
+</body>
+</html>

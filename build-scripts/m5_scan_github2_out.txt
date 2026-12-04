@@ -1,0 +1,108 @@
+﻿=== repo search: gnoland oracle ===
+total: 0
+
+=== repo search: gno realm oracle ===
+total: 1
+AmozPay/gbnty | pushed 2026-04-08T16:42:29Z | Gno.land Bounty realm to reward contributions, with GitHub Issue oracle and dedicated GRC20 token
+
+=== repo search: gnot usd ===
+total: 0
+
+=== code search: GNOT-USD oracle ===
+total: 28
+Onegeex/tapster :: SUBMISSION.md
+mevlanayalcin/tollgate :: scripts/e2e_gnodev.sh
+mevlanayalcin/tollgate :: scripts/deploy_onyx.sh
+Onegeex/tapster :: README.md
+mevlanayalcin/tollgate :: web/index.html
+mevlanayalcin/tollgate :: docs/index.html
+Onegeex/tapster :: gno/r/tapster/tapster.gno
+mevlanayalcin/tollgate :: web/app.js
+mevlanayalcin/tollgate :: docs/app.js
+mevlanayalcin/tollgate :: cmd/tollgate-gateway/main.go
+Onegeex/tapster :: deploy.sh
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1wdkzlexhwjvltvzkfmexyrm6jf5syzrrg0ymzy/tapster/v0/tapster.gno
+Onegeex/tapster :: web/index.html
+gnolang/tx-exports :: pearl.gno.land/backup_0645944-0654773.jsonl
+gnoverse/gnoscope :: pkg/price/anchor.go
+PossumXI/immaculate-sdk-agent-builder :: examples/examples.gno
+gnolang/tx-exports :: pearl.gno.land/backup_0397108-0400388.jsonl
+PossumXI/immaculate-sdk-agent-builder :: README.md
+PossumXI/immaculate-sdk-agent-builder :: experiments/run_experiments.mjs
+clockworkgr/gnoracle :: docs/IMPLEMENTATION_PLAN.md
+mevlanayalcin/tollgate :: sdk/go/middleware_test.go
+Onegeex/tapster :: gno/r/tab/tab_test.gno
+Onegeex/tapster :: gno/r/lastcall/lastcall_test.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1zt8w45ecxhlsdse7hd5gwr6xzcaxy9zsej6hl2/tollgate/tollgate_test.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1zt8w45ecxhlsdse7hd5gwr6xzcaxy9zsej6hl2/tollgate/v1/tollgate_test.gno
+gnolang/tx-exports :: onyx.gno.land/extracted/r/g1zt8w45ecxhlsdse7hd5gwr6xzcaxy9zsej6hl2/tollgate/v2/tollgate_test.gno
+mevlanayalcin/tollgate :: gno/r/g1zt8w45ecxhlsdse7hd5gwr6xzcaxy9zsej6hl2/tollgate/v2/tollgate_test.gno
+PossumXI/immaculate-sdk-agent-builder :: examples/examples_test.gno
+
+=== code search: SubmitPrice GNOT ===
+total: 118
+bodamansour/tablix-pharma :: src/app.js
+Royal2005-coder/Velura-Angular :: apps/admin-ng/src/app/features/catalog/admin-products.page.ts
+cirosantilli/expired-domain-names-by-day-2008 :: 02/12/13
+sandersdHES/whateka :: lib/i18n/strings.dart
+sjc19950404/a-sentiment-pro :: paper_ui.js
+derivexyz/v2-core :: .gas-snapshot
+emandoyesus/Gebeya :: lib/features/reporting/presentation/reporting_provider.dart
+sjc19950404/a-sentiment-pro :: index.html
+anselleveque/BUHacks :: web/index.html
+kontaktleadmakler-ship-it/Crypto-Bot :: trading-bot-v24.6-runtime (3).mjs
+kontaktleadmakler-ship-it/Crypto-Bot :: trading-bot-v24.6-runtime (2).mjs
+kontaktleadmakler-ship-it/Crypto-Bot :: trading-bot-v24.6-runtime (4).mjs
+kontaktleadmakler-ship-it/Crypto-Bot :: trading-bot-v25-marketdata-fixed.js
+chenjiangquan/VendorPortal- :: lib/i18n.tsx
+kontaktleadmakler-ship-it/Crypto-Bot :: trading-bot-v25-marketdata-fixed (2).js
+CyberSleuth-Bhushan/carsbyrajat :: ui.js
+AsynchronousVentures/betterspend :: apps/web/src/lib/api.ts
+rjdeliveryomaha/courierinvoice :: src/Ticket.php
+anem2031-web/CMMS :: CLAUDE.md
+quoc-ca/mland-operations-hub :: ppswbs_frontend/src/features/product-management/ui/management/sections/PriceSection.jsx
+Vasiyulla/Pricing-System :: app/src/main/java/com/example/core/data/FakePriceBridgeRepository.kt
+adapterz/wku-iksan-store-FE :: public/js/order.js
+kontaktleadmakler-ship-it/Crypto-Bot :: archive/duplicate-files/trading-bot-v24.6-runtime (3).mjs
+kontaktleadmakler-ship-it/Crypto-Bot :: archive/duplicate-files/trading-bot-v24.6-runtime (2).mjs
+kontaktleadmakler-ship-it/Crypto-Bot :: archive/duplicate-files/trading-bot-v24.6-runtime (4).mjs
+kontaktleadmakler-ship-it/Crypto-Bot :: archive/duplicate-files/trading-bot-v25-marketdata-fixed.js
+Lightman314/LightmansCurrency :: src/main/java/io/github/lightman314/lightmanscurrency/datagen/client/LCEnglishProvider.java
+Nati892/MyFinance :: household/lib/screens/shopping/active_shopping_screen.dart
+rjdeliveryomaha/courierinvoice :: extras/public_html/app_js/app.js
+Mr-Orang/StuMgr-Java :: guigu_controller/src/main/webapp/materials/page/businessmanagement/purchaseQuotation.jsp
+
+=== code search: gnot price feed realm ===
+total: 107
+magarena/magarena :: release/README.txt
+clockworkgr/gnoracle :: docs/DEMO.md
+XXIIVV/oscean :: docs/latin_dict.txt
+s0md3v/dump :: squint/db/14.txt
+PDP-10/MUD1 :: MUD.TXT
+s0md3v/dump :: squint/db/15.txt
+katiahayati/lucasartsifier :: docs/KQ5-ORACLE.md
+gnoverse/gnoscope :: docs/spec.md
+katiahayati/lucasartsifier :: docs/LB2-ORACLE.md
+standardgalactic/haplopraxis :: Anaxronia.txt
+clockworkgr/gnoracle :: README.md
+clockworkgr/gnoracle :: docs/OPERATIONS.md
+uwgraphics/VEP2_TCP_SimpleText :: A8/A82113.txt
+tech234a/annotation-urls :: 4X_urls.txt
+gfanton/gnomepit :: client/ONLINE.md
+pry0cc/relevant-wordlist :: relevant_lower.txt
+clockworkgr/gnoracle :: docs/RESEARCH.md
+clockworkgr/gnoracle :: docs/REVIEW.md
+samouraiworld/memba :: docs/API.md
+PrekshaNema25/RefNet-QG :: global_ner.txt
+uwgraphics/VEP2_TCP_SimpleText :: A7/A71056.txt
+samouraiworld/gno-agent-workspace :: docs/overview.md
+Deepayan137/Adapting-OCR :: words.txt
+uwgraphics/VEP2_TCP_SimpleText :: A4/A42032.txt
+core-i18n/core-i18n :: po/fur.po
+jaekwon/kourt :: WHITEPAPER.md
+cirosantilli/expired-domain-names-by-day-2024 :: 08/04/56
+mimno/ota :: text/3597.txt
+tech234a/annotation-urls :: aP_urls.txt
+tech234a/annotation-urls :: kS_urls.txt
+
+SCAN_DONE

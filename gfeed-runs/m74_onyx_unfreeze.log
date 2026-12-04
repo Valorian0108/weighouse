@@ -1,0 +1,63 @@
+=== M7.4 Onyx unfreeze cycle: 2026-12-01 14:49:23 +0100 ===
+== build feeder ==
+build OK
+
+== dry run first (-simulate only, never broadcasts) ==
+feeder: 2026/12/01 14:49:26 start: interval=1m0s mode=SIMULATE-ONLY (dry run) remote=https://rpc.onyx.testnets.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/12/01 14:49:38 cycle 1 (HEALTHY, 12.169s): kucoin $0.045920 ok | kraken $0.045830 ok | coingecko $0.045876 ok
+
+== REAL cycle: 3 live prices, one broadcast per source ==
+feeder: 2026/12/01 14:49:38 start: interval=1m0s mode=BROADCAST remote=https://rpc.onyx.testnets.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/12/01 14:50:35 cycle 1 (HEALTHY, 56.604s): kucoin $0.045920 HEIGHT:     1549905 | kraken $0.045830 HEIGHT:     1549913 | coingecko $0.045876 HEIGHT:     1549917
+
+== wait 2 blocks (~15s) for the median to publish ==
+
+== oracle v1 dashboard after the cycle ==
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 1549922
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+## GNOT
+
+published median: $0.045876  (45876 raw)
+  published at height 1549917, 5 ago, from 3 source(s)
+GetPrice status:  ANSWERING
+quorum:           3 of 3 sources fresh (3 consistent, needs 2)
+
+| source | price | age (blocks) | status | key | rejected |
+|--------|-------|--------------|--------|-----|----------|
+
+== BANK dashboard: expect ANSWERING ==
+height: 0
+data: # The Waag - bank (WUSD money market)
+
+chain height: 1549927
+collateral:   GNOT (real GNOT, held at g1f6pvfwccrpvrdegq2lyh459ny8daxfwj7lra7n)
+debt + savings: WUSD, the bank's own testnet dollar
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+
+## Feed
+
+status: ANSWERING at $0.045876 per GNOT (published at height 1549917, 10 blocks ago)
+
+## Pool
+
+savings supplied: 1000.000000 WUSD
+borrowed out:     0.000000 WUSD
+protocol reserve: 0.000000 WUSD
+liquidity (cash): 1000.000000 WUSD
+GNOT collateral:  0.000000 GNOT
+savers: 0   borrowers: 0
+utilization: 0.00%   borrow APR now: 10.00%   rate/block: 19 ppb
+WUSD in existence: 1000.000000 WUSD (unbounded testnet money, minted by the open faucet)
+protocol seed: 1000.000000 WUSD deposited at deploy, locked forever, redeemable by nobody (not even the admin)
+Rates are demo parameters, not a promise of returns.
+
+## Borrowers
+
+(no open vaults)
+
+UNFREEZE_SCRIPT_DONE

@@ -1,0 +1,101 @@
+---
+// Base layout: navbar, feed status rail, footer (DESIGN.md §4).
+// Wordmark is weighhouse per NAME GATE O44; rename pass pulled forward from
+// M8.7 by the owner on 2026-12-03 (rename pass approved).
+import "../styles/global.css";
+interface Props {
+  title: string;
+  current: "home" | "bank" | "watcher" | "about";
+}
+const { title, current } = Astro.props;
+const links = [
+  { href: "/", id: "home", label: "Home" },
+  { href: "/bank/", id: "bank", label: "Bank" },
+  { href: "/watcher/", id: "watcher", label: "Watcher" },
+  { href: "/about/", id: "about", label: "About" },
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- noindex until the app is named and launched (O39/O41) -->
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <nav class="nav" data-qa-container="navbar" aria-label="Main">
+      <span class="wordmark">weighhouse<i aria-hidden="true">.</i></span>
+      <div class="navlinks">
+        {links.map((l) => (
+          <a href={l.href} aria-current={l.id === current ? "page" : undefined}>{l.label}</a>
+        ))}
+      </div>
+      <button id="connect-btn" class="btn btn-ghost nav-connect" type="button">Connect Adena</button>
+    </nav>
+
+    <!-- Feed status rail (redesigned 2026-12-03 per owner: the old full-width
+         orange rectangle read as alarm chrome; the rail is an instrument line
+         instead: dark, slim, pulsing dot, the same specimen-verbatim refusal
+         sentence visible in full (voice law: refusals are never hidden).
+         Hidden until a polling page's bank render says FROZEN. -->
+    <div id="freeze-banner" class="rail" role="status" hidden data-qa-container="freeze-banner">
+      <span class="rail-dot" aria-hidden="true"></span>
+      <span>Feed frozen. Borrow, remove collateral and liquidate refuse until two sources are fresh again. Repay, withdraw and faucet stay open.</span>
+      <span class="rail-why" id="freeze-reason"></span>
+    </div>
+
+    <div id="wallet-note" class="note-bar" role="status" hidden></div>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="foot" data-qa-container="footer">
+      <div class="wrap foot-in">
+        <!-- copy specimen context 12, verbatim -->
+        <p>We freeze before we lie. · Onyx testnet · every receipt in the open · prior art: ale_lend and Tapster, cited with respect</p>
+        <p>
+          <a href="https://github.com/Valorian0108/the_waag" rel="noopener">Contract receipts</a>
+          <span aria-hidden="true">·</span>
+          <span id="foot-status">Reading Onyx…</span>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Navbar connect: real injected-provider calls (docs.adena.app, 2026-12-03).
+      import { connectWallet } from "../lib/wallet.js";
+      const btn = document.getElementById("connect-btn");
+      const note = document.getElementById("wallet-note");
+      function showNote(text) {
+        if (!note) return;
+        note.textContent = text;
+        note.hidden = false;
+      }
+      function paint(addr) {
+        if (btn) btn.textContent = addr.slice(0, 6) + "…" + addr.slice(-4);
+      }
+      window.addEventListener("waag:wallet", (e) => {
+        const w = e.detail;
+        if (w && w.address) {
+          paint(w.address);
+          if (w.chainId && w.chainId !== "onyx-1") {
+            showNote("Adena is on " + w.chainId + ". Signing will ask Adena to switch to Onyx (onyx-1) first.");
+          } else if (note) {
+            note.hidden = true;
+          }
+        }
+      });
+      btn?.addEventListener("click", async () => {
+        const r = await connectWallet();
+        if (r && r.error) showNote(r.error);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,118 @@
+=== RUN   TestDeviationGuardRejectsOutlier
+--- PASS: TestDeviationGuardRejectsOutlier (0.01s)
+--- GAS:  2835085
+=== RUN   TestRejectedPriceNeverEntersMedian
+--- PASS: TestRejectedPriceNeverEntersMedian (0.00s)
+--- GAS:  3128764
+=== RUN   TestDeviationGuardAcceptsHonestSpread
+--- PASS: TestDeviationGuardAcceptsHonestSpread (0.01s)
+--- GAS:  3455453
+=== RUN   TestDeviationGuardBoundaryAtExactlyTenPercent
+--- PASS: TestDeviationGuardBoundaryAtExactlyTenPercent (0.01s)
+--- GAS:  3885963
+=== RUN   TestDeviationReferenceExcludesSubmitter
+--- PASS: TestDeviationReferenceExcludesSubmitter (0.01s)
+--- GAS:  4055770
+=== RUN   TestDeviationGuardStandsAsideAtBootstrap
+--- PASS: TestDeviationGuardStandsAsideAtBootstrap (0.00s)
+--- GAS:  2234709
+=== RUN   TestOrderIndependence_HonestPrices
+--- PASS: TestOrderIndependence_HonestPrices (0.05s)
+--- GAS:  18527310
+=== RUN   TestBootstrapPoisoningIsDefeated
+--- PASS: TestBootstrapPoisoningIsDefeated (0.00s)
+--- GAS:  3999893
+=== RUN   TestDisagreeingPairFreezesNotMidpoint
+--- PASS: TestDisagreeingPairFreezesNotMidpoint (0.01s)
+--- GAS:  3163373
+=== RUN   TestNearPairStillPublishesMidpoint
+--- PASS: TestNearPairStillPublishesMidpoint (0.00s)
+--- GAS:  2332660
+=== RUN   TestQuorumIsRecomputedNotCached
+--- PASS: TestQuorumIsRecomputedNotCached (0.01s)
+--- GAS:  5427488
+=== RUN   TestRaisingQuorumAboveSourcesFreezesFeed
+--- PASS: TestRaisingQuorumAboveSourcesFreezesFeed (0.01s)
+--- GAS:  2689234
+=== RUN   TestCrashIsRejectedWhileMedianIsFresh
+--- PASS: TestCrashIsRejectedWhileMedianIsFresh (0.01s)
+--- GAS:  2984499
+=== RUN   TestStaleMedianSelfHealsAfterRealCrash
+--- PASS: TestStaleMedianSelfHealsAfterRealCrash (0.01s)
+--- GAS:  4372552
+=== RUN   TestSelfHealWindowClosesAfterRepublish
+--- PASS: TestSelfHealWindowClosesAfterRepublish (0.01s)
+--- GAS:  4487933
+=== RUN   TestSelfHealPoisonPairStillFreezes
+--- PASS: TestSelfHealPoisonPairStillFreezes (0.01s)
+--- GAS:  5319064
+=== RUN   TestRegisterSourceIsAdminOnly
+--- PASS: TestRegisterSourceIsAdminOnly (0.00s)
+--- GAS:  740435
+=== RUN   TestRegisterSourceRejectsRealmCall
+--- PASS: TestRegisterSourceRejectsRealmCall (0.00s)
+--- GAS:  553207
+=== RUN   TestSubmitPriceRejectsRealmCall
+--- PASS: TestSubmitPriceRejectsRealmCall (0.00s)
+--- GAS:  914806
+=== RUN   TestRegisterSourceValidation
+--- PASS: TestRegisterSourceValidation (0.00s)
+--- GAS:  746460
+=== RUN   TestSubmitPriceRejectsWrongKey
+--- PASS: TestSubmitPriceRejectsWrongKey (0.00s)
+--- GAS:  1246113
+=== RUN   TestSubmitPriceRejectsBadNumbers
+--- PASS: TestSubmitPriceRejectsBadNumbers (0.00s)
+--- GAS:  1307380
+=== RUN   TestSubmitPriceUnknownAsset
+--- PASS: TestSubmitPriceUnknownAsset (0.00s)
+--- GAS:  878547
+=== RUN   TestPublishesMedianOfThree
+--- PASS: TestPublishesMedianOfThree (0.00s)
+--- GAS:  3370590
+=== RUN   TestNoQuorumMeansNoAnswer
+--- PASS: TestNoQuorumMeansNoAnswer (0.00s)
+--- GAS:  2374813
+=== RUN   TestGetPriceRevertsWhenStale
+--- PASS: TestGetPriceRevertsWhenStale (0.01s)
+--- GAS:  2853327
+=== RUN   TestStaleSourceDoesNotCountTowardQuorum
+--- PASS: TestStaleSourceDoesNotCountTowardQuorum (0.00s)
+--- GAS:  3165707
+=== RUN   TestFutureDatedSubmissionDoesNotCountTowardQuorum
+--- PASS: TestFutureDatedSubmissionDoesNotCountTowardQuorum (0.01s)
+--- GAS:  2519854
+=== RUN   TestPauseFreezesReadsAndWrites
+--- PASS: TestPauseFreezesReadsAndWrites (0.01s)
+--- GAS:  2865851
+=== RUN   TestPauseIsAdminOnly
+--- PASS: TestPauseIsAdminOnly (0.00s)
+--- GAS:  880734
+=== RUN   TestSetConfig
+--- PASS: TestSetConfig (0.00s)
+--- GAS:  1180311
+=== RUN   TestTighterConfigTakesEffectImmediately
+--- PASS: TestTighterConfigTakesEffectImmediately (0.00s)
+--- GAS:  2993699
+=== RUN   TestRemoveSourceDropsQuorum
+--- PASS: TestRemoveSourceDropsQuorum (0.01s)
+--- GAS:  3058747
+=== RUN   TestGetSourcesSnapshot
+--- PASS: TestGetSourcesSnapshot (0.00s)
+--- GAS:  4428794
+=== RUN   TestRenderNeverPanics
+--- PASS: TestRenderNeverPanics (0.02s)
+--- GAS:  23396528
+=== RUN   TestRenderShowsPausedState
+--- PASS: TestRenderShowsPausedState (0.01s)
+--- GAS:  6605261
+=== RUN   TestFormatHelpers
+--- PASS: TestFormatHelpers (0.00s)
+--- GAS:  620266
+=== RUN   TestScenario_SourceDeath
+--- PASS: TestScenario_SourceDeath (0.03s)
+--- GAS:  7994258
+=== RUN   TestScenario_PoisonedSourceDuringOutage
+--- PASS: TestScenario_PoisonedSourceDuringOutage (0.03s)
+--- GAS:  9315137
+ok      ./contracts/r/oracle/v1 	2.91s

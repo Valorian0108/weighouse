@@ -1,0 +1,44 @@
+== oracle/v1 state ==
+published median: $0.050860  (50860 raw)
+GetPrice status:  ANSWERING
+quorum:           3 of 3 sources fresh (3 consistent, needs 2)
+
+== alice Deposit 500000000 (500 mock GNOT) into demo/v1 ==
+   sim OK -> gw 11682845 fee 14603ugnot
+   (keybase DB busy - feeder is signing; retry 1 in 3s)
+   (keybase DB busy - feeder is signing; retry 2 in 3s)
+   HEIGHT:     1478844
+   TX HASH:    WU5dZyqB0ezsznWdFQrnooK66ZmmYGOUNh6VDzK3XcE=
+
+== demo/v1 render (alice position open at the LIVE v1 median) ==
+height: 0
+data: # The Waag - demo vault (MOCK)
+
+chain height: 1478847
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+asset:        GNOT
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+underwater threshold: 10.00% below entry
+
+MOCK vault: positions are test numbers. No real GNOT is held or moved.
+
+## Feed
+
+status: ANSWERING at $0.050851 (published at height 1478836, 11 blocks ago)
+
+## Positions
+
+open positions: 1 (total mock 500.000000 GNOT)
+
+| depositor | mock GNOT | entry | value now | health | status |
+|-----------|-----------|-------|-----------|--------|--------|
+| g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh | 500.000000 GNOT | $0.050851 | $25.425500 | 100% | OK |
+
+frozen positions keep their entry prices as evidence; nothing is hidden or deleted while the feed is down.
+
+
+== run 3 log tail ==
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:352 - broadcast tx
+--= /Error =--))
+DEMO_V1_GOLIVE_DONE

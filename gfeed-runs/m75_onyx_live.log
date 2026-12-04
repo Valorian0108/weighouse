@@ -1,0 +1,163 @@
+=== M7.5 Onyx live liquidation run: 2026-12-01 22:28:26 +0100 ===
+
+=== 0. build watcher + feeder + preflight ===
+watcher built
+feeder built
+-- alice: data: "29005012ugnot"
+-- bob:   data: "937529ugnot"
+
+=== 0b. unfreeze: the feed goes stale between sessions (15:45 probe showed
+       median age 915 blocks, bank FROZEN). One honest feeder cycle thaws it
+       (M7.4-proven, gas flags from m5_onyx_warm.sh). ===
+feeder: 2026/12/01 22:28:34 start: interval=1m0s mode=BROADCAST remote=https://rpc.onyx.testnets.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/12/01 22:29:04 cycle 1 (HEALTHY, 29.387s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken $0.045930 HEIGHT:     1557537 | coingecko $0.045759 HEIGHT:     1557538
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 1557542
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+## GNOT
+
+published median: $0.045844  (45844 raw)
+  published at height 1557538, 4 ago, from 2 source(s)
+GetPrice status:  ANSWERING
+  PASS: oracle ANSWERING after the unfreeze cycle
+
+=== 0c. bank preflight ===
+  PASS: bank live and answering
+raw median P = 45844
+
+=== 1. fund demo-bob (alice -> bob, 12 GNOT: 10 collateral + 2 fees) ===
+  [send alice -> g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d 12000000ugnot] OK! HEIGHT:     1557545 TX HASH:    0Dtr9o+A15ggGJn1GDzDe+n9qjGpPOTqpAp7JMFT2xg= 
+
+=== 2. bob AddCollateral 10 GNOT ===
+  [sim demo-bob AddCollateral -send 10000000ugnot] OK! GAS USED:   5639597 
+  [tx  demo-bob AddCollateral -send 10000000ugnot gw=6513734 fee=8143] OK! HEIGHT:     1557548 TX HASH:    dG90m57/C1dwJ+E3OoPS7Gf+iymnLUZiCiKnzRwPjEE= 
+
+=== 3. bob Borrow 65% of collateral value (floor(6.5 x P) micro-WUSD) ===
+P=45844 -> borrow 297986 micro-WUSD (HF at setup = 75/65 = 1.154)
+  [sim demo-bob Borrow] OK! GAS USED:   14976928 
+  [tx  demo-bob Borrow gw=17298352 fee=21623] OK! HEIGHT:     1557551 TX HASH:    EIYtj4lSLpwL5fwDqLnExrp2YX96fHZMMHcQDlx27PE= 
+  PASS: bob's vault row present and OK
+
+=== 4. crash the median within the guard: P -> 0.905P -> 0.850P ===
+steps: 45844 -> 41488 (-9.5%) -> 38967 (-6.1%); bob HF after = 0.850 x 1.154 = 0.980
+  [sim feeder-kucoin SubmitPrice] OK! GAS USED:   7532424 
+  [tx  feeder-kucoin SubmitPrice gw=8699950 fee=10875] OK! HEIGHT:     1557554 TX HASH:    7JvMTFo4isOHYK31nNq3js7BFlW1XY4k77zUs6ddCIk= 
+  [sim feeder-kraken SubmitPrice] OK! GAS USED:   7519997 
+  [tx  feeder-kraken SubmitPrice gw=8685596 fee=10857] OK! HEIGHT:     1557557 TX HASH:    lZ6HjqsdVC7U21ZdosI6mjJFTXhuKhPyZcFJfPKdEXo= 
+  [sim feeder-coingecko SubmitPrice] OK! GAS USED:   7634994 
+  [tx  feeder-coingecko SubmitPrice gw=8818418 fee=11024] OK! HEIGHT:     1557560 TX HASH:    BI+xhFuDCgVPRlYu95zbxg5c/VnQ6W8mFD798EuMj14= 
+  [sim feeder-kucoin SubmitPrice] OK! GAS USED:   7456514 
+  [tx  feeder-kucoin SubmitPrice gw=8612274 fee=10766] OK! HEIGHT:     1557562 TX HASH:    u4k8wBGN+UWeLnggVWuVrrJpdYzHI+kLxR0pT1lXa0E= 
+  [sim feeder-kraken SubmitPrice] OK! GAS USED:   7542486 
+  [tx  feeder-kraken SubmitPrice gw=8711572 fee=10890] OK! HEIGHT:     1557565 TX HASH:    btI9g/jxV9lcfKZTeKKTDi/3mZSSq8uavlXJN14c/7k= 
+  [sim feeder-coingecko SubmitPrice] OK! GAS USED:   7555225 
+  [tx  feeder-coingecko SubmitPrice gw=8726285 fee=10908] OK! HEIGHT:     1557567 TX HASH:    9+0S95Xrwbi7cUobhtouebByF18AXwcaxHA8j/P0ktU= 
+  PASS: median crashed to P2
+  PASS: bob is LIQUIDATABLE on Onyx
+## Borrowers
+
+| g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 10.000000 GNOT | 0.297986 WUSD | 0.98 | LIQUIDATABLE |
+
+health factor is collateral value x 75% / debt; below 1.00 anyone may liquidate.
+
+=== 5. alice faucets WUSD (the liquidator must hold WUSD) ===
+  [sim alice Faucet] OK! GAS USED:   6523323 
+  [tx  alice Faucet gw=7534439 fee=9419] OK! HEIGHT:     1557574 TX HASH:    zOF1UQ4axjrTmgZPVQ2Ky6LdR8vN737Q+GxXizWHfk0= 
+
+=== 6. WATCHER DRY RUN on Onyx (-simulate only, never broadcasts) ===
+watcher: 2026/12/01 22:31:06 start: interval=1m0s mode=SIMULATE-ONLY (dry run) remote=https://rpc.onyx.testnets.gno.land:443 bank=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v1 key=alice faucet=0 onyx=true
+watcher: 2026/12/01 22:31:10 pass ok (healthy, 3.822s):
+watcher: 2026/12/01 22:31:10    vaults: 1 row(s), 1 liquidatable (g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d)
+watcher: 2026/12/01 22:31:10    ACTION(dry) g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d hf 0.98 repay 148993 sim-gas 18284360
+  PASS: dry run sees 1 liquidatable vault
+  PASS: dry run computes the action
+
+=== 7. WATCHER REAL RUN on Onyx (simulate -> broadcast -> verify) ===
+watcher: 2026/12/01 22:31:10 start: interval=1m0s mode=BROADCAST remote=https://rpc.onyx.testnets.gno.land:443 bank=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v1 key=alice faucet=0 onyx=true
+watcher: 2026/12/01 22:31:23 pass ok (healthy, 12.779s):
+watcher: 2026/12/01 22:31:23    vaults: 1 row(s), 1 liquidatable (g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d)
+watcher: 2026/12/01 22:31:23    ACTION g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d hf 0.98 repay 148993 gas-wanted 18284360 fee 22856ugnot HEIGHT:     1557577 TX HASH:    UJPhfT1nNHg8GEr1Yoi/2Vmng/HdFHp0xQiWON0kn8c= verified=true
+watcher exit: 0
+  FAIL: watcher broadcast confirmed (missing: OK! HEIGHT)
+  PASS: watcher TX HASH receipt
+  PASS: watcher verified from fresh state
+
+=== 8. post-liquidation verification + custody reconciliation ===
+  PASS: bob healthy again
+  PASS: no liquidatable rows remain
+pool g1f6pvfwccrpvrdegq2lyh459ny8daxfwj7lra7n counter: 5794082 ugnot   native balance: 5794082 ugnot
+  PASS: GNOT custody reconciles to the ugnot on ONYX
+-- bob after: data: "2510063ugnot"
+
+=== 9. recover the feed: walk the median up, then one honest feeder cycle ===
+  quote failed; falling back to the pre-crash median 45844 as the recovery target
+real market median now: 45844 (crashed median: 38967)
+-- walk-up step 1: 38967 -> 42474 (+9%)
+  [sim feeder-kucoin SubmitPrice] OK! GAS USED:   7446060 
+  [tx  feeder-kucoin SubmitPrice gw=8600199 fee=10751] OK! HEIGHT:     1557585 TX HASH:    wRlF9YQDMbFQAZpKOpLFxrYTsnPkO9UuBcdmOY2YgYM= 
+  [sim feeder-kraken SubmitPrice] OK! GAS USED:   7527918 
+  [tx  feeder-kraken SubmitPrice gw=8694745 fee=10869] OK! HEIGHT:     1557587 TX HASH:    1t6wuv8Zp0XNooh2RIDyV6OrEfbWRB4hYcu6z9sj06g= 
+  [sim feeder-coingecko SubmitPrice] OK! GAS USED:   7555225 
+  [tx  feeder-coingecko SubmitPrice gw=8726285 fee=10908] OK! HEIGHT:     1557589 TX HASH:    1q3kGB9pnS4+Ol94+oI3oCTMvBUQq7siEoL0ca+fil8= 
+-- honest feeder cycle (live prices, now within the guard) --
+feeder: 2026/12/01 22:32:01 start: interval=1m0s mode=BROADCAST remote=https://rpc.onyx.testnets.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/12/01 22:32:33 cycle 1 (HEALTHY, 31.45s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken $0.045930 HEIGHT:     1557596 | coingecko $0.045759 HEIGHT:     1557597
+height: 0
+data: # GNOT/USD price feed
+
+chain height: 1557600
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+## GNOT
+
+published median: $0.045759  (45759 raw)
+  published at height 1557597, 3 ago, from 3 source(s)
+GetPrice status:  ANSWERING
+quorum:           3 of 3 sources fresh (3 consistent, needs 2)
+
+  PASS: oracle ANSWERING again
+
+=== 10. final state (receipt) ===
+  PASS: bank ANSWERING at the recovered price
+  PASS: bob's vault OK in the final state
+height: 0
+data: # The Waag - bank (WUSD money market)
+
+chain height: 1557601
+collateral:   GNOT (real GNOT, held at g1f6pvfwccrpvrdegq2lyh459ny8daxfwj7lra7n)
+debt + savings: WUSD, the bank's own testnet dollar
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+
+## Feed
+
+status: ANSWERING at $0.045759 per GNOT (published at height 1557597, 4 blocks ago)
+
+## Pool
+
+savings supplied: 1000.000000 WUSD
+borrowed out:     0.148993 WUSD
+protocol reserve: 0.000000 WUSD
+liquidity (cash): 999.851007 WUSD
+GNOT collateral:  5.794082 GNOT
+savers: 0   borrowers: 1
+utilization: 0.01%   borrow APR now: 10.01%   rate/block: 19 ppb
+WUSD in existence: 1040.000000 WUSD (unbounded testnet money, minted by the open faucet)
+protocol seed: 1000.000000 WUSD deposited at deploy, locked forever, redeemable by nobody (not even the admin)
+Rates are demo parameters, not a promise of returns.
+
+## Borrowers
+
+| g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 5.794082 GNOT | 0.148993 WUSD | 1.33 | OK |
+
+health factor is collateral value x 75% / debt; below 1.00 anyone may liquidate.
+frozen rows keep their numbers as evidence; nothing is hidden or guessed while the feed is down.
+
+############ M7.5 ONYX RESULT ############
+1 CHECKS FAILED - inspect above
+receipt: /mnt/c/Users/USER/computing  logic/gfeed-runs/m75_onyx_live.log
+ONYX_LIVE_DONE

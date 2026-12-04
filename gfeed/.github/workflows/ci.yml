@@ -1,0 +1,108 @@
+# CI for the gfeed oracle — the same three gates we run locally after every
+# increment (§0.1 build discipline): gno fmt -diff must be empty, gno lint
+# must be silent, gno test must pass. Toolchain pinned to gnolang/gno v1.8.0,
+# the same tag the contracts are verified against; Go version comes from that
+# tag's go.mod (1.25.9).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    env:
+      # Literal path: the `runner` context is not available in job-level env
+      # (only in step `run`/`with`), and GitHub-hosted ubuntu runners always
+      # use /home/runner. Using ${{ runner.home }} here makes GitHub reject
+      # the whole workflow at parse time ("Unrecognized named-value: runner",
+      # 0 jobs, instant failure) - measured on run 45610098716, 2026-11-25.
+      GNOROOT: /home/runner/gno
+      GNO_VERSION: v1.8.0
+      GO_VERSION: "1.25.9"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+
+      # Building the gno command from the pinned tag takes a few minutes, so
+      # cache the result itself keyed by the tag (the toolchain never changes
+      # under a fixed version).
+      - name: Cache gno toolchain
+        id: cache-gno
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/runner/gno
+            /home/runner/go/bin/gno
+          key: gno-toolchain-${{ env.GNO_VERSION }}-${{ env.GO_VERSION }}
+
+      - name: Clone gnolang/gno at the pinned tag (GNOROOT)
+        if: steps.cache-gno.outputs.cache-hit != 'true'
+        run: git clone --depth 1 --branch "$GNO_VERSION" https://github.com/gnolang/gno "$GNOROOT"
+
+      - name: Build gno
+        if: steps.cache-gno.outputs.cache-hit != 'true'
+        run: |
+          cd "$GNOROOT"
+          go build -o "$HOME/go/bin/gno" ./gnovm/cmd/gno
+
+      - name: Show toolchain
+        run: |
+          export PATH="$HOME/go/bin:$PATH"
+          gno --version || true
+          go version
+
+      - name: Gate 1 — fmt (must be silent)
+        run: |
+          export PATH="$HOME/go/bin:$PATH"
+          out=$(gno fmt -diff ./contracts)
+          if [ -n "$out" ]; then
+            echo "$out"
+            echo "::error::gno fmt -diff reported differences"
+            exit 1
+          fi
+
+      - name: Gate 2 — lint (must be silent)
+        run: |
+          export PATH="$HOME/go/bin:$PATH"
+          gno lint ./contracts/p/feedmath/v0 ./contracts/r/oracle/v0 ./contracts/r/m1/counter/v0
+
+      - name: Gate 3 — test (all packages)
+        run: |
+          export PATH="$HOME/go/bin:$PATH"
+          gno test ./contracts/p/feedmath/v0 ./contracts/r/oracle/v0 ./contracts/r/m1/counter/v0
+
+  # The feeder bot is plain Go (off-chain), so it gets its own job with the
+  # standard Go gates. go.mod lives in bot/, hence working-directory.
+  bot:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bot
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: bot/go.mod
+
+      - name: Gate 1 — gofmt (must be silent)
+        run: |
+          out=$(gofmt -l .)
+          if [ -n "$out" ]; then
+            echo "$out"
+            echo "::error::gofmt reported unformatted files"
+            exit 1
+          fi
+
+      - name: Gate 2 — go vet
+        run: go vet ./...
+
+      - name: Gate 3 — go test
+        run: go test -v ./...

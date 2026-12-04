@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Waag — content budget: A (4 pages) vs B (6 pages)</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+         background:#f7f4ed; color:#1c1c1c; padding:40px 6vw 80px; }
+  h1 { font-size:30px; font-weight:650; letter-spacing:-.02em; }
+  .lede { font-size:14px; opacity:.68; margin:10px 0 6px; max-width:760px; line-height:1.6; }
+  .opt { font-size:13px; letter-spacing:.16em; text-transform:uppercase; font-weight:700;
+         margin:44px 0 6px; padding-top:26px; border-top:2px solid #1c1c1c; }
+  .opt span { opacity:.55; font-weight:500; letter-spacing:.04em; text-transform:none; }
+  .grid { display:flex; flex-wrap:wrap; gap:18px; margin-top:14px; }
+  .pc { background:#fcfbf8; border:1px solid #eceae4; border-radius:18px; padding:20px 22px;
+        width:340px; flex:1; min-width:300px; max-width:420px;
+        box-shadow:rgba(0,0,0,.04) 0 1px 2px, rgba(28,28,28,.05) 0 8px 24px; }
+  .pc h3 { font-size:16px; font-weight:650; display:flex; justify-content:space-between; align-items:center; }
+  .v { font-size:10px; font-weight:700; letter-spacing:.12em; padding:4px 10px; border-radius:9999px; color:#fff; }
+  .v.full { background:#2f6b5f; } .v.thin { background:#ee7540; } .v.hollow { background:#c0392b; }
+  .bar { height:10px; border-radius:9999px; background:rgba(28,28,28,.08); margin:12px 0 4px; overflow:hidden; }
+  .bar i { display:block; height:100%; border-radius:9999px; }
+  .pct { font-size:11px; opacity:.6; margin-bottom:12px; }
+  ul { list-style:none; }
+  li { font-size:13px; padding:5px 0; border-top:1px solid rgba(28,28,28,.07); display:flex; justify-content:space-between; gap:10px; }
+  li:first-child { border-top:0; }
+  li b { font-weight:600; }
+  .s { font-size:10px; letter-spacing:.1em; text-transform:uppercase; opacity:.5; white-space:nowrap; padding-top:2px; }
+  .verdict { font-size:12px; margin-top:12px; padding-top:10px; border-top:1px dashed rgba(28,28,28,.2); line-height:1.5; opacity:.8; }
+  .note { font-size:12px; opacity:.6; margin-top:34px; max-width:760px; line-height:1.6; }
+</style>
+</head>
+<body>
+
+<h1>Content budget — every page, every block, before any design</h1>
+<p class="lede">Each card is one page. The list is every REAL block it holds (chain data or real actions only, zero filler). The bar is how much of a ~900px desktop screen those blocks fill. Green = full and ordered. Orange = thin, needs a merge or a real addition. Red = hollow, page should not exist alone.</p>
+
+<div class="opt">Option A — 4 pages <span>· every page lands full</span></div>
+<div class="grid">
+
+  <div class="pc"><h3>Home <span class="v full">FULL 93%</span></h3>
+    <div class="bar"><i style="width:93%;background:#2f6b5f"></i></div>
+    <div class="pct">fills ~93% of screen</div>
+    <ul>
+      <li><b>Price hero $0.045759</b><span class="s">large</span></li>
+      <li><b>ANSWERING chip + config chips (300 blocks · 10% · quorum 2)</b><span class="s">small</span></li>
+      <li><b>Three-feeder table (price · age · status)</b><span class="s">medium</span></li>
+      <li><b>Pool panel (supplied · borrowed · APR · utilization bar)</b><span class="s">medium</span></li>
+      <li><b>Session price sparkline (app records it itself)</b><span class="s">small</span></li>
+      <li><b>Footer + motto line</b><span class="s">small</span></li>
+    </ul>
+    <div class="verdict">The face page. Price dominates, feeders and pool support it. Nothing padded.</div>
+  </div>
+
+  <div class="pc"><h3>Bank <span class="v full">FULL 86%</span></h3>
+    <div class="bar"><i style="width:86%;background:#2f6b5f"></i></div>
+    <div class="pct">fills ~86% of screen · two zones, not a button wall</div>
+    <ul>
+      <li><b>Wallet strip (your GNOT · your WUSD)</b><span class="s">small</span></li>
+      <li><b>BORROWER zone: collateral · debt · HF gauge · max-borrow line</b><span class="s">medium</span></li>
+      <li><b>Borrower buttons ×4 + form area</b><span class="s">medium</span></li>
+      <li><b>SAVER zone: deposited · earning lines</b><span class="s">medium</span></li>
+      <li><b>Saver buttons ×3 + form area</b><span class="s">small</span></li>
+      <li><b>Freeze banner (only when feed freezes)</b><span class="s">small</span></li>
+    </ul>
+    <div class="verdict">Clutter risk handled by zoning: two lanes, each with its own headline number. Seven buttons never sit in one undifferentiated row.</div>
+  </div>
+
+  <div class="pc"><h3>Watcher <span class="v full">FULL 78%</span></h3>
+    <div class="bar"><i style="width:78%;background:#2f6b5f"></i></div>
+    <div class="pct">fills ~78% · grows as vaults appear</div>
+    <ul>
+      <li><b>Headline + liquidatable-count chip</b><span class="s">small</span></li>
+      <li><b>Vault table with HF bars (3 rows on Onyx today)</b><span class="s">medium</span></li>
+      <li><b>Rules panel (trigger 75% · bonus 10% · close 50%)</b><span class="s">medium</span></li>
+      <li><b>Last-scan + feed-status line</b><span class="s">small</span></li>
+      <li><b>How-liquidation-works explainer (3 sentences)</b><span class="s">small</span></li>
+    </ul>
+    <div class="verdict">The thin-table risk is cured by the rules panel and explainer: real product law, not filler. Table only grows.</div>
+  </div>
+
+  <div class="pc"><h3>About <span class="v full">FULL 91%</span></h3>
+    <div class="bar"><i style="width:91%;background:#2f6b5f"></i></div>
+    <div class="pct">fills ~91%</div>
+    <ul>
+      <li><b>Motto hero: We freeze before we lie.</b><span class="s">large</span></li>
+      <li><b>Story paragraph (oracle + bank, plain words)</b><span class="s">medium</span></li>
+      <li><b>Parameters table (70 · 75 · 10 · 50 · APR curve · 90/10)</b><span class="s">medium</span></li>
+      <li><b>Security wall + credits (ale_lend · Tapster)</b><span class="s">medium</span></li>
+      <li><b>Receipt links (gfeed-runs)</b><span class="s">small</span></li>
+    </ul>
+    <div class="verdict">Identical in both options. Never hollow: the product law table alone fills a third of it.</div>
+  </div>
+</div>
+
+<div class="opt">Option B — 6 pages <span>· two pages land hollow, one borderline</span></div>
+<div class="grid">
+
+  <div class="pc"><h3>Oracle <span class="v full">FULL 78%</span></h3>
+    <div class="bar"><i style="width:78%;background:#2f6b5f"></i></div>
+    <div class="pct">fills ~78%</div>
+    <ul>
+      <li><b>Price hero</b><span class="s">large</span></li>
+      <li><b>Status + config chips</b><span class="s">small</span></li>
+      <li><b>Three-feeder table</b><span class="s">medium</span></li>
+      <li><b>Session sparkline</b><span class="s">small</span></li>
+      <li><b>Freeze banner slot</b><span class="s">small</span></li>
+    </ul>
+    <div class="verdict">Survives alone because the feeders table and sparkline give it body.</div>
+  </div>
+
+  <div class="pc"><h3>Pool <span class="v thin">THIN 66%</span></h3>
+    <div class="bar"><i style="width:66%;background:#ee7540"></i></div>
+    <div class="pct">fills ~66% · saved only by the rate-curve chart</div>
+    <ul>
+      <li><b>Pool lines (supplied · borrowed · reserve · seed lock)</b><span class="s">medium</span></li>
+      <li><b>Utilization bar</b><span class="s">small</span></li>
+      <li><b>Rate-curve chart (10→100% line, your utilization marked)</b><span class="s">medium</span></li>
+      <li><b>Current APR lines (borrow · saver-derived)</b><span class="s">small</span></li>
+    </ul>
+    <div class="verdict">Borderline. Without the chart it is four rows in a green field — your Fear 1 exactly.</div>
+  </div>
+
+  <div class="pc"><h3>Saver <span class="v hollow">HOLLOW 45%</span></h3>
+    <div class="bar"><i style="width:45%;background:#c0392b"></i></div>
+    <div class="pct">fills ~45% · 55% would be empty gradient</div>
+    <ul>
+      <li><b>Wallet · deposited · earning lines</b><span class="s">small</span></li>
+      <li><b>Buttons ×3 + form area</b><span class="s">medium</span></li>
+      <li><b>How-interest-accrues explainer</b><span class="s">small</span></li>
+    </ul>
+    <div class="verdict">The hollow page you feared, on paper. Its real content is one panel. Merging it into Bank (option A) is the cure; padding it would be the sin.</div>
+  </div>
+
+  <div class="pc"><h3>Borrower <span class="v thin">THIN 56%</span></h3>
+    <div class="bar"><i style="width:56%;background:#ee7540"></i></div>
+    <div class="pct">fills ~56%</div>
+    <ul>
+      <li><b>Vault lines + HF gauge</b><span class="s">medium</span></li>
+      <li><b>Max-borrow line</b><span class="s">small</span></li>
+      <li><b>Buttons ×4 + form area</b><span class="s">medium</span></li>
+      <li><b>Freeze banner slot</b><span class="s">small</span></li>
+    </ul>
+    <div class="verdict">Better than Saver but still half-empty on a laptop screen. Alone, it invites filler.</div>
+  </div>
+
+  <div class="pc"><h3>Watcher <span class="v full">FULL 78%</span></h3>
+    <div class="bar"><i style="width:78%;background:#2f6b5f"></i></div>
+    <div class="pct">identical to A's Watcher</div>
+    <ul><li><b>same five blocks as option A</b><span class="s">—</span></li></ul>
+    <div class="verdict">Unchanged.</div>
+  </div>
+
+  <div class="pc"><h3>About <span class="v full">FULL 91%</span></h3>
+    <div class="bar"><i style="width:91%;background:#2f6b5f"></i></div>
+    <div class="pct">identical to A's About</div>
+    <ul><li><b>same five blocks as option A</b><span class="s">—</span></li></ul>
+    <div class="verdict">Unchanged.</div>
+  </div>
+</div>
+
+<p class="note">Honest caveats: percentages are designer estimates against a ~900px desktop viewport; on phones everything stacks and scrolls, so hollowness is a desktop disease. Every estimate gets verified with real screenshots at the DNA stage and re-verified at polish; if a shipped page measures hollower than its bar, the bar is the receipt that catches it. No block above is filler: each is live chain data, real product law, or a real action.</p>
+
+</body>
+</html>

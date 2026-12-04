@@ -1,0 +1,85 @@
+=== RUN   TestMustValidAmount
+--- PASS: TestMustValidAmount (0.00s)
+--- GAS:  461649
+=== RUN   TestMustValidTotal
+--- PASS: TestMustValidTotal (0.00s)
+--- GAS:  412862
+=== RUN   TestMustValidCollateral
+--- PASS: TestMustValidCollateral (0.00s)
+--- GAS:  412982
+=== RUN   TestMustValidLendPrice
+--- PASS: TestMustValidLendPrice (0.00s)
+--- GAS:  444112
+=== RUN   TestCollateralValueMicroUSD
+--- PASS: TestCollateralValueMicroUSD (0.00s)
+--- GAS:  494640
+=== RUN   TestCollateralValueMatchesNaive
+--- PASS: TestCollateralValueMatchesNaive (0.04s)
+--- GAS:  52719304
+=== RUN   TestHealthFactor100
+--- PASS: TestHealthFactor100 (0.00s)
+--- GAS:  594085
+=== RUN   TestIsLiquidatable
+--- PASS: TestIsLiquidatable (0.00s)
+--- GAS:  505054
+=== RUN   TestHealthFactorAgreesWithIsLiquidatable
+--- PASS: TestHealthFactorAgreesWithIsLiquidatable (0.09s)
+--- GAS:  123025858
+=== RUN   TestMaxAdditionalBorrow
+--- PASS: TestMaxAdditionalBorrow (0.00s)
+--- GAS:  481910
+=== RUN   TestMaxBorrowKeepsHeadroom
+--- PASS: TestMaxBorrowKeepsHeadroom (0.00s)
+--- GAS:  2276571
+=== RUN   TestSeizeUgnot
+--- PASS: TestSeizeUgnot (0.00s)
+--- GAS:  474514
+=== RUN   TestSeizeIsExactCeiling
+--- PASS: TestSeizeIsExactCeiling (0.00s)
+--- GAS:  1679288
+=== RUN   TestMaxRepayable
+--- PASS: TestMaxRepayable (0.00s)
+--- GAS:  423044
+=== RUN   TestMaxRepayableIsHalfAtMost
+--- PASS: TestMaxRepayableIsHalfAtMost (0.00s)
+--- GAS:  8373142
+=== RUN   TestUtilizationPPM
+--- PASS: TestUtilizationPPM (0.00s)
+--- GAS:  492455
+=== RUN   TestBorrowAPRPPM
+--- PASS: TestBorrowAPRPPM (0.00s)
+--- GAS:  411981
+=== RUN   TestBorrowRatePerBlock
+--- PASS: TestBorrowRatePerBlock (0.00s)
+--- GAS:  742436
+=== RUN   TestRateNeverOvercharges
+--- PASS: TestRateNeverOvercharges (0.00s)
+--- GAS:  871210
+=== RUN   TestAccrueInterest
+--- PASS: TestAccrueInterest (0.00s)
+--- GAS:  583662
+=== RUN   TestAccrueMatchesNaive
+--- PASS: TestAccrueMatchesNaive (0.00s)
+--- GAS:  3647603
+=== RUN   TestSplitInterest
+--- PASS: TestSplitInterest (0.00s)
+--- GAS:  457450
+=== RUN   TestSplitConservation
+--- PASS: TestSplitConservation (0.00s)
+--- GAS:  479593
+=== RUN   TestSharesForDeposit
+--- PASS: TestSharesForDeposit (0.00s)
+--- GAS:  596138
+=== RUN   TestAmountForWithdraw
+--- PASS: TestAmountForWithdraw (0.00s)
+--- GAS:  534773
+=== RUN   TestFullExitIsExact
+--- PASS: TestFullExitIsExact (0.00s)
+--- GAS:  826305
+=== RUN   TestRoundTripNeverPaysMore
+--- PASS: TestRoundTripNeverPaysMore (0.00s)
+--- GAS:  1205594
+=== RUN   TestRoundingAttackMotivation
+--- PASS: TestRoundingAttackMotivation (0.00s)
+--- GAS:  457438
+ok      ./contracts/p/lendmath/v0 	2.23s

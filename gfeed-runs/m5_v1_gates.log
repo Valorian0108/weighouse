@@ -1,0 +1,38 @@
+=== 0. repo oracle/v0 == on-chain snapshot (0ad97f8) ===
+PASS: working tree oracle/v0 is byte-identical to 0ad97f8 (what Onyx runs)
+
+=== 1. oracle/v1 == O23 code (0e88897:v0), path diffs only ===
+IDENTICAL: admin.gno
+PATH-EDIT ONLY: gnomod.toml
+IDENTICAL: guards.gno
+IDENTICAL: guards_test.gno
+PATH-EDIT ONLY: oracle.gno
+IDENTICAL: oracle_test.gno
+PATH-EDIT ONLY: render.gno
+IDENTICAL: scenarios_test.gno
+IDENTICAL: sources.gno
+
+=== 2. demo/v1 == demo/v0 (HEAD), oracle-path diffs only ===
+PATH-EDIT ONLY: demo_test.gno
+PATH-EDIT ONLY: freeze_test.gno
+PATH-EDIT ONLY: gnomod.toml
+IDENTICAL: math_test.gno
+PATH-EDIT ONLY: render.gno
+PATH-EDIT ONLY: vault.gno
+
+=== 3. fmt -diff v1 (must be empty) ===
+PASS: fmt clean
+
+=== 3b. lint v1 ===
+PASS: lint silent
+
+=== 4. gno test (5 packages) ===
+oracle/v1 (O23 suite): PASS=39 FAIL=0
+oracle/v0 (restored pre-O23): PASS=35 FAIL=0
+demo/v1: PASS=21 FAIL=0
+demo/v0: PASS=21 FAIL=0
+feedmath/v0: PASS=96 FAIL=0
+
+############ RESULT ############
+ALL V1 GATES PASSED
+=== DONE 2026-11-28T15:25:16Z ===

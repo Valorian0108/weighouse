@@ -1,0 +1,63 @@
+feeder: 2026/11/27 15:12:10 start: interval=1m0s mode=BROADCAST remote=https://rpc.onyx.testnets.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/11/27 15:12:43 cycle 1 (BELOW-QUORUM, 32.147s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken FETCH-ERR(kraken: request failed: Get "https://api.kraken.com/0/public/Ticker?pair=GNOTUSD": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | coingecko $0.044972 HEIGHT:     1452616
+== raw curl: kucoin (10s timeout) ==
+curl: (28) Resolving timed out after 10000 milliseconds
+
+== raw curl: kraken (10s timeout) ==
+curl: (28) Resolving timed out after 10001 milliseconds
+
+== raw curl: coingecko (10s timeout) ==
+{}
+== warm cycle retry ==
+feeder: 2026/11/27 15:13:32 start: interval=1m0s mode=BROADCAST remote=https://rpc.onyx.testnets.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/11/27 15:13:54 cycle 1 (BELOW-QUORUM, 22.012s): kucoin FETCH-ERR(kucoin: request failed: Get "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=GNOT-USDT": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | kraken FETCH-ERR(kraken: request failed: Get "https://api.kraken.com/0/public/Ticker?pair=GNOTUSD": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts)) | coingecko FETCH-ERR(coingecko: request failed: Get "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (after 2 attempts))
+== render ==
+## GNOT
+
+published median: none yet (waiting for 2 fresh sources)
+GetPrice status:  REFUSING (not enough fresh sources)
+quorum:           1 of 3 sources fresh (1 consistent, needs 2)
+
+| source | price | age (blocks) | status | key | rejected |
+|--------|-------|--------------|--------|-----|----------|
+| coingecko | $0.044972 | 21 | FRESH | g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw | 0 |
+| kraken | n/a | n/a | NO DATA | g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh | 0 |
+| kucoin | n/a | n/a | NO DATA | g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 | 0 |
+
+== raw curl: kucoin (10s timeout) ==
+{"code":"200000","data":{"time":1795789795434,"sequence":"98374512","price":"0.04504","size":"874","bestBid":"0.04503","bestBidSize":"488.3","bestAsk":"0.04506","bestAskSize":"440.6"}}
+== raw curl: kraken (10s timeout) ==
+{"error":[],"result":{"GNOTUSD":{"a":["0.045020000","100","100.000"],"b":["0.044980000","100","100.000"],"c":["0.045000000","108.18389"],"v":["642323.39327","1101860.67131"],"p":["0.045564348","0.046064451"],"t":[3330,6948],"l":["0.041750000","0.041750000"],"h":["0.050600000","0.050600000"],"o":"0.0
+== raw curl: coingecko (10s timeout) ==
+{}
+== warm cycle retry ==
+feeder: 2026/11/27 15:29:55 start: interval=1m0s mode=BROADCAST remote=https://rpc.onyx.testnets.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/11/27 15:30:09 cycle 1 (HEALTHY, 13.405s): kucoin $0.045070 HEIGHT:     1452909 | kraken 45000 SUBMIT-ERR(kraken: gnokey failed: exit status 1 (output: Enter password.
+GAS WANTED: 7856029
+GAS USED:   7861544
+HEIGHT:     0
+STORAGE DELTA:  15 bytes
+STORAGE FEE:    1500ugnot
+TOTAL TX COST:  11320ugnot
+EVENTS:     [{"type":"PriceSubmitted","attrs":[{"key":"asset","value":"GNOT"},{"key":"source","value":"kraken"},{"key":"price","value":"45000"},{"key":"height","value":"1452909"}],"pkg_path":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0"},{"type":"MedianUpdated","attrs":[{"key":"asset","value":"GNOT"},{"key":"median","value":"45000"},{"key":"included","value":"3"},{"key":"height","value":"1452909"}],"pkg_path":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0"},{"bytes_delta":15,"fee_delta":{"denom":"ugnot","amount":1500},"pkg_path":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0"}]
+INFO:       suggested gas-wanted (gas used + 5%): 8254622
+TX HASH:    
+--= Error =--
+Data: out of gas error
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:gas used (7861544) exceeds tx's gas wanted (7856029) during operation: simulation
+--= /Error =--)) | coingecko $0.045014 HEIGHT:     1452911
+== render ==
+## GNOT
+
+published median: $0.045042  (45042 raw)
+  published at height 1452911, 0 ago, from 2 source(s)
+GetPrice status:  ANSWERING
+quorum:           2 of 3 sources fresh (2 consistent, needs 2)
+
+| source | price | age (blocks) | status | key | rejected |
+|--------|-------|--------------|--------|-----|----------|
+| coingecko | $0.045014 | 0 | FRESH | g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw | 0 |
+| kraken | n/a | n/a | NO DATA | g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh | 0 |
+| kucoin | $0.045070 | 2 | FRESH | g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 | 0 |
+

@@ -1,0 +1,87 @@
+---
+// About page (M8.5): the five stamped budget blocks.
+//   1 motto hero (large)          2 story paragraph (copy specimen 11 verbatim)
+//   3 parameters table (70 · 75 · 10 · 50 · APR curve · 90/10)
+//   4 security wall + credits (ale_lend · Tapster, facts from ledger §2.3/§2.5)
+//   5 receipt links (gfeed-runs)
+// Every string not in the specimen is COPY-PROPOSAL, tagged below and listed
+// in gfeed-runs/m8_5_copy_diff.log; all ratified by owner 2026-12-04.
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="weighhouse · About" current="about">
+  <section class="sec" style="padding-top:44px">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow sec-eyebrow">About</p>
+        <!-- copy specimen context 11, motto verbatim -->
+        <h2 class="sec-head" style="font-size:clamp(30px,4.4vw,44px)">We freeze before we lie.</h2>
+      </div>
+      <!-- copy specimen context 11, story verbatim -->
+      <div class="panel reveal" style="--d:1; margin-top:18px" data-qa-container="story-panel">
+        <p class="fine" style="font-size:15px; line-height:1.7">The name weighhouse is the old word for the city weighing house, like Amsterdam's, where every trade began with an honest weight. On gno.land it weighs GNOT against the dollar through three independent feeders, and lends against that weight. When the feed cannot be trusted, the bank freezes new risk instead of publishing a number it cannot stand behind.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:26px">
+    <div class="wrap">
+      <div class="panel reveal" data-qa-container="law-panel">
+        <!-- COPY-PROPOSAL (ratified by owner 2026-12-04): eyebrow -->
+        <p class="p-eyebrow">Product law · the six numbers, verbatim from the contract</p>
+        <table class="table" aria-label="Product parameters">
+          <tbody>
+            <tr><td>Borrow limit</td><td class="num">70% of collateral value at the live median</td></tr>
+            <tr><td>Liquidation trigger</td><td class="num">debt over 75% of collateral value, health factor under 1.00</td></tr>
+            <tr><td>Liquidator bonus</td><td class="num">collateral worth 110% of the repaid debt</td></tr>
+            <tr><td>Close factor</td><td class="num">at most 50% of the debt in one call</td></tr>
+            <tr><td>Borrow APR</td><td class="num">10% when the pool is idle, 100% when fully lent, linear between</td></tr>
+            <tr><td>Interest split</td><td class="num">90% to savers, 10% to the protocol reserve</td></tr>
+          </tbody>
+        </table>
+        <!-- COPY-PROPOSAL (ratified by owner 2026-12-04): constants line -->
+        <p class="fine">These are v1 constants. Changing any of them means a new owner decision and a new realm version.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap pool-grid">
+      <div class="panel reveal" data-qa-container="wall-panel">
+        <!-- COPY-PROPOSAL (ratified by owner 2026-12-04): eyebrow + four lines -->
+        <p class="p-eyebrow">The security wall</p>
+        <div class="rows">
+          <div class="line"><span>Your keys</span><b>never leave your wallet</b></div>
+          <div class="line"><span>Signing</span><b>only Adena signs, never this app</b></div>
+          <div class="line"><span>The pool</span><b>no admin can withdraw it</b></div>
+          <div class="line"><span>The freeze</span><b>new risk refuses, exits stay open</b></div>
+        </div>
+        <p class="fine">The app reads the chain and builds transactions. Every entry in the bank requires a direct user call, so no contract can sign for you. The 1000 WUSD protocol seed is locked forever, redeemable by nobody, and spending bankers are built fresh per call and never stored.</p>
+      </div>
+      <div class="panel reveal" style="--d:1" data-qa-container="credits-panel">
+        <!-- COPY-PROPOSAL (ratified by owner 2026-12-04): eyebrow + two credits -->
+        <p class="p-eyebrow">Prior art, cited with respect</p>
+        <p class="fine" style="margin-top:4px">The savings share price and the per-block interest accrual follow ale_lend by Tavern Finance, a lending pool live on Onyx since 2026-11-30. We read its full source before writing ours, and its integer accrual pattern is the one this bank uses.</p>
+        <p class="fine" style="margin-top:8px">The oracle stands beside Tapster by Onegeex, a staked GNOT/USD feed in Onyx's activation pipeline since 2026-11-26. We make no first-oracle claim. Our difference is operational: allowlisted exchange sources, a freeze instead of a guess, and every run receipted in the open.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="panel reveal" data-qa-container="receipts-panel">
+        <!-- COPY-PROPOSAL (ratified by owner 2026-12-04): eyebrow + line -->
+        <p class="p-eyebrow">Receipts</p>
+        <p class="fine" style="margin-top:4px">Every deploy, rehearsal, incident and cross-check has a receipt file. They live in gfeed-runs/ in the project folder and ship with the public repository at launch.</p>
+        <p style="margin-top:12px"><a class="btn btn-navy" href="https://github.com/Valorian0108/the_waag" rel="noopener">Contract repository</a></p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // M8.8 fix (owner-approved): this page reads no chain data, so
+    // the shared footer must not pretend to be reading. One honest static line.
+    const foot = document.getElementById("foot-status");
+    if (foot) foot.textContent = "Onyx testnet · onyx-1";
+  </script>
+</BaseLayout>

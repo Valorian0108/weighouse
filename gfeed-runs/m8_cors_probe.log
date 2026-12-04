@@ -1,0 +1,38 @@
+M8 CORS PROBE — receipt
+Run: 2026-12-02 ~09:48 UTC+1
+Question: can a browser page read Onyx RPC directly (no relay server needed)?
+
+TEST 1 — simple GET from a real https page origin (https://land-book.com, in-app browser):
+  fetch("https://rpc.onyx.testnets.gno.land:443/status") -> ok:true status:200 chain:"onyx-1" 798ms
+
+TEST 2 — server-side header truth (curl with Origin: https://valorian0108.github.io):
+  GET /status:
+    HTTP/1.1 200 OK
+    access-control-allow-origin: *
+    vary: Origin
+    Server: cloudflare
+  OPTIONS preflight (Access-Control-Request-Method: POST, Access-Control-Request-Headers: content-type):
+    HTTP/1.1 204 No Content
+    access-control-allow-origin: *
+    access-control-allow-methods: POST
+    access-control-allow-headers: content-type
+
+TEST 3 — the exact call the app will make, POST abci_query vm/qrender on the oracle dashboard:
+  httpcode=200, 1347 bytes, result.response.ResponseBase.Data base64 decodes to the live
+  oracle dashboard: chain height 1569606, published median $0.045759 at height 1557597
+  (12009 blocks old -> STALE/REFUSING, expected between feeder sessions), 3 sources listed.
+
+VERDICT: PASS. Direct browser-to-Onyx reads work from any https origin. No relay server,
+no third-party RPC, zero extra infrastructure for the read path. Write path unchanged:
+Adena in the user's browser, user approves every tx.
+
+TRAPS FOUND (fed to master doc 13 trap table):
+  1. gno amino JSON: abci_query "height" must be a QUOTED string ("0"); bare 0 is rejected
+     with -32602 "expects quoted values for javascript numeric support".
+  2. qrender payload path is result.response.ResponseBase.Data (capitalized fields),
+     NOT result.response.value; parsing the lowercase path silently yields null.
+  3. In-app browser headers view did not expose access-control-allow-origin even though
+     CORS passed; server-side curl with Origin is the trustworthy check. Never conclude
+     CORS status from the embedded browser's header list alone.
+  4. PowerShell 5.1 mangles double quotes when passing a JSON body string to curl.exe -d;
+     write the body to a file and use --data @file.

@@ -1,0 +1,55 @@
+M8.4 SAVER LANE + WATCHER — geometry + math receipts — 2026-12-03
+
+LAYER 1 (geometry harness, app/qa/layout-invariants.js, six same-origin iframes):
+  RUN A (first run with saver lane open + watcher):
+    bank1440 8/8, bank1100 8/8, bank390 8/8   (deposit form open with an
+    over-balance amount so the refusal line is inside the measured geometry;
+    vault+saver panels fed by simulated waag:wallet event carrying demo-bob
+    address; numbers shown are REAL chain data via qrender+qeval)
+    watch1440 9/9, watch1100 9/9
+    watch390  FAIL contain: escaper SPAN.st vfroz (the FROZEN state pill in the
+              vault table overflowed the 326px phone panel: five table columns
+              cannot fit; the pill escaped its container)
+  FIX: at max-width 480 the watcher table restacks into two-column row cards
+    (thead hidden, tr becomes grid, address spans both columns). No data lost.
+  RUN B (final): bank 8/8 x3, watcher 9/9 x3. Zero failures.
+  Live content inside the measured frames: chip "none liquidatable right now",
+  1 vault row (demo-bob, FROZEN while Onyx feed refuses), scan line with real
+  chain height 1597583.
+
+LAYER 2 (independent Python cross-check of the saver share math):
+  app/qa/crosscheck_shares.py -> gfeed-runs/m8_4_crosscheck_shares.log
+  Node runs the app's own module (app/src/lib/shares.js, exact BigInt mirror of
+  gfeed/contracts/p/lendmath/v0/shares.gno); Python recomputes from the same
+  primary source; cases include live pool totals from vm/qeval at run time,
+  the genesis branch, dust cases and full exit:
+    live pool: totalShares=1000000000 totalSupplied=1000000000
+    dep 500000000 into an accrued pool (ts 1e9, sup 1.04e9): 480769230 both
+    wd  961538 shares of that pool: 999999 both (dust hair, disclosed in UI)
+    round trips on the LIVE pool: mint==redeem within dust <= 1 for 1, 297986, 1e9
+  FAILURES: 0 -> OK!
+
+READ PATH PROVENANCE (vm/qeval, new in M8.4):
+  app/qa/qeval_probe.py against LIVE Onyx 2026-12-03: Onyx serves vm/qeval with
+  access-control-allow-origin: *; its own error message teaches the data
+  syntax "<pkgpath>.<expression>" (a newline separator is REJECTED on Onyx).
+  Live values: PoolSnapshot 7-tuple (supplied 1000000000, borrowed 148993,
+  reserve 0, cash 999851007, shares 1000000000, collateral 5794082, accrued
+  1557577); SaverSharesOf(bob)=0; SaverBalanceMicro(bob)=0;
+  BalanceOf(bob)=297986; SeedSharesLocked()=1000000000. These are the numbers
+  the saver panel shows for demo-bob right now.
+
+SCREENSHOTS (viewport shots, honest per the M8.3 artifact note):
+  m8_4_watcher_1440.jpeg    watcher: headline+chip, vault table with HF bar,
+                            rules panel, explainer, scan line
+  m8_4_bank_saver_1440.jpeg saver lane with Deposit form open and the honest
+                            over-balance refusal; Withdraw disabled with its
+                            reason (no savings yet); share price 1.000000
+  m8_4_six_frames_final.jpeg harness driver, six frames, run B
+  NOTE: the first saver screenshot caught the reveal animation mid-fade
+  (heading half transparent); re-shot after reveals settled (opacity 1
+  verified via getComputedStyle before capture).
+
+Temporary QA files (public/qa-driver.html, public/qa-harness.js) deleted after
+the run; build green after cleanup (4 pages: home, bank, watcher, about).
+OK!
