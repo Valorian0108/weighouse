@@ -57,6 +57,30 @@ A frozen feed is shown as frozen, with the reason, on every page and mid-page in
 
 WUSD is the bank's own test dollar, minted by an open faucet, and carries no real value. GNOT collateral is real testnet GNOT.
 
+## How to use the live app, step by step
+
+These steps assume a desktop browser with the Adena wallet extension.
+
+**Step 1. Open the site.** Go to https://weighouse.vercel.app/. The stamp under the hero says ANSWERING or REFUSING and the height the price was published at. If it says REFUSING, read the reason before you sign anything.
+
+**Step 2. Install Adena.** The app signs only through the Adena wallet extension. Install it, then let the app ask Adena to switch to Onyx (chain id `onyx-1`) when you connect. No key ever leaves the wallet.
+
+**Step 3. Connect.** Open the Bank page and click **Connect Adena**. Approve the connection. The wallet strip shows your address, your GNOT and WUSD balances, and the current chain height.
+
+**Step 4. Mint test dollars.** In Savings, choose **Faucet**, enter an amount up to 1,000 WUSD, and sign in Adena. The faucet has no cooldown and needs no permission. WUSD is demo money with no value.
+
+**Step 5. Save, if you want the saver side.** Choose **Deposit**, enter WUSD, and sign. Deposits buy shares of the pool. Shares earn 90 percent of the interest borrowers pay. Withdraw any time, and withdrawals stay open even while the feed is frozen.
+
+**Step 6. Borrow, if you want the borrower side.** In Your vault, choose **Add collateral**, enter GNOT, and sign. The GNOT is sent with the call. Then choose **Borrow**, enter WUSD up to 70 percent of the collateral's value at the live median, and sign. Interest accrues every block and there is no due date.
+
+**Step 7. Repay or withdraw.** Repay in Your vault, or withdraw savings in Savings. Both stay open while the feed is frozen. Remove collateral only while the vault stays healthy; it refuses while the feed is frozen.
+
+**Step 8. Watch the health factor.** A vault below 1.00 can be liquidated by any visitor, up to 50 percent of its debt per call, with a 10 percent bonus to the liquidator. The Watcher page lists every vault, the rules, and the liquidation lane.
+
+**Step 9. Check any transaction.** Every confirmation shows the full hash and a **Check on chain** button. The button asks Onyx for that hash and prints the answer in visible text.
+
+While the feed is frozen, borrow, remove collateral and liquidate refuse. Repay, withdraw, deposit, add collateral and faucet stay open. The rail under the nav says so on every page.
+
 ## How the pieces fit
 
 | Piece | Language | Job |
