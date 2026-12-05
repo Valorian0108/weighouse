@@ -4,7 +4,6 @@
 
 A GNOT/USD price oracle and a WUSD lending bank on the gno.land Onyx testnet. Every number the site shows is read from the chain in the visitor's own browser. When the oracle cannot be sure of the price, it refuses, and the whole site says so before you sign anything.
 
-The product name is **weighhouse**. The repository and deployment domain are spelled **weighouse**.
 
 ```
 KuCoin   ─┐
