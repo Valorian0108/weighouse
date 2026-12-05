@@ -166,8 +166,4 @@ The oracle and bank are running on Onyx already. To rebuild them from source, us
 - **Staleness**: a source or median older than 300 blocks no longer counts as fresh.
 - **Health factor**: collateral value times 75 percent divided by debt. Below 1.00 a vault can be liquidated.
 
-## The name
 
-A weigh house is where a town brought goods to be measured in the open, and trusted the scales over any merchant's word. This one weighs GNOT against the dollar, on chain, every block.
-
-Built under a private build ledger in which every decision was owner approved and logged, every claim carries a receipt, and every bug is documented where it happened.
