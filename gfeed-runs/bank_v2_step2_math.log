@@ -1,0 +1,16 @@
+=== bank v2 step 2: cdpmath math gate ===
+date: 2026-12-13T10:14:48.0281876+01:00
+package: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0
+toolchain: gno v1.8.0, GNOROOT=/home/user_realz/gno-src
+
+=== 1. fmt -diff (must be empty) ===
+FMT_EXIT=0
+=== 2. lint (must be quiet) ===
+LINT_EXIT=0
+=== 3. gno test (must be ok) ===
+ok      . 	2.64s
+TEST_EXIT=0
+
+=== 4. independent python cross-check (must print OK!) ===
+OK! every cdpmath test expectation confirmed, 12,000 random cases agree and the accounting properties hold
+PY_EXIT=0
