@@ -24,6 +24,13 @@ const links = [
     <!-- noindex until the app is named and launched (O39/O41) -->
     <meta name="robots" content="noindex" />
     <title>{title}</title>
+    <script is:inline>
+      // Set the chain before first paint so the mainnet/testnet views do not flash.
+      try {
+        document.documentElement.dataset.chain =
+          localStorage.getItem("waag.chain") === "mainnet" ? "mainnet" : "onyx";
+      } catch (e) {}
+    </script>
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
@@ -39,6 +46,13 @@ const links = [
           <a href={l.href} aria-current={l.id === current ? "page" : undefined}>{l.label}</a>
         ))}
       </div>
+      <label class="chain-switch" title="Network">
+        <span class="chain-dot" aria-hidden="true"></span>
+        <select id="chain-select" aria-label="Network">
+          <option value="onyx">Onyx testnet</option>
+          <option value="mainnet">Mainnet</option>
+        </select>
+      </label>
       <button id="connect-btn" class="btn btn-ghost nav-connect" type="button">Connect Adena</button>
     </nav>
 
@@ -62,11 +76,11 @@ const links = [
     <footer class="foot" data-qa-container="footer">
       <div class="wrap foot-in">
         <!-- copy specimen context 12, verbatim -->
-        <p>We freeze before we lie. · Onyx testnet · every receipt in the open · prior art: ale_lend and Tapster, cited with respect</p>
+        <p>We freeze before we lie. · <span id="foot-chain">Onyx testnet</span> · every receipt in the open · prior art: ale_lend and Tapster, cited with respect</p>
         <p>
           <a href="https://github.com/Valorian0108/the_waag" rel="noopener">Contract receipts</a>
           <span aria-hidden="true">·</span>
-          <span id="foot-status">Reading Onyx…</span>
+          <span id="foot-status">Reading the chain…</span>
         </p>
       </div>
     </footer>
@@ -74,8 +88,20 @@ const links = [
     <script>
       // Navbar connect: real injected-provider calls (docs.adena.app, 2026-12-03).
       import { connectWallet } from "../lib/wallet.js";
+      import { getChain, getChainKey, setChain } from "../lib/chains.js";
+      const chain = getChain();
       const btn = document.getElementById("connect-btn");
       const note = document.getElementById("wallet-note");
+      const sel = document.getElementById("chain-select");
+      const footChain = document.getElementById("foot-chain");
+      if (sel) {
+        sel.value = getChainKey();
+        sel.addEventListener("change", () => {
+          setChain(sel.value);
+          location.reload();
+        });
+      }
+      if (footChain) footChain.textContent = chain.label;
       function showNote(text) {
         if (!note) return;
         note.textContent = text;
@@ -88,8 +114,8 @@ const links = [
         const w = e.detail;
         if (w && w.address) {
           paint(w.address);
-          if (w.chainId && w.chainId !== "onyx-1") {
-            showNote("Adena is on " + w.chainId + ". Signing will ask Adena to switch to Onyx (onyx-1) first.");
+          if (w.chainId && w.chainId !== chain.chainId) {
+            showNote("Adena is on " + w.chainId + ". Signing will ask it to switch to " + chain.chainId + ".");
           } else if (note) {
             note.hidden = true;
           }

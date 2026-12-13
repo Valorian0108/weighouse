@@ -1,4 +1,5 @@
-// The Waag app — Onyx read path (ledger O33: direct browser to Onyx, no relay ever).
+// The Waag app - direct chain read path (ledger O33: direct browser read, no relay ever).
+// The chain is selected in chains.js; the realm paths are identical on both chains.
 // Plain ESM JS (no TypeScript, no dependencies) so Node can run the same parsers the
 // browser runs, which is what makes the Python cross-check (O43 layer 2) possible.
 //
@@ -6,7 +7,8 @@
 //   1. amino JSON: abci_query "height" MUST be a quoted string ("0"), bare 0 dies -32602.
 //   2. qrender payload lives at result.response.ResponseBase.Data (capitalized), NOT .value.
 
-export const RPC = "https://rpc.onyx.testnets.gno.land:443";
+import { getChain } from "./chains.js";
+
 export const ORACLE_RENDER_PATH =
   "gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1:";
 export const BANK_RENDER_PATH =
@@ -26,7 +28,7 @@ async function abciQuery(method, data, fetchImpl, tries, delayMs) {
   let lastErr = null;
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetchImpl(RPC + "/", {
+      const r = await fetchImpl(getChain().rpcUrl + "/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
@@ -74,7 +76,7 @@ export async function txProof(hashB64, fetchImpl = fetch, tries = 3, delayMs = 4
   let lastErr = null;
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetchImpl(RPC + "/tx?hash=0x" + b64ToHex(hashB64));
+      const r = await fetchImpl(getChain().rpcUrl + "/tx?hash=0x" + b64ToHex(hashB64));
       if (!r.ok) throw new Error("http " + r.status);
       const j = await r.json();
       if (j.error) {
@@ -134,7 +136,7 @@ export async function readSaverState(addr, fetchImpl = fetch) {
 }
 
 export async function rpcStatus(fetchImpl = fetch) {
-  const r = await fetchImpl(RPC + "/status");
+  const r = await fetchImpl(getChain().rpcUrl + "/status");
   if (!r.ok) throw new Error("status http " + r.status);
   const j = await r.json();
   return {

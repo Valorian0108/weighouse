@@ -6,6 +6,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title="weighhouse · Watcher" current="watcher">
+  <section class="sec" data-mainnet-only>
+    <div class="wrap">
+      <p class="eyebrow sec-eyebrow">Mainnet</p>
+      <h2 class="sec-head">No mainnet vaults yet</h2>
+      <p class="sec-sub">The watcher reads the bank. The GNOT-backed WUSD v2 is not live on mainnet yet, so there are no mainnet vaults to watch. Switch the network above to Onyx to watch the v1 vaults.</p>
+    </div>
+  </section>
+
+  <div data-bank-only>
   <section class="sec" style="padding-top:44px">
     <div class="wrap">
       <div class="reveal" style="display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center">
@@ -74,8 +83,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </div>
   </section>
 
+  </div>
+
   <script>
     import { qrender, parseOracleDashboard, parseBankRender, ORACLE_RENDER_PATH, BANK_RENDER_PATH } from "../lib/onyx.js";
+    import { getChain } from "../lib/chains.js";
+    const chain = getChain();
     import { wireTxChecks } from "../lib/txcheck.js";
     wireTxChecks();
     import { sendCall } from "../lib/wallet.js";
@@ -215,6 +228,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     });
 
     async function poll() {
+      if (!chain.bankLive) {
+        const foot = document.getElementById("foot-status");
+        if (foot) foot.textContent = "Mainnet · bank v2 not live";
+        return;
+      }
       try {
         const [oText, bText] = await Promise.all([qrender(ORACLE_RENDER_PATH), qrender(BANK_RENDER_PATH)]);
         state.oracle = parseOracleDashboard(oText);

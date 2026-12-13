@@ -111,6 +111,15 @@ PROPOSAL = [
     "Liquidate · the repair, signed by you",
     # shared verbatim with the bank confirm box (ledged there as DYNAMIC)
     "Adena will ask you to approve one transaction. If you reject it, nothing changes.",
+    # mainnet selector and notices (owner-approved journey O64; copy pending ratification)
+    "WUSD is not on mainnet yet",
+    "The GNOT-backed WUSD v2 is in design. Until it is live, the bank stays on Onyx testnet. Switch the network above to Onyx to use the v1 bank with test GNOT. The oracle above is already live on mainnet.",
+    "Cannot read the chain",
+    "The bank waits for WUSD v2",
+    "The GNOT-backed WUSD v2 is in design. Until it is live, the bank stays on Onyx testnet. Switch the network above to Onyx to use the v1 bank with test GNOT.",
+    "No mainnet vaults yet",
+    "The watcher reads the bank. The GNOT-backed WUSD v2 is not live on mainnet yet, so there are no mainnet vaults to watch. Switch the network above to Onyx to watch the v1 vaults.",
+    "Mainnet: the GNOT/USD oracle is live on gno.land. The bank v1 is a testnet product; the GNOT-backed WUSD v2 is in design.",
 ]
 
 LABEL = [
@@ -120,6 +129,7 @@ LABEL = [
     "Try again",
     "weighhouse",  # wordmark per NAME GATE O44 (owner decision 2026-12-03)
     "Home", "Bank", "Watcher", "About",
+    "Mainnet", "Onyx testnet",
     # marquee action words, binding per O38
     "Deposit", "Borrow", "Repay", "Liquidate",
     # home
@@ -157,6 +167,7 @@ MECHANICAL = [
     r"^[\d\s.,%·/+\-]+$",                       # pure numbers, units, separators
     r"^[$]?[\d.,]+ ?(WUSD|GNOT)?$",             # money skeletons
     r"^g1[a-z0-9…]+$",                          # addresses
+    r"^gno\.land/[rp]/[a-z0-9]+/.*$",           # realm paths in prose
     r"^(Reading|reading|Last checked|Last scanned|Onyx ·|GetPrice:|chain |Savings read failed:|Cannot read Onyx right now:)",
     r"^—",                                      # dash placeholders
     r"^\d+/\d+ fresh$",
@@ -193,15 +204,19 @@ DYNAMIC = [
     # wallet.js connect errors
     ("Adena not found in this browser. Install the Adena wallet extension to connect.", "src/lib/wallet.js"),
     ("Adena returned no account:", "src/lib/wallet.js"),
-    # BaseLayout wallet note
-    ("Signing will ask Adena to switch to Onyx (onyx-1) first.", "src/layouts/BaseLayout.astro"),
+    # BaseLayout wallet note (mainnet selector, O64)
+    ("Adena is on ", "src/layouts/BaseLayout.astro"),
+    (". Signing will ask it to switch to ", "src/layouts/BaseLayout.astro"),
+    # bank/watcher mainnet disabled state
+    ("Mainnet · bank v2 not live", "src/pages/bank.astro"),
+    ("Mainnet · bank v2 not live", "src/pages/watcher.astro"),
     # watcher.astro
     ("none liquidatable right now", "src/pages/watcher.astro"),
     ("liquidatable right now", "src/pages/watcher.astro"),
     ("n/a (feed frozen)", "src/pages/watcher.astro"),
     # index.astro (comp C home, O46)
     (" of 3 fresh · published at height ", "src/pages/index.astro"),
-    (" on onyx-1 · refuses below quorum 2", "src/pages/index.astro"),
+    (" · refuses below quorum 2", "src/pages/index.astro"),
     # txcheck.js (first-party chain check, owner-approved 2026-12-03)
     ("Asking Onyx…", "src/lib/txcheck.js"),
     ("Not on chain yet. The block lands in a few seconds.", "src/lib/txcheck.js"),

@@ -109,11 +109,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <a class="btn btn-primary" href="/bank/">Open the bank</a>
           <a class="btn btn-ghost" href="#law">Read the law</a>
         </div>
-        <p class="stamp" id="hero-stamp">Reading Onyx…</p>
+        <p class="stamp" id="hero-stamp">Reading the chain…</p>
       </header>
     </div>
 
-    <section class="blk" id="bank">
+    <section class="blk" id="bank" data-bank-only>
       <div class="wrap">
         <span class="k">The bank</span>
         <h2>WUSD, lent against the weighed number</h2>
@@ -126,7 +126,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </div>
     </section>
 
-    <section class="blk" id="law">
+    <section class="blk" data-mainnet-only>
+      <div class="wrap">
+        <span class="k">The bank</span>
+        <h2>WUSD is not on mainnet yet</h2>
+        <p class="body">The GNOT-backed WUSD v2 is in design. Until it is live, the bank stays on Onyx testnet. Switch the network above to Onyx to use the v1 bank with test GNOT. The oracle above is already live on mainnet.</p>
+      </div>
+    </section>
+
+    <section class="blk" id="law" data-onyx-only>
       <div class="wrap">
         <span class="k">The law</span>
         <h2>Four numbers, compiled in, no admin override</h2>
@@ -139,7 +147,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </div>
     </section>
 
-    <section class="blk" id="proof">
+    <section class="blk" id="proof" data-onyx-only>
       <div class="wrap">
         <span class="k">The proof</span>
         <h2>It has already run, on the live testnet</h2>
@@ -154,7 +162,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="wrap" style="padding-bottom:56px">
       <!-- Error state (DESIGN §6): plain reason + retry, never a silent void -->
       <div class="panel err" id="net-error" hidden>
-        <h3>Cannot read Onyx</h3>
+        <h3>Cannot read the chain</h3>
         <p class="fine" id="net-error-reason"></p>
         <p style="margin-top:14px"><button class="btn btn-primary" id="retry-btn" type="button">Try again</button></p>
       </div>
@@ -162,11 +170,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   </div>
 
   <script>
-    // Home live reads: browser straight to Onyx (ledger O33, no relay ever).
+    // Home live reads: browser straight to the selected chain (ledger O33, no relay ever).
     // Parsers are the exact modules proven by qa/crosscheck_*.py against fixtures.
     import { qrender, parseOracleDashboard, parseBankRender, ORACLE_RENDER_PATH, BANK_RENDER_PATH } from "../lib/onyx.js";
+    import { getChain } from "../lib/chains.js";
     import { wireTxChecks } from "../lib/txcheck.js";
     wireTxChecks();
+
+    const chain = getChain();
 
     const $ = (id) => document.getElementById(id);
     const micro = (v) => (v == null ? "—" : (v / 1e6).toFixed(6));
@@ -200,7 +211,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       const freshN = o.sources.filter((s) => s.status === "FRESH").length;
       setText("hero-stamp", (o.getPriceStatus || "UNKNOWN") + " · " + freshN +
         " of 3 fresh · published at height " + o.publishedAtHeight +
-        " on onyx-1 · refuses below quorum 2");
+        " on " + chain.chainId + " · refuses below quorum 2");
     }
 
     function renderBank(b) {
@@ -227,12 +238,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       busy = true;
       const errEl = $("net-error");
       try {
-        const [oText, bText] = await Promise.all([qrender(ORACLE_RENDER_PATH), qrender(BANK_RENDER_PATH)]);
+        const oText = await qrender(ORACLE_RENDER_PATH);
         renderOracle(parseOracleDashboard(oText));
-        renderBank(parseBankRender(bText));
+        if (chain.bankLive) {
+          const bText = await qrender(BANK_RENDER_PATH);
+          renderBank(parseBankRender(bText));
+        }
         if (errEl) errEl.hidden = true;
         const t = new Date().toLocaleTimeString();
-        setText("foot-status", "Onyx · oracle height " + (lastOracle ? lastOracle.chainHeight : "—") + " · bank height " + (lastBank ? lastBank.chainHeight : "—") + " · checked " + t);
+        setText("foot-status", chain.short + " · oracle height " + (lastOracle ? lastOracle.chainHeight : "—") +
+          (chain.bankLive && lastBank ? " · bank height " + lastBank.chainHeight : "") + " · checked " + t);
       } catch (e) {
         if (errEl) { errEl.hidden = false; setText("net-error-reason", String((e && e.message) || e)); }
       } finally {
