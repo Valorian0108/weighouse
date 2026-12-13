@@ -3,6 +3,8 @@ package bank
 // Read-only views for the app, other realms and tests. None of them touches
 // the oracle or moves money.
 
+import "gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0"
+
 // BalanceOf returns an address's WUSD balance in micro-WUSD.
 func BalanceOf(who address) int64 {
 	return Token.BalanceOf(who)
@@ -58,6 +60,31 @@ func ReserveWusd() int64 {
 // ReserveGnot returns the reserve's GNOT balance in ugnot.
 func ReserveGnot() int64 {
 	return reserveGnotUgnot
+}
+
+// PoolWusd returns the savings pool's WUSD balance in micro-WUSD.
+func PoolWusd() int64 {
+	return poolWusdMicro
+}
+
+// TotalShares returns the savings shares outstanding.
+func TotalShares() int64 {
+	return totalShares
+}
+
+// SaverSharesOf returns an address's savings shares.
+func SaverSharesOf(who address) int64 {
+	return saverSharesOf(who)
+}
+
+// SavingsBalanceOf returns what an address's shares are worth right now at
+// the current share price, in micro-WUSD. Zero shares read zero.
+func SavingsBalanceOf(who address) int64 {
+	shares := saverSharesOf(who)
+	if shares == 0 || totalShares == 0 {
+		return 0
+	}
+	return cdpmath.AmountForWithdraw(shares, poolWusdMicro, totalShares)
 }
 
 // PoolSnapshot returns the whole bank state in one read. Fields:

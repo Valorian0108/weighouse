@@ -103,6 +103,7 @@ func resetV2(cur realm) {
 		}
 	}
 	positions = avl.Tree{}
+	saverShares = avl.Tree{}
 	totalCollateralUgnot = 0
 	totalDebtMicroWUSD = 0
 	poolWusdMicro = 0

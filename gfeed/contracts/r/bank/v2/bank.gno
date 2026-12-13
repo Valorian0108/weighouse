@@ -103,6 +103,9 @@ var (
 	// positions maps address.String() to *position.
 	positions avl.Tree
 
+	// saverShares maps address.String() to int64 shares in the savings pool.
+	saverShares avl.Tree
+
 	totalCollateralUgnot int64
 	totalDebtMicroWUSD   int64
 	poolWusdMicro        int64
