@@ -9,9 +9,16 @@ import (
 // Test addresses generated offline for the v1 bank tests; every one decodes
 // with a valid checksum, which the grc20 ledger requires.
 var (
-	alice = address("g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh") // deployer and pause key
-	bob   = address("g1waskzeedvfsku6edw3jhxapdvfhkygfpufyz8r")
-	carol = address("g1waskzeedvfsku6edw3jhxapdvdshymmv3rzv3r")
+	alice    = address("g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh") // deployer and pause key
+	bob      = address("g1waskzeedvfsku6edw3jhxapdvfhkygfpufyz8r")
+	carol    = address("g1waskzeedvfsku6edw3jhxapdvdshymmv3rzv3r")
+	dave     = address("g1waskzeedvfsku6edw3jhxapdv3shvefpg897av")
+	erin     = address("g1waskzeedvfsku6edw3jhxapdv4exjm3pevgdvf")
+	testDump = address("g1waskzeedvfsku6edw3jhxapdv36k6upp90tqyd")
+
+	kucoinKey    = address("g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0")
+	krakenKey    = address("g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh")
+	coingeckoKey = address("g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw")
 )
 
 // ---- panic helpers: crossing calls (revive) ------------------------------

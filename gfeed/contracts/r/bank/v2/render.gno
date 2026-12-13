@@ -53,13 +53,13 @@ func renderDashboard() string {
 	hasRows := false
 	positions.Iterate("", "", func(key string, value any) bool {
 		p, ok := value.(*position)
-		if !ok || (p.collateralUgnot == 0 && p.debtMicroWUSD == 0) {
+		if !ok || (p.collateralUgnot == 0 && p.debt() == 0) {
 			return false
 		}
 		hasRows = true
 		b.WriteString("| " + key +
 			" | " + formatGNOT(p.collateralUgnot) +
-			" | " + formatWUSD(p.debtMicroWUSD) + " |\n")
+			" | " + formatWUSD(p.debt()) + " |\n")
 		return false
 	})
 	if !hasRows {

@@ -74,10 +74,18 @@ const (
 // ---- Position ---------------------------------------------------------------
 
 // position is one borrower's book. The debt is a number, not an index share,
-// because v2 has no interest accrual: the debt is fixed at mint.
+// because v2 has no interest accrual: the debt is fixed at mint. The fee is
+// tracked apart from the principal so the render and the events can show what
+// was charged; solvency always uses the sum.
 type position struct {
-	collateralUgnot int64 // GNOT held at the realm, [0, cdpmath.MaxCollateralUgnot]
-	debtMicroWUSD   int64 // WUSD owed, [0, cdpmath.PerUserDebtCapMicroWUSD]
+	collateralUgnot        int64 // GNOT held at the realm, [0, cdpmath.MaxCollateralUgnot]
+	debtPrincipalMicroWUSD int64 // WUSD minted to the borrower, [0, cdpmath.PerUserDebtCapMicroWUSD]
+	debtFeeMicroWUSD       int64 // minting fee booked at mint, micro-WUSD
+}
+
+// debt returns the position's full debt: principal plus booked fee.
+func (p *position) debt() int64 {
+	return p.debtPrincipalMicroWUSD + p.debtFeeMicroWUSD
 }
 
 // ---- State ------------------------------------------------------------------
@@ -193,7 +201,7 @@ func mustPosition(who address) *position {
 }
 
 func setPosition(who address, p *position) {
-	if p.collateralUgnot == 0 && p.debtMicroWUSD == 0 {
+	if p.collateralUgnot == 0 && p.debt() == 0 {
 		positions.Remove(who.String())
 		return
 	}

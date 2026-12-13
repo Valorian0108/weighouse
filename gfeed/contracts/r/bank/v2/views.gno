@@ -32,13 +32,32 @@ func CollateralOf(who address) int64 {
 	return p.collateralUgnot
 }
 
-// DebtOf returns a position's WUSD debt in micro-WUSD.
+// DebtOf returns a position's WUSD debt in micro-WUSD, principal plus fee.
 func DebtOf(who address) int64 {
 	p := getPosition(who)
 	if p == nil {
 		return 0
 	}
-	return p.debtMicroWUSD
+	return p.debt()
+}
+
+// PositionOf returns a position's collateral, principal and booked fee.
+func PositionOf(who address) (collateralUgnot, principalMicroWUSD, feeMicroWUSD int64) {
+	p := getPosition(who)
+	if p == nil {
+		return 0, 0, 0
+	}
+	return p.collateralUgnot, p.debtPrincipalMicroWUSD, p.debtFeeMicroWUSD
+}
+
+// ReserveWusd returns the reserve's WUSD balance in micro-WUSD.
+func ReserveWusd() int64 {
+	return reserveWusdMicro
+}
+
+// ReserveGnot returns the reserve's GNOT balance in ugnot.
+func ReserveGnot() int64 {
+	return reserveGnotUgnot
 }
 
 // PoolSnapshot returns the whole bank state in one read. Fields:

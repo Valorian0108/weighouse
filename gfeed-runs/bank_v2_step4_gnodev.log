@@ -1,0 +1,190 @@
+=== bank v2 step 4 gnodev rehearsal: 2026-12-13 10:39:33 +0100 ===
+
+=== 0. unit gates (fmt, lint, tests) ===
+FMT_EXIT=0
+LINT_EXIT=0
+ok      . 	2.64s
+TEST_EXIT=0
+
+=== 1. start gnodev (fresh chain) ===
+gnodev pid 1779
+
+=== 2. readiness probe ===
+node ready after ~4s
+
+=== 3. deploy.sh local deploy (proven stack: feedmath, oracle, demo, banks) ===
+-- [2/2] DEPLOY: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0 (gas-wanted 42883813)
+   tx: OK!
+   tx: HEIGHT:     3
+   sim: --= Error =--
+   sim:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:--= Error =--
+   sim: Data: std.UnauthorizedError{abciError:std.abciError{}}
+   sim: --= /Error =--
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0 (gas-wanted 132000000)
+   tx: OK!
+   tx: HEIGHT:     3
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0 (gas-wanted 80847174)
+   tx: OK!
+   tx: HEIGHT:     5
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 (gas-wanted 130921077)
+   tx: OK!
+   tx: HEIGHT:     7
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v1 (gas-wanted 80890483)
+   tx: OK!
+   tx: HEIGHT:     9
+-- [2/2] DEPLOY: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/lendmath/v0 (gas-wanted 93963705)
+   tx: OK!
+   tx: HEIGHT:     11
+   sim: --= Error =--
+   sim:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:--= Error =--
+
+=== 4. fund feeders and demo-bob ===
+demo-bob address: g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+  [send alice -> g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 20000000ugnot] OK! HEIGHT:     5 
+  [send alice -> g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh 20000000ugnot] OK! HEIGHT:     7 
+  [send alice -> g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw 20000000ugnot] OK! HEIGHT:     9 
+  [send alice -> g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d 1100000000ugnot] OK! HEIGHT:     11 
+
+=== 5. register 3 sources and publish 0.045 ===
+  [sim] OK! GAS USED:   4509618 
+  [tx]  OK! HEIGHT:     13 
+  [sim] OK! GAS USED:   5092024 
+  [tx]  OK! HEIGHT:     15 
+  [sim] OK! GAS USED:   5630542 
+  [tx]  OK! HEIGHT:     17 
+  [sim] OK! GAS USED:   7478361 
+  [tx]  OK! HEIGHT:     19 
+  [sim] OK! GAS USED:   7614829 
+  [tx]  OK! HEIGHT:     21 
+  [sim] OK! GAS USED:   7806566 
+  [tx]  OK! HEIGHT:     23 
+  PASS: oracle answering at 0.045
+
+=== 6. deploy cdpmath and bank/v2 ===
+-- addpkg gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0 attempt 1 (gas-wanted 90000000, fee 2250000ugnot)
+   tx: OK!
+   tx: HEIGHT:     25
+-- addpkg gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2 attempt 1 (gas-wanted 400000000, fee 10000000ugnot)
+   tx: OK!
+   tx: HEIGHT:     27
+
+=== 7. empty dashboard ===
+  PASS: status OPEN
+  PASS: zero supply
+
+=== 8. bob mints 2 WUSD against 500 GNOT ===
+  [sim -send 500000000ugnot] OK! GAS USED:   15997406 
+  [tx  -send 500000000ugnot] OK! HEIGHT:     29 
+  [bob balance] height: 0 data: (2000000 int64)
+  PASS: bob balance = 2000000
+  [bob debt] height: 0 data: (2020000 int64)
+  PASS: bob debt = 2020000
+  [bob collateral] height: 0 data: (500000000 int64)
+  PASS: bob collateral = 500000000
+  [reserve WUSD] height: 0 data: (20000 int64)
+  PASS: reserve WUSD = 20000
+
+=== 9. add 100 GNOT, mint 1 more WUSD with 10 GNOT, remove 50 GNOT ===
+  [sim -send 100000000ugnot] OK! GAS USED:   5507077 
+  [tx  -send 100000000ugnot] OK! HEIGHT:     31 
+  [sim -send 10000000ugnot] OK! GAS USED:   16359254 
+  [tx  -send 10000000ugnot] OK! HEIGHT:     33 
+  [bob collateral after add+mint] height: 0 data: (610000000 int64)
+  PASS: bob collateral after add+mint = 610000000
+  [bob debt after second mint] height: 0 data: (3030000 int64)
+  PASS: bob debt after second mint = 3030000
+  [sim] OK! GAS USED:   12272744 
+  [tx]  OK! HEIGHT:     35 
+  [bob collateral after remove] height: 0 data: (560000000 int64)
+  PASS: bob collateral after remove = 560000000
+
+=== 10. WUSD repay 1 (price-free) ===
+  [sim] OK! GAS USED:   7725274 
+  [tx]  OK! HEIGHT:     37 
+  [bob debt after repay] height: 0 data: (2030000 int64)
+  PASS: bob debt after repay = 2030000
+  [bob balance after repay] height: 0 data: (2000000 int64)
+  PASS: bob balance after repay = 2000000
+
+=== 11. alice mints 500 WUSD against 50,000 GNOT (funds the reserve) ===
+  [sim -send 50000000000ugnot] OK! GAS USED:   16767895 
+  [tx  -send 50000000000ugnot] OK! HEIGHT:     39 
+  [alice debt] height: 0 data: (505000000 int64)
+  PASS: alice debt = 505000000
+  [reserve WUSD before GNOT repay] height: 0 data: (5030000 int64)
+  PASS: reserve WUSD before GNOT repay = 5030000
+
+=== 12. pause stops new risk only ===
+  [sim] OK! GAS USED:   2417410 
+  [tx]  OK! HEIGHT:     41 
+  [mint while paused] GAS USED:   1770139 --= Error =-- Data: bank v2: Mint refused while the bank is paused 
+  PASS: mint while paused refused (paused)
+  [sim -send 10000000ugnot] OK! GAS USED:   6019168 
+  [tx  -send 10000000ugnot] OK! HEIGHT:     43 
+  [collateral while paused] height: 0 data: (570000000 int64)
+  PASS: collateral while paused = 570000000
+  [remove while paused] GAS USED:   1677395 --= Error =-- Data: bank v2: RemoveCollateral refused while the bank is paused 
+  PASS: remove while paused refused (paused)
+  [collateral unchanged] height: 0 data: (570000000 int64)
+  PASS: collateral unchanged = 570000000
+  [sim] OK! GAS USED:   2082166 
+  [tx]  OK! HEIGHT:     45 
+
+=== 13. repay in GNOT: partial, then full with refund ===
+  [debt before GNOT repay] height: 0 data: (2030000 int64)
+  PASS: debt before GNOT repay = 2030000
+  [sim -send 10000000ugnot] OK! GAS USED:   16539335 
+  [tx  -send 10000000ugnot] OK! HEIGHT:     47 
+  [debt after partial GNOT repay] height: 0 data: (1580000 int64)
+  PASS: debt after partial GNOT repay = 1580000
+  [sim -send 50000000ugnot] OK! GAS USED:   16925379 
+  [tx  -send 50000000ugnot] OK! HEIGHT:     49 
+  [debt after full GNOT repay] height: 0 data: (0 int64)
+  PASS: debt after full GNOT repay = 0
+  [reserve GNOT] height: 0 data: (45111112 int64)
+  PASS: reserve GNOT = 45111112
+  [reserve WUSD after GNOT repays] height: 0 data: (3000000 int64)
+  PASS: reserve WUSD after GNOT repays = 3000000
+
+=== 14. bob exits with all collateral ===
+  [sim] OK! GAS USED:   12697456 
+  [tx]  OK! HEIGHT:     51 
+  [bob collateral after exit] height: 0 data: (0 int64)
+  PASS: bob collateral after exit = 0
+
+=== 15. final dashboard ===
+   height: 0
+   data: # weighhouse bank v2
+   
+   chain height: 52
+   collateral:   GNOT, held at g1l0akqdc46xvvzg0j4kfewlzku5qmlzepfj9dqu
+   oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+   pause key:    g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+   parameters:   fixed at deploy; no setter
+   status:       OPEN
+   
+   ## Totals
+   
+   total debt:        505.000000 WUSD
+   pool WUSD:         0.000000 WUSD
+   savings shares:    0
+   reserve WUSD:      3.000000 WUSD
+   reserve GNOT:      45.111112 GNOT
+   bad debt:          0.000000 WUSD
+   collateral held:   50000.000000 GNOT
+   WUSD in existence: 505.000000 WUSD
+   
+   ## Positions
+   
+   | g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh | 50000.000000 GNOT | 505.000000 WUSD |
+  PASS: supply 505
+  PASS: total debt 505
+  PASS: reserve WUSD 3
+  PASS: reserve GNOT 45.111112
+  PASS: collateral held 50000
+  PASS: alice position row
+  PASS: bob closed position absent
+
+=== 16. result ===
+OK! bank v2 mint, repay, collateral and GNOT repay proven on gnodev
+REHEARSAL_DONE
