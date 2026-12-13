@@ -1,0 +1,137 @@
+=== bank v2 step 6 gnodev rehearsal: 2026-12-13 10:50:28 +0100 ===
+
+=== 0. unit gates (fmt, lint, tests) ===
+FMT_EXIT=0
+LINT_EXIT=0
+ok      . 	3.79s
+TEST_EXIT=0
+
+=== 1. start gnodev (fresh chain) ===
+gnodev pid 463
+node ready after ~4s
+
+=== 2. deploy proven stack ===
+   sim: --= Error =--
+   sim:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:--= Error =--
+   sim: Data: std.UnauthorizedError{abciError:std.abciError{}}
+   sim: --= /Error =--
+-- [2/2] DEPLOY: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0 (gas-wanted 49500000)
+   tx: OK!
+   tx: HEIGHT:     3
+   sim: --= Error =--
+   sim:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:--= Error =--
+   sim: Data: std.UnauthorizedError{abciError:std.abciError{}}
+   sim: --= /Error =--
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0 (gas-wanted 132000000)
+   tx: OK!
+   tx: HEIGHT:     3
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0 (gas-wanted 80847174)
+   tx: OK!
+   tx: HEIGHT:     5
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 (gas-wanted 130921077)
+   tx: OK!
+   tx: HEIGHT:     7
+
+=== 3. fund feeders and demo-bob ===
+demo-bob address: g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+  [send alice -> g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 100000000ugnot] OK! HEIGHT:     5 
+  [send alice -> g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh 100000000ugnot] OK! HEIGHT:     7 
+  [send alice -> g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw 20000000ugnot] OK! HEIGHT:     9 
+  [send alice -> g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d 1100000000ugnot] OK! HEIGHT:     11 
+
+=== 4. oracle sources at 0.045 ===
+  [sim] OK! GAS USED:   4509618 
+  [tx]  OK! HEIGHT:     13 
+  [sim] OK! GAS USED:   5092024 
+  [tx]  OK! HEIGHT:     15 
+  [sim] OK! GAS USED:   5630542 
+  [tx]  OK! HEIGHT:     17 
+  [sim] OK! GAS USED:   7478361 
+  [tx]  OK! HEIGHT:     19 
+  [sim] OK! GAS USED:   7614829 
+  [tx]  OK! HEIGHT:     21 
+
+=== 5. deploy cdpmath and bank/v2 ===
+-- addpkg gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0 attempt 1 (gas-wanted 90000000, fee 2250000ugnot)
+   tx: OK!
+   tx: HEIGHT:     23
+-- addpkg gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2 attempt 1 (gas-wanted 400000000, fee 10000000ugnot)
+   tx: OK!
+   tx: HEIGHT:     25
+
+=== 6. bob mints 1 WUSD against 100 GNOT; alice mints 10 WUSD against 10,000 GNOT ===
+  [sim -send 100000000ugnot] OK! GAS USED:   15691546 
+  [tx  -send 100000000ugnot] OK! HEIGHT:     27 
+  [sim -send 10000000000ugnot] OK! GAS USED:   16443433 
+  [tx  -send 10000000000ugnot] OK! HEIGHT:     29 
+  [bob debt] height: 0 data: (1010000 int64)
+  PASS: bob debt = 1010000
+  [bob collateral] height: 0 data: (100000000 int64)
+  PASS: bob collateral = 100000000
+
+=== 7. healthy refusal before the crash ===
+  [liquidate healthy bob] GAS USED:   10603578 --= Error =-- Data: bank v2: position is healthy - liquidation refused (the bank does not seize solvent collateral) 
+  PASS: liquidate healthy bob refused (healthy)
+
+=== 8. crash the feed to 0.016 in <=9 percent steps ===
+  price now 40950
+  price now 37265
+  price now 33912
+  price now 30860
+  price now 28083
+  price now 25556
+  price now 23256
+  price now 21163
+  price now 19259
+  price now 17526
+  price now 16000
+  PASS: oracle at 0.016
+
+=== 9. close-factor cap refused, then the 50 percent liquidation ===
+  [one micro above the cap] GAS USED:   10873774 --= Error =-- Data: bank v2: liquidation cap - one call repays at most 505000 micro-WUSD here 
+  PASS: one micro above the cap refused (liquidation cap)
+  [sim] OK! GAS USED:   16924128 
+  [tx]  OK! HEIGHT:     75 
+  [bob debt after liquidation] height: 0 data: (505000 int64)
+  PASS: bob debt after liquidation = 505000
+  [bob collateral after liquidation] height: 0 data: (65281250 int64)
+  PASS: bob collateral after liquidation = 65281250
+  [alice WUSD after liquidation] height: 0 data: (9495000 int64)
+  PASS: alice WUSD after liquidation = 9495000
+  [supply equals debt] height: 0 data: (10605000 int64)
+  PASS: supply equals debt = 10605000
+
+=== 10. final dashboard ===
+   height: 0
+   data: # weighhouse bank v2
+   
+   chain height: 76
+   collateral:   GNOT, held at g1l0akqdc46xvvzg0j4kfewlzku5qmlzepfj9dqu
+   oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+   pause key:    g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+   parameters:   fixed at deploy; no setter
+   status:       OPEN
+   
+   ## Totals
+   
+   total debt:        10.605000 WUSD
+   pool WUSD:         0.000000 WUSD
+   savings shares:    0
+   reserve WUSD:      0.110000 WUSD
+   reserve GNOT:      0.000000 GNOT
+   bad debt:          0.000000 WUSD
+   collateral held:   10065.281250 GNOT
+   WUSD in existence: 10.605000 WUSD
+   
+   ## Positions
+   
+   | g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh | 10000.000000 GNOT | 10.100000 WUSD |
+   | g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 65.281250 GNOT | 0.505000 WUSD |
+  PASS: bob remaining collateral
+  PASS: bob remaining debt
+  PASS: total debt 10.605
+  PASS: reserve 0.11
+
+=== 11. result ===
+OK! bank v2 liquidation proven on gnodev: healthy refused, cap enforced, 50 percent repaid, GNOT seized
+REHEARSAL_DONE
