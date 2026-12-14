@@ -44,7 +44,9 @@ export async function connectWallet() {
 
 // One realm call, signed and broadcast by Adena. networkInfo makes Adena switch to
 // the selected chain before the approval popup if it sits on another network.
-export async function sendCall(addr, func, args, send) {
+// pkgPath defaults to the v1 bank so every existing call site is unchanged;
+// the v2 lane passes BANK_V2_PKG explicitly.
+export async function sendCall(addr, func, args, send, pkgPath) {
   const a = window.adena;
   if (!a) return { status: "failure", message: "Adena not found in this browser." };
   const chain = getChain();
@@ -53,7 +55,7 @@ export async function sendCall(addr, func, args, send) {
       messages: [
         {
           type: "/vm.m_call",
-          value: { caller: addr, send: send || "", pkg_path: BANK_PKG, func, args: args || [] },
+          value: { caller: addr, send: send || "", pkg_path: pkgPath || BANK_PKG, func, args: args || [] },
         },
       ],
       memo: "",

@@ -12,6 +12,10 @@ export const CHAINS = {
     bankLive: true,
     faucet: true,
     real: false,
+    // Which bank lane the chain shows. Onyx flips to "v2" when bank/v2 is
+    // deployed there (plan Step 10); mainnet flips at its deploy (Step 11).
+    // BaseLayout's pre-paint script mirrors this value into <html data-bank>.
+    bankVersion: "v1",
   },
   mainnet: {
     key: "mainnet",
@@ -22,8 +26,16 @@ export const CHAINS = {
     bankLive: false,
     faucet: false,
     real: true,
+    bankVersion: "v1",
   },
 };
+
+// The bank lane version for the selected chain: "v1" or "v2". Pages read this
+// to pick parsers, entry points and package paths; CSS reads <html data-bank>
+// to show the matching lane without a flash (same pattern as data-chain).
+export function getBankVersion() {
+  return getChain().bankVersion === "v2" ? "v2" : "v1";
+}
 
 export const CHAIN_STORAGE_KEY = "waag.chain";
 

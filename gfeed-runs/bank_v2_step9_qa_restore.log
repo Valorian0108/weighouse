@@ -1,0 +1,42 @@
+start median 15944; target 45000 again
+  [tx SubmitPrice kucoin GNOT 17378] OK! 
+  [tx SubmitPrice kraken GNOT 17378] OK! 
+  step 1: submitted 17378, median now 17378
+  [tx SubmitPrice kucoin GNOT 18942] OK! 
+  [tx SubmitPrice kraken GNOT 18942] OK! 
+  step 2: submitted 18942, median now 18942
+  [tx SubmitPrice kucoin GNOT 20646] OK! 
+  [tx SubmitPrice kraken GNOT 20646] OK! 
+  step 3: submitted 20646, median now 20646
+  [tx SubmitPrice kucoin GNOT 22504] OK! 
+  [tx SubmitPrice kraken GNOT 22504] OK! 
+  step 4: submitted 22504, median now 22504
+  [tx SubmitPrice kucoin GNOT 24529] OK! 
+  [tx SubmitPrice kraken GNOT 24529] OK! 
+  step 5: submitted 24529, median now 24529
+  [tx SubmitPrice kucoin GNOT 26736] OK! 
+  [tx SubmitPrice kraken GNOT 26736] OK! 
+  step 6: submitted 26736, median now 26736
+  [tx SubmitPrice kucoin GNOT 29142] OK! 
+  [tx SubmitPrice kraken GNOT 29142] OK! 
+  step 7: submitted 29142, median now 29142
+  [tx SubmitPrice kucoin GNOT 31764] OK! 
+  [tx SubmitPrice kraken GNOT 31764] OK! 
+  step 8: submitted 31764, median now 31764
+  [tx SubmitPrice kucoin GNOT 34622] OK! 
+  [tx SubmitPrice kraken GNOT 34622] OK! 
+  step 9: submitted 34622, median now 34622
+  [tx SubmitPrice kucoin GNOT 37737] OK! 
+  [tx SubmitPrice kraken GNOT 37737] OK! 
+  step 10: submitted 37737, median now 37737
+  [tx SubmitPrice kucoin GNOT 41133] OK! 
+  [tx SubmitPrice kraken GNOT 41133] OK! 
+  step 11: submitted 41133, median now 41133
+  [tx SubmitPrice kucoin GNOT 44834] OK! 
+  [tx SubmitPrice kraken GNOT 44834] OK! 
+  step 12: submitted 44834, median now 44834
+  [tx SubmitPrice kucoin GNOT 45000] OK! 
+  [tx SubmitPrice kraken GNOT 45000] OK! 
+  step 13: submitted 45000, median now 45000
+median now: 45000
+OK! phase restore done

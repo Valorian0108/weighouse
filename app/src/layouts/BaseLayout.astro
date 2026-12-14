@@ -3,11 +3,23 @@
 // Wordmark is weighhouse per NAME GATE O44; rename pass pulled forward from
 // M8.7 by the owner on 2026-12-03 (rename pass approved).
 import "../styles/global.css";
+import { CHAINS } from "../lib/chains.js";
 interface Props {
   title: string;
   current: "home" | "bank" | "watcher" | "about";
 }
 const { title, current } = Astro.props;
+// Step 9: the pre-paint lane flag is baked from chains.js at build time, so
+// the Step 10/11 flips stay a one-word edit in chains.js with no second map
+// to keep in sync. Mirrors getBankVersion()'s normalization ("v2" or "v1").
+// is:inline scripts are not template-processed by Astro, so the values are
+// interpolated here and the whole script is injected with set:html.
+const bankLane = (c: { bankVersion?: string }) => (c.bankVersion === "v2" ? "v2" : "v1");
+const prePaint = `try {
+        var waagChain = localStorage.getItem("waag.chain") === "mainnet" ? "mainnet" : "onyx";
+        document.documentElement.dataset.chain = waagChain;
+        document.documentElement.dataset.bank = waagChain === "mainnet" ? "${bankLane(CHAINS.mainnet)}" : "${bankLane(CHAINS.onyx)}";
+      } catch (e) {}`;
 const links = [
   { href: "/", id: "home", label: "Home" },
   { href: "/bank/", id: "bank", label: "Bank" },
@@ -24,13 +36,9 @@ const links = [
     <!-- noindex until the app is named and launched (O39/O41) -->
     <meta name="robots" content="noindex" />
     <title>{title}</title>
-    <script is:inline>
-      // Set the chain before first paint so the mainnet/testnet views do not flash.
-      try {
-        document.documentElement.dataset.chain =
-          localStorage.getItem("waag.chain") === "mainnet" ? "mainnet" : "onyx";
-      } catch (e) {}
-    </script>
+    <!-- Set the chain and bank lane before first paint so neither the
+         mainnet/testnet views nor the hidden bank lane flash. -->
+    <script is:inline set:html={prePaint} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
@@ -63,7 +71,9 @@ const links = [
          Hidden until a polling page's bank render says FROZEN. -->
     <div id="freeze-banner" class="rail" role="status" hidden data-qa-container="freeze-banner">
       <span class="rail-dot" aria-hidden="true"></span>
-      <span>Feed frozen. Borrow, remove collateral and liquidate refuse until two sources are fresh again. Repay, withdraw and faucet stay open.</span>
+      <!-- id added in Step 9: the v2 lane swaps in its own sentence (pause and
+           v2 gate wording); the v1 default text below stays verbatim. -->
+      <span id="freeze-text">Feed frozen. Borrow, remove collateral and liquidate refuse until two sources are fresh again. Repay, withdraw and faucet stay open.</span>
       <span class="rail-why" id="freeze-reason"></span>
     </div>
 

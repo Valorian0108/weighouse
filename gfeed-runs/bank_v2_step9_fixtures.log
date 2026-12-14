@@ -1,0 +1,107 @@
+=== bank v2 step 9 fixture capture: 2026-12-14 01:43:50 +0100 ===
+
+=== 1. start gnodev (fresh chain) ===
+gnodev pid 526
+node ready after ~7s
+
+=== 2. deploy proven stack ===
+-- [2/2] DEPLOY: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0 (gas-wanted 42883813)
+   tx: OK!
+   tx: HEIGHT:     3
+   sim: --= Error =--
+   sim:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:--= Error =--
+   sim: Data: std.UnauthorizedError{abciError:std.abciError{}}
+   sim: --= /Error =--
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0 (gas-wanted 132000000)
+   tx: OK!
+   tx: HEIGHT:     3
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0 (gas-wanted 80847174)
+   tx: OK!
+   tx: HEIGHT:     5
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 (gas-wanted 130921077)
+   tx: OK!
+   tx: HEIGHT:     7
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v1 (gas-wanted 80890483)
+   tx: OK!
+   tx: HEIGHT:     9
+-- [2/2] DEPLOY: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/lendmath/v0 (gas-wanted 93963705)
+
+=== 3. fund feeders and demo-bob ===
+demo-bob address: g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+  [send alice -> g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 20000000ugnot] OK! HEIGHT:     5 
+  [send alice -> g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh 20000000ugnot] OK! HEIGHT:     7 
+  [send alice -> g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw 20000000ugnot] OK! HEIGHT:     9 
+  [send alice -> g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d 1200000000ugnot] OK! HEIGHT:     11 
+
+=== 4. oracle at 0.045 ===
+  [sim] OK! GAS USED:   4509618 
+  [tx]  OK! HEIGHT:     13 
+  [sim] OK! GAS USED:   5092024 
+  [tx]  OK! HEIGHT:     15 
+  [sim] OK! GAS USED:   5630542 
+  [tx]  OK! HEIGHT:     17 
+  [sim] OK! GAS USED:   7478361 
+  [tx]  OK! HEIGHT:     19 
+  [sim] OK! GAS USED:   7614829 
+  [tx]  OK! HEIGHT:     21 
+
+=== 5. deploy cdpmath and bank/v2 ===
+-- addpkg gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0 attempt 1 (gas-wanted 90000000, fee 2250000ugnot)
+   tx: OK!
+   tx: HEIGHT:     23
+-- addpkg gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2 attempt 1 (gas-wanted 400000000, fee 10000000ugnot)
+   tx: OK!
+   tx: HEIGHT:     25
+
+=== 6. fixture: empty bank ===
+  PASS: empty fixture: title
+  PASS: empty fixture: OPEN
+  PASS: empty fixture: no positions
+  PASS: empty fixture: zero debt
+  PASS: empty fixture: zero shares
+
+=== 7. bob mints 10 WUSD against 1000 GNOT, saves 1 ===
+  [sim -send 1000000000ugnot] OK! GAS USED:   15686985 
+  [tx  -send 1000000000ugnot] OK! HEIGHT:     27 
+  [sim] OK! GAS USED:   8283093 
+  [tx]  OK! HEIGHT:     29 
+
+=== 8. fixture: active bank ===
+  PASS: active fixture: total debt 10.1
+  PASS: active fixture: pool 1
+  PASS: active fixture: shares 1000000
+  PASS: active fixture: reserve 0.1
+  PASS: active fixture: reserve GNOT zero
+  PASS: active fixture: collateral 1000
+  PASS: active fixture: existence 10.1
+  PASS: active fixture: bob row
+
+=== 9. fixtures: qeval views ===
+  PASS: snapshot: collateral 1000000000
+  PASS: snapshot: debt 10100000
+  PASS: snapshot: pool 1000000
+  PASS: snapshot: reserve 100000
+  PASS: snapshot: not paused
+  PASS: bob views file has 5 lines
+  PASS: bob debt view
+  PASS: bob collateral view
+  PASS: bob savings view
+  PASS: bob wusd view (10 minted - 1 saved)
+
+=== 10. fixture: paused bank ===
+  [sim] OK! GAS USED:   2684684 
+  [tx]  OK! HEIGHT:     31 
+  PASS: paused fixture: PAUSED line
+  PASS: paused fixture: totals unchanged
+  [sim] OK! GAS USED:   2349426 
+  [tx]  OK! HEIGHT:     33 
+  PASS: unpaused again
+
+=== 11. result ===
+-rwxrwxrwx 1 user_realz user_realz  675 Dec 14 01:44 gnodev-bank-v2-active.txt
+-rwxrwxrwx 1 user_realz user_realz  603 Dec 14 01:44 gnodev-bank-v2-empty.txt
+-rwxrwxrwx 1 user_realz user_realz  725 Dec 14 01:44 gnodev-bank-v2-paused.txt
+-rwxrwxrwx 1 user_realz user_realz   84 Dec 14 01:44 gnodev-bank-v2-qeval-bob.txt
+-rwxrwxrwx 1 user_realz user_realz  116 Dec 14 01:44 gnodev-bank-v2-qeval-snapshot.txt
+OK! bank v2 step 9 fixtures captured: empty, active and paused renders plus PoolSnapshot and bob's five views, every value exact
+FIXTURES_DONE

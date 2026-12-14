@@ -31,14 +31,24 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   <section class="sec" id="borrower" style="padding-top:26px">
     <div class="wrap">
-      <div class="reveal">
+      <div class="reveal" data-bank-v1-only>
         <p class="eyebrow sec-eyebrow">Borrower</p>
         <h2 class="sec-head">Your vault</h2>
         <!-- copy specimen context 3, verbatim -->
         <p class="sec-sub">You may borrow up to 70% of your collateral's worth at the live median price. Interest accrues every block at the pool's current APR. There is no due date. Your vault stays healthy while its health factor stays above 1.00.</p>
       </div>
 
-      <div class="panel reveal" style="--d:1" data-qa-container="vault-panel">
+      <!-- Bank v2 borrower lane (Step 9). Ships beside v1; <html data-bank>
+           (chains.js bankVersion) picks which one paints. v1 is removed after
+           the Step 10 flip. -->
+      <div class="reveal" data-bank-v2-only>
+        <p class="eyebrow sec-eyebrow">Borrower</p>
+        <h2 class="sec-head">Your position</h2>
+        <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): v2 borrower section sub -->
+        <p class="sec-sub">You may mint WUSD up to half your collateral's worth at the live median price. Each mint books a one-time fee of 1 percent, added to your debt. There is no interest and no due date. Your position stays safe at or above 200 percent collateral. Below 160 percent anyone may liquidate it.</p>
+      </div>
+
+      <div class="panel reveal" style="--d:1" data-bank-v1-only data-qa-container="vault-panel">
         <p class="p-eyebrow">Vault · live from chain</p>
         <div class="rows">
           <div class="line"><span>Collateral</span><b id="v-coll">—</b></div>
@@ -78,19 +88,78 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <div id="tx-msg"></div>
         </div>
       </div>
+
+      <!-- Bank v2 position panel (Step 9). Same idiom as the v1 vault panel:
+           rows live from chain, one form area, refusals in the note line
+           (M8.6 rule), confirmation before signing. -->
+      <div class="panel reveal" style="--d:1" data-bank-v2-only data-qa-container="cdp-panel">
+        <p class="p-eyebrow">Position · live from chain</p>
+        <div class="rows">
+          <div class="line"><span>Collateral</span><b id="c2-coll">—</b></div>
+          <div class="line"><span>Debt</span><b id="c2-debt">—</b></div>
+          <div class="line"><span>Collateral ratio</span><b id="c2-ratio">—</b></div>
+          <div class="line"><span>Max you may mint now</span><b id="c2-max">—</b></div>
+        </div>
+        <div class="hf" role="img" aria-label="Health factor gauge"><i id="c2-hf-bar"></i></div>
+        <p class="util-label" id="c2-hf-label">Health factor —</p>
+
+        <div class="btnrow" role="group" aria-label="Borrower actions">
+          <button class="btn btn-navy cact" data-cact="mint" aria-pressed="false" type="button">Mint</button>
+          <button class="btn btn-navy cact" data-cact="repaygnot" aria-pressed="false" type="button">Repay with GNOT</button>
+          <button class="btn btn-navy cact" data-cact="repay" aria-pressed="false" type="button">Repay with WUSD</button>
+          <button class="btn btn-navy cact" data-cact="add" aria-pressed="false" type="button">Add collateral</button>
+          <button class="btn btn-navy cact" data-cact="remove" aria-pressed="false" type="button">Remove collateral</button>
+        </div>
+        <p class="fine" id="c2-act-note"></p>
+
+        <div id="c2-form-area" hidden>
+          <div class="field" id="c2-field-gnot" hidden>
+            <label class="p-eyebrow" for="c2-gnot" id="c2-gnot-label">Amount (GNOT)</label>
+            <input id="c2-gnot" inputmode="decimal" autocomplete="off" placeholder="0.000000" />
+          </div>
+          <div class="field" id="c2-field-amt">
+            <label class="p-eyebrow" for="c2-amt" id="c2-amt-label">Amount (WUSD)</label>
+            <input id="c2-amt" inputmode="decimal" autocomplete="off" placeholder="0.000000" />
+          </div>
+          <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): full-debt helper button -->
+          <p style="margin-top:10px" id="c2-full-wrap" hidden><button class="btn btn-ghost onpanel-btn" id="c2-full-btn" type="button">Send exactly what the full debt needs</button></p>
+          <div class="confirm" id="c2-confirm-box">
+            <div class="line" id="c2row-send"><span>You send</span><b id="c2-send">—</b></div>
+            <div class="line" id="c2row-get"><span>You receive</span><b id="c2-get">—</b></div>
+            <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): fee row label -->
+            <div class="line" id="c2row-fee"><span>One-time minting fee, added to your debt</span><b id="c2-fee">—</b></div>
+            <div class="line" id="c2row-refund"><span>Refund if you send more than the debt</span><b id="c2-refund">—</b></div>
+            <div class="line" id="c2row-debt"><span>Your debt becomes</span><b id="c2-debt2">—</b></div>
+            <div class="line" id="c2row-coll"><span>Your collateral becomes</span><b id="c2-coll2">—</b></div>
+            <div class="line"><span>Your health factor becomes</span><b id="c2-hf2">—</b></div>
+            <div class="line"><span>Network fee</span><b>shown by Adena at signing</b></div>
+          </div>
+          <p class="fine" id="c2-refuse-line" hidden></p>
+          <p style="margin-top:12px"><button class="btn btn-primary" id="c2-sign-btn" type="button">Sign in Adena</button></p>
+          <p class="fine">Adena will ask you to approve one transaction. If you reject it, nothing changes.</p>
+          <div id="c2-tx-msg"></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="sec" id="saver">
     <div class="wrap">
-      <div class="reveal">
+      <div class="reveal" data-bank-v1-only>
         <p class="eyebrow sec-eyebrow">Saver</p>
         <h2 class="sec-head">Your savings</h2>
         <!-- COPY-PROPOSAL (ratified by owner 2026-12-04): saver section sub -->
         <p class="sec-sub">Deposits buy shares of the pool. Interest raises the share price, so your shares slowly redeem for more dollars than they cost. The faucet mints test dollars; withdrawals stay open even while the feed is frozen.</p>
       </div>
 
-      <div class="panel reveal" style="--d:1" data-qa-container="saver-panel">
+      <div class="reveal" data-bank-v2-only>
+        <p class="eyebrow sec-eyebrow">Saver</p>
+        <h2 class="sec-head">Your savings</h2>
+        <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): v2 saver section sub -->
+        <p class="sec-sub">Deposits buy shares of the pool. The pool earns 90 percent of every minting fee, so the share price rises as the bank is used; it never falls. This bank has no faucet: WUSD is minted against GNOT collateral in the borrower lane. Withdrawals stay open even while the bank is paused.</p>
+      </div>
+
+      <div class="panel reveal" style="--d:1" data-bank-v1-only data-qa-container="saver-panel">
         <p class="p-eyebrow">Savings · live from chain</p>
         <div class="rows">
           <div class="line"><span>Your savings</span><b id="s-mine">—</b></div>
@@ -128,25 +197,75 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <div id="stx-msg"></div>
         </div>
       </div>
+
+      <!-- Bank v2 savings panel (Step 9). No faucet exists in v2 (the entry
+           point was never built); test WUSD comes from Mint. Share math is
+           cdpmath.js, cross-checked against cdpmath.gno. -->
+      <div class="panel reveal" style="--d:1" data-bank-v2-only data-qa-container="saver2-panel">
+        <p class="p-eyebrow">Savings · live from chain</p>
+        <div class="rows">
+          <div class="line"><span>Your savings</span><b id="s2-mine">—</b></div>
+          <div class="line"><span>Your WUSD balance</span><b id="s2-bal">—</b></div>
+          <div class="line"><span>Share price now</span><b id="s2-price">—</b></div>
+        </div>
+        <p class="util-label" id="s2-note">Connect Adena to see your savings.</p>
+
+        <div class="btnrow" role="group" aria-label="Saver actions">
+          <button class="btn btn-navy s2act" data-s2act="deposit" aria-pressed="false" type="button">Deposit</button>
+          <button class="btn btn-navy s2act" data-s2act="withdraw" aria-pressed="false" type="button">Withdraw</button>
+        </div>
+        <p class="fine" id="s2act-note"></p>
+
+        <div id="s2form-area" hidden>
+          <div class="field">
+            <label class="p-eyebrow" for="s2-amt" id="s2-amt-label">Amount (WUSD)</label>
+            <input id="s2-amt" inputmode="decimal" autocomplete="off" placeholder="0.000000" />
+          </div>
+          <p style="margin-top:10px"><button class="btn btn-ghost onpanel-btn" id="s2-all-shares-btn" type="button" hidden>Use every share I hold</button></p>
+          <div class="confirm" id="s2confirm-box">
+            <div class="line" id="s2row-dep"><span>You deposit</span><b id="s2c-dep">—</b></div>
+            <div class="line" id="s2row-shares"><span>You receive</span><b id="s2c-shares">—</b></div>
+            <div class="line" id="s2row-burn"><span>Burns</span><b id="s2c-burn">—</b></div>
+            <div class="line" id="s2row-pays"><span>Pays out</span><b id="s2c-pays">—</b></div>
+            <div class="line" id="s2row-after"><span>Your savings become</span><b id="s2c-after">—</b></div>
+            <div class="line"><span>Network fee</span><b>shown by Adena at signing</b></div>
+          </div>
+          <p class="fine" id="s2-refuse-line" hidden></p>
+          <p style="margin-top:12px"><button class="btn btn-primary" id="s2-sign-btn" type="button">Sign in Adena</button></p>
+          <p class="fine">Adena will ask you to approve one transaction. If you reject it, nothing changes.</p>
+          <div id="s2-tx-msg"></div>
+        </div>
+      </div>
     </div>
   </section>
 
   </div>
 
   <script>
-    import { qrender, qeval, readSaverState, parseInt64Tuple, parseOracleDashboard, parseBankRender, ORACLE_RENDER_PATH, BANK_RENDER_PATH } from "../lib/onyx.js";
-    import { getChain } from "../lib/chains.js";
+    import { qrender, qeval, readSaverState, readCdpStateV2, readSystemStateV2, parseInt64Tuple, parseOracleDashboard, parseBankRender, parseBankV2Render, ORACLE_RENDER_PATH, BANK_RENDER_PATH, BANK_V2_RENDER_PATH, BANK_V2_PKG } from "../lib/onyx.js";
+    import { getChain, getBankVersion } from "../lib/chains.js";
     const chain = getChain();
+    // Step 9: both bank lanes ship in this page; chains.js bankVersion
+    // (mirrored into <html data-bank> pre-paint) decides which lane is wired
+    // and polled. The other lane's markup stays display:none.
+    const BANKV = getBankVersion();
     import { wireTxChecks } from "../lib/txcheck.js";
     wireTxChecks();
     import { sharesForDeposit, amountForWithdraw, sharesForAmount, MAX_AMOUNT_MICRO } from "../lib/shares.js";
+    import * as cdp from "../lib/cdpmath.js";
     import { connectWallet, sendCall } from "../lib/wallet.js";
 
     const $ = (id) => document.getElementById(id);
-    const fmt = (micro) => (micro / 1e6).toFixed(6);
-    const state = { wallet: window.waagWallet || null, bank: null, oracle: null, saver: null, act: null, sact: null, allShares: false };
+    const fmt = (micro) => (Number(micro) / 1e6).toFixed(6);
+    const state = { wallet: window.waagWallet || null, bank: null, oracle: null, saver: null, act: null, sact: null, allShares: false,
+      // v2 lane (Step 9): parsed render, system snapshot, per-user cdp read,
+      // and the two lane form selectors.
+      bankV2: null, sysV2: null, cdpV2: null, cact: null, s2act: null, s2allShares: false };
+    // Hooks the active lane sets; the shared wallet strip calls into them.
+    let renderActive = () => {};
+    let pollActive = () => {};
 
-    // ---- wallet strip ----
+    // ---- wallet strip (shared by both bank lanes) ----
     function paintWallet(w) {
       state.wallet = w || null;
       if (!w) return;
@@ -154,15 +273,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       $("w-gnot").textContent = fmt(w.gnotMicro) + " GNOT";
       $("w-chain").textContent = "chain " + (w.chainId || "—");
       $("w-connect").textContent = "Reconnect";
-      render();
+      renderActive();
+      pollActive(); // pull the per-user reads for the new address at once
     }
     window.addEventListener("waag:wallet", (e) => paintWallet(e.detail));
     $("w-connect").addEventListener("click", async () => {
       const r = await connectWallet();
       if (r && r.error) {
-        $("act-note").textContent = r.error;
+        const note = BANKV === "v2" ? $("c2-act-note") : $("act-note");
+        if (note) note.textContent = r.error;
       }
     });
+
+    // ---- bank v1 lane (Onyx today; the block is removed after the Step 10
+    // flip). Original M8.3/M8.4/M8.6 code, verbatim apart from this guard. ----
+    if (BANKV === "v1") {
 
     // ---- chain math: exact BigInt mirror of lendmath.gno (primary source,
     // gfeed/contracts/p/lendmath/v0/lendmath.gno), NOT float approximations:
@@ -565,8 +690,576 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         $("act-note").textContent = "Cannot read Onyx right now: " + String((e && e.message) || e);
       }
     }
+    renderActive = render;
+    pollActive = poll;
     poll();
     window.setInterval(poll, 12000);
+    } // ---- end bank v1 lane ----
+
+    // ---- bank v2 lane (Step 9): CDP borrower + fee-share saver ----
+    // All chain math runs through lib/cdpmath.js, the cross-checked BigInt
+    // mirror of p/cdpmath/v0/cdpmath.gno (app/qa/crosscheck_cdpmath_js.py).
+    // Where the chain would refuse, this lane refuses before signing with the
+    // contract's own reason: messages mirror the panics in borrowing.gno,
+    // saving.gno and liquidate.gno (primary sources, read 2026-12-14).
+    if (BANKV === "v2") {
+      // strip the mirror's "cdpmath: " prefix; the UI sentence names the action
+      function strip(e) {
+        return String((e && e.message) || e).replace(/^cdpmath: /, "");
+      }
+      function feedAnswering() {
+        return !!(state.oracle && state.oracle.getPriceStatus === "ANSWERING");
+      }
+      function bankPaused() {
+        if (state.sysV2 && state.sysV2.paused != null) return !!state.sysV2.paused;
+        return !!(state.bankV2 && state.bankV2.paused);
+      }
+      function priceMicro() {
+        return state.oracle && state.oracle.medianRaw != null ? state.oracle.medianRaw : null;
+      }
+      function myColl() { return state.cdpV2 && state.cdpV2.myCollateralUgnot != null ? state.cdpV2.myCollateralUgnot : 0; }
+      function myDebt() { return state.cdpV2 && state.cdpV2.myDebtMicro != null ? state.cdpV2.myDebtMicro : 0; }
+      // Health factor on the HF100 scale (cdpmath.gno HealthFactor100):
+      // 100 = the liquidation point (160 percent collateral), 125 = exactly
+      // the 200 percent minimum. null when there is no debt or no fresh price.
+      function hf100Of(coll, debt) {
+        const p = priceMicro();
+        if (p == null || debt <= 0 || coll < 0) return null;
+        try {
+          const hf = cdp.healthFactor100(BigInt(coll), BigInt(p), BigInt(debt));
+          return hf === cdp.NO_DEBT_HEALTH_FACTOR_100 ? null : Number(hf);
+        } catch (_) { return null; }
+      }
+      function ratioPctOf(coll, debt) {
+        const p = priceMicro();
+        if (p == null || debt <= 0) return null;
+        try {
+          const v = cdp.collateralValueMicroUSD(BigInt(coll), BigInt(p));
+          return Number((v * 10000n) / BigInt(debt)) / 100;
+        } catch (_) { return null; }
+      }
+      function amtFrom(id) {
+        const raw = $(id).value.trim();
+        if (!raw) return null;
+        const n = Number(raw);
+        if (!isFinite(n) || n <= 0) return null;
+        return Math.round(n * 1e6);
+      }
+      // The withdraw input is WUSD; the entry point takes shares. Floor the
+      // inverse of AmountForWithdraw so the payout never exceeds the ask; the
+      // dust note shows the difference.
+      function sharesForWusdV2(amtMicro, sys) {
+        if (amtMicro == null || !sys || !(sys.totalShares > 0) || !(sys.poolWusdMicro > 0)) return null;
+        return Number((BigInt(amtMicro) * BigInt(sys.totalShares)) / BigInt(sys.poolWusdMicro));
+      }
+
+      // ---- render position panel + button states ----
+      function renderV2() {
+        const connected = !!state.wallet;
+        const c = state.cdpV2;
+        const answering = feedAnswering();
+        const isPaused = bankPaused();
+
+        // status rail (BaseLayout): v2 sentences, same flip pattern as v1.
+        // COPY-PROPOSAL (Step 9, awaiting owner ratification): rail sentences;
+        // they name the refusals and what stays open (voice law).
+        const banner = $("freeze-banner");
+        if (banner && state.oracle) {
+          let text = null;
+          if (isPaused && !answering) text = "Bank paused and feed frozen. Mint, remove collateral, GNOT repayment and liquidate refuse. Repay with WUSD, add collateral and savings stay open.";
+          else if (isPaused) text = "Bank paused. Mint, remove collateral and liquidate refuse until the owner reopens. Repay with WUSD, add collateral and savings stay open.";
+          else if (!answering) text = "Feed frozen. Mint, remove collateral, GNOT repayment and liquidate refuse until two sources are fresh again. Repay with WUSD, add collateral and savings stay open.";
+          if (text) {
+            if (banner.hidden) { banner.hidden = false; banner.classList.remove("show"); void banner.offsetWidth; banner.classList.add("show"); }
+            const ft = $("freeze-text");
+            if (ft) ft.textContent = text;
+            const why = $("freeze-reason");
+            if (why) why.textContent = "";
+          } else { banner.hidden = true; banner.classList.remove("show"); }
+        }
+
+        $("w-wusd").textContent = connected && c ? fmt(c.myWusdMicro) + " WUSD" : "— WUSD";
+        $("c2-coll").textContent = connected ? fmt(myColl()) + " GNOT" : "Connect Adena to see your position.";
+        $("c2-debt").textContent = connected ? fmt(myDebt()) + " WUSD" : "—";
+        if (!connected) $("c2-ratio").textContent = "—";
+        else if (myDebt() <= 0) $("c2-ratio").textContent = "no debt";
+        else if (!answering) $("c2-ratio").textContent = "not computed while the feed is frozen";
+        else {
+          const r = ratioPctOf(myColl(), myDebt());
+          $("c2-ratio").textContent = r == null ? "—" : r.toFixed(2) + "%";
+        }
+        let maxMint = null;
+        if (connected && answering) {
+          const p = priceMicro();
+          if (p != null) {
+            try { maxMint = cdp.maxMintMicroWUSD(BigInt(myColl()), BigInt(p), BigInt(myDebt())); } catch (_) { maxMint = null; }
+          }
+        }
+        $("c2-max").textContent = !connected ? "—" : !answering ? "not computed while the feed is frozen" : maxMint == null ? "—" : fmt(maxMint) + " WUSD";
+
+        const hf = connected && answering ? hf100Of(myColl(), myDebt()) : null;
+        const bar = $("c2-hf-bar");
+        if (!connected) {
+          bar.style.width = "0%"; bar.className = "";
+          $("c2-hf-label").textContent = "Health factor —";
+        } else if (!answering) {
+          bar.style.width = "0%"; bar.className = "";
+          // reuses the ratified v1 frozen HF sentence word for word
+          $("c2-hf-label").textContent = "Health factor not computed while the feed is frozen. Collateral and debt stay visible as evidence.";
+        } else if (myDebt() <= 0) {
+          bar.style.width = "100%"; bar.className = "z-green";
+          // COPY-PROPOSAL (Step 9, awaiting owner ratification)
+          $("c2-hf-label").textContent = "Health factor: no debt. Green zone starts at 1.25, the 200 percent minimum.";
+        } else if (hf == null) {
+          bar.style.width = "0%"; bar.className = "";
+          $("c2-hf-label").textContent = "Health factor —";
+        } else {
+          const zone = hf < 100 ? "z-red" : hf < 125 ? "z-orange" : "z-green";
+          bar.style.width = Math.min(100, hf / 2.5).toFixed(1) + "%";
+          bar.className = zone;
+          // COPY-PROPOSAL (Step 9, awaiting owner ratification): zone tails
+          const tail = hf < 100 ? " · below 1.00: liquidatable, anyone may repay part of the debt and seize collateral with a 10 percent bonus"
+            : hf < 125 ? " · below the 200 percent minimum: add collateral or repay" : "";
+          $("c2-hf-label").textContent = "Health factor " + (hf / 100).toFixed(2) + tail;
+        }
+
+        const connectMsg = "Connect Adena to use this action.";
+        // COPY-PROPOSAL (Step 9, awaiting owner ratification): refusals mirror
+        // the contract panics and name what stays open.
+        const reasons = {
+          mint: !connected ? connectMsg : isPaused ? "Mint refused while the bank is paused. Repay with WUSD, add collateral and savings stay open." : !answering ? "Mint refused while the price feed is frozen. Repay with WUSD, add collateral and savings stay open." : null,
+          repaygnot: !connected ? connectMsg : myDebt() <= 0 ? "No debt to repay." : !answering ? "GNOT repayment refused while the price feed is frozen. Repay with WUSD stays open." : null,
+          repay: !connected ? connectMsg : myDebt() <= 0 ? "No debt to repay." : null,
+          add: !connected ? connectMsg : null,
+          remove: !connected ? connectMsg : isPaused ? "Remove collateral refused while the bank is paused. Repay with WUSD, add collateral and savings stay open." : myColl() <= 0 ? "No collateral to remove." : !answering ? "Collateral removal refused while the price feed is frozen. Repay with WUSD, add collateral and savings stay open." : null,
+        };
+        document.querySelectorAll(".cact").forEach((b) => {
+          const act = b.getAttribute("data-cact");
+          const why = reasons[act];
+          b.disabled = !!why;
+          b.title = why || "";
+          b.setAttribute("aria-pressed", state.cact === act ? "true" : "false");
+        });
+        // COPY-PROPOSAL (Step 9, awaiting owner ratification): helper lines
+        const helpers = {
+          mint: "Mint locks the GNOT you attach and books WUSD debt in one call. The one-time fee of 1 percent is added to the debt.",
+          repaygnot: "Repay with GNOT values the GNOT you attach at the live median. Anything above the full debt is refunded.",
+          repay: "Repay with WUSD burns your WUSD against the debt. It never takes more than you owe.",
+          add: "Add collateral sends GNOT with the call; the bank locks it as yours.",
+          remove: "Remove collateral returns GNOT only while the position stays at or above 200 percent.",
+        };
+        if (state.cact) {
+          const why = reasons[state.cact];
+          $("c2-act-note").textContent = why || helpers[state.cact];
+          if (why) $("c2-form-area").hidden = true;
+          else $("c2-form-area").hidden = false;
+          if (!$("c2-form-area").hidden) refreshC2Confirm();
+        } else {
+          // M8.6 rule: a disabled button's refusal must be visible in the
+          // note line, not hover-only.
+          const firstWhy = ["mint", "remove", "repaygnot", "add", "repay"].map((a) => reasons[a]).find(Boolean);
+          $("c2-act-note").textContent = firstWhy || helpers.add;
+        }
+        renderSaverV2();
+      }
+
+      // ---- saver lane v2: deposit and withdraw are price-free by contract
+      // (saving.gno) and open while paused or frozen. v2 has no faucet. ----
+      function renderSaverV2() {
+        const connected = !!state.wallet;
+        const c = state.cdpV2;
+        const sys = state.sysV2;
+        if (!connected) {
+          $("s2-mine").textContent = "—";
+          $("s2-bal").textContent = "—";
+          $("s2-price").textContent = "—";
+          $("s2-note").textContent = "Connect Adena to see your savings.";
+        } else if (!c || !sys) {
+          $("s2-mine").textContent = "—";
+          $("s2-bal").textContent = "—";
+          $("s2-price").textContent = "—";
+          // COPY-PROPOSAL (Step 9, awaiting owner ratification); the failure
+          // sentence is written by pollV2 instead when a read failed.
+          if (!state.s2ReadFailed) $("s2-note").textContent = "Reading your savings from the chain.";
+        } else {
+          $("s2-mine").textContent = c.myShares + " shares ≈ " + fmt(c.mySavingsMicro) + " WUSD";
+          $("s2-bal").textContent = fmt(c.myWusdMicro) + " WUSD";
+          $("s2-price").textContent = sys.totalShares > 0 ? (sys.poolWusdMicro / sys.totalShares).toFixed(6) + " WUSD per share" : "—";
+          // COPY-PROPOSAL (Step 9, awaiting owner ratification)
+          $("s2-note").textContent = "Share price = pool WUSD / shares outstanding. Minting fees raise it; it never falls.";
+        }
+        const reasons = {
+          deposit: !connected ? "Connect Adena to use this action." : null,
+          // COPY-PROPOSAL (Step 9, awaiting owner ratification)
+          withdraw: !connected ? "Connect Adena to use this action." : (!c || c.myShares <= 0 ? "No savings yet. Deposit WUSD; the borrower lane mints it against GNOT collateral." : null),
+        };
+        document.querySelectorAll(".s2act").forEach((b) => {
+          const act = b.getAttribute("data-s2act");
+          const why = reasons[act];
+          b.disabled = !!why;
+          b.title = why || "";
+          b.setAttribute("aria-pressed", state.s2act === act ? "true" : "false");
+        });
+        if (state.s2act) {
+          const why = reasons[state.s2act];
+          // deposit helper reuses the ratified v1 sentence; withdraw names
+          // the pause rule (COPY-PROPOSAL, Step 9).
+          $("s2act-note").textContent = why || {
+            deposit: "Deposit moves WUSD from your balance into the pool and mints shares at the current price.",
+            withdraw: "Withdraw burns shares and pays their WUSD value. Open even while the bank is paused.",
+          }[state.s2act];
+          if (why) $("s2form-area").hidden = true;
+          else $("s2form-area").hidden = false;
+          $("s2-all-shares-btn").hidden = state.s2act !== "withdraw" || !connected || !c || c.myShares <= 0;
+          // COPY-PROPOSAL (Step 9, awaiting owner ratification): field label
+          $("s2-amt-label").textContent = state.s2act === "withdraw" ? "Amount to receive (WUSD)" : "Amount (WUSD)";
+          if (!$("s2form-area").hidden) refreshS2Confirm();
+        } else {
+          const firstWhy = ["withdraw", "deposit"].map((a) => reasons[a]).find(Boolean);
+          if (firstWhy) $("s2act-note").textContent = firstWhy;
+        }
+      }
+
+      // ---- borrower form + pre-sign confirmation ----
+      function refreshC2Confirm() {
+        const act = state.cact;
+        const sys = state.sysV2;
+        if (!act || !sys) return;
+        const p = priceMicro();
+        const answering = feedAnswering();
+        const coll = myColl(), debt = myDebt();
+        const gnotIn = act === "mint" || act === "add" || act === "remove" || act === "repaygnot";
+        const wusdIn = act === "mint" || act === "repay";
+        $("c2-field-gnot").hidden = !gnotIn;
+        $("c2-field-amt").hidden = !wusdIn;
+        // COPY-PROPOSAL (Step 9, awaiting owner ratification): field labels
+        $("c2-gnot-label").textContent = act === "mint" ? "GNOT to lock with this mint (optional)" : "Amount (GNOT)";
+        $("c2-amt-label").textContent = act === "mint" ? "WUSD to mint" : "Amount (WUSD)";
+        $("c2-full-wrap").hidden = act !== "repaygnot";
+        const gAmt = gnotIn ? amtFrom("c2-gnot") : null;
+        const wAmt = wusdIn ? amtFrom("c2-amt") : null;
+        $("c2row-send").hidden = !(act === "mint" || act === "repaygnot" || act === "add");
+        $("c2row-get").hidden = act !== "mint";
+        $("c2row-fee").hidden = act !== "mint";
+        $("c2row-refund").hidden = true;
+        $("c2row-debt").hidden = !(act === "mint" || act === "repay" || act === "repaygnot");
+        $("c2row-coll").hidden = !(act === "mint" || act === "add" || act === "remove");
+
+        let coll2 = coll, debt2 = debt, refuse = null;
+        if (act === "mint") {
+          const g = gAmt == null ? 0 : gAmt;
+          $("c2-send").textContent = fmt(g) + " GNOT";
+          $("c2-get").textContent = wAmt == null ? "—" : fmt(wAmt) + " WUSD";
+          coll2 = coll + g;
+          $("c2-coll2").textContent = fmt(coll2) + " GNOT";
+          let fee = null;
+          if (wAmt == null) refuse = "Enter the WUSD amount to mint.";
+          else {
+            try { fee = Number(cdp.mintingFeeMicroWUSD(BigInt(wAmt))); }
+            catch (e) { refuse = "Mint refused: " + strip(e) + "."; }
+          }
+          // COPY-PROPOSAL (Step 9, awaiting owner ratification): fee row value
+          $("c2-fee").textContent = fee == null ? "—" : fmt(fee) + " WUSD (1 percent, one time)";
+          if (fee != null) {
+            debt2 = debt + wAmt + fee;
+            $("c2-debt2").textContent = fmt(debt2) + " WUSD";
+            // refusal order mirrors Mint in borrowing.gno: attached coins,
+            // per-position cap, system ceiling, then the 200 percent limit.
+            if (state.wallet && g > 0 && g > state.wallet.gnotMicro) refuse = "Mint refused: your wallet holds " + fmt(state.wallet.gnotMicro) + " GNOT.";
+            else if (debt2 > Number(cdp.PER_USER_DEBT_CAP_MICRO)) refuse = "Mint refused: per-position cap. Your total debt would be " + fmt(debt2) + " WUSD; the cap is 1000.000000 WUSD.";
+            else if (sys.totalDebtMicro + wAmt + fee > Number(cdp.DEBT_CEILING_MICRO)) refuse = "Mint refused: system debt ceiling reached (5000.000000 WUSD).";
+            else if (p != null && answering) {
+              try {
+                const mm = cdp.maxMintMicroWUSD(BigInt(coll2), BigInt(p), BigInt(debt));
+                if (BigInt(wAmt) > mm) refuse = "Mint refused: the position would fall below 200 percent. With " + fmt(coll2) + " GNOT locked you may mint up to " + fmt(mm) + " WUSD here.";
+              } catch (e) { refuse = "Mint refused: " + strip(e) + "."; }
+            }
+          }
+        } else if (act === "repay") {
+          if (wAmt == null) refuse = "Enter an amount above zero.";
+          const taken = Math.min(debt, wAmt || 0);
+          debt2 = debt - taken;
+          // the parenthetical reuses the ratified v1 sentence
+          $("c2-debt2").textContent = fmt(debt2) + " WUSD" + (wAmt != null && wAmt > debt ? " (repay never takes more than you owe)" : "");
+          if (wAmt != null && state.cdpV2 && wAmt > state.cdpV2.myWusdMicro) refuse = "Repay refused: you hold " + fmt(state.cdpV2.myWusdMicro) + " WUSD. Mint more, or repay with GNOT.";
+        } else if (act === "repaygnot") {
+          if (gAmt == null) refuse = "Enter an amount above zero.";
+          $("c2-send").textContent = gAmt == null ? "—" : fmt(gAmt) + " GNOT";
+          if (gAmt != null && state.wallet && gAmt > state.wallet.gnotMicro) refuse = "GNOT repayment refused: your wallet holds " + fmt(state.wallet.gnotMicro) + " GNOT.";
+          if (gAmt != null && p != null && answering && !refuse) {
+            try {
+              const value = cdp.collateralValueMicroUSD(BigInt(gAmt), BigInt(p));
+              const repaid = value > BigInt(debt) ? BigInt(debt) : value;
+              if (repaid <= 0n) refuse = "GNOT repayment refused: the attached GNOT is worth less than 1 micro-WUSD.";
+              else if (Number(repaid) > sys.reserveWusdMicro) refuse = "GNOT repayment refused: the reserve holds " + fmt(sys.reserveWusdMicro) + " WUSD, this repayment needs " + fmt(repaid) + " WUSD. Repay with WUSD instead.";
+              else {
+                debt2 = debt - Number(repaid);
+                $("c2-debt2").textContent = fmt(debt2) + " WUSD";
+                if (value >= BigInt(debt)) {
+                  const need = cdp.gnotForWusdCeil(BigInt(debt), BigInt(p));
+                  if (need < BigInt(gAmt)) {
+                    $("c2row-refund").hidden = false;
+                    $("c2-refund").textContent = fmt(BigInt(gAmt) - need) + " GNOT";
+                  }
+                }
+              }
+            } catch (e) { refuse = "GNOT repayment refused: " + strip(e) + "."; }
+          } else if (gAmt != null && !refuse) {
+            $("c2-debt2").textContent = "not computed while the feed is frozen";
+          }
+        } else if (act === "add") {
+          if (gAmt == null) refuse = "Enter an amount above zero.";
+          $("c2-send").textContent = gAmt == null ? "—" : fmt(gAmt) + " GNOT";
+          coll2 = coll + (gAmt || 0);
+          $("c2-coll2").textContent = fmt(coll2) + " GNOT";
+          if (gAmt != null) {
+            if (state.wallet && gAmt > state.wallet.gnotMicro) refuse = "Add collateral refused: your wallet holds " + fmt(state.wallet.gnotMicro) + " GNOT.";
+            else { try { cdp.mustValidCollateral(BigInt(coll2)); } catch (e) { refuse = "Add collateral refused: " + strip(e) + "."; } }
+          }
+        } else {
+          // remove
+          if (gAmt == null) refuse = "Enter an amount above zero.";
+          coll2 = coll - (gAmt || 0);
+          // reuses the ratified v1 over-removal sentence shape
+          if (gAmt != null && coll2 < 0) refuse = "Remove collateral refused: you only have " + fmt(coll) + " GNOT locked.";
+          $("c2-coll2").textContent = fmt(Math.max(0, coll2)) + " GNOT";
+          if (gAmt != null && !refuse) {
+            try { cdp.mustValidCollateral(BigInt(Math.max(0, coll2))); } catch (e) { refuse = "Remove collateral refused: " + strip(e) + "."; }
+            if (!refuse && debt > 0 && p != null && answering) {
+              try {
+                const rem = cdp.collateralValueMicroUSD(BigInt(Math.max(0, coll2)), BigInt(p));
+                if (BigInt(debt) > rem / 2n) refuse = "Removal refused: the position would fall below 200 percent. Repay first, or remove less.";
+              } catch (e) { refuse = "Remove collateral refused: " + strip(e) + "."; }
+            }
+          }
+        }
+        if (!answering || p == null) $("c2-hf2").textContent = "not computed while the feed is frozen";
+        else if (debt2 <= 0) $("c2-hf2").textContent = "no debt";
+        else {
+          const hf2 = hf100Of(coll2, debt2);
+          $("c2-hf2").textContent = hf2 == null ? "—" : (hf2 / 100).toFixed(2);
+        }
+        const rl = $("c2-refuse-line");
+        rl.hidden = !refuse;
+        rl.textContent = refuse || "";
+        $("c2-sign-btn").disabled = !!refuse || !state.wallet;
+      }
+      document.querySelectorAll(".cact").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.cact = b.getAttribute("data-cact");
+          $("c2-gnot").value = "";
+          $("c2-amt").value = "";
+          $("c2-tx-msg").innerHTML = "";
+          renderV2();
+          (state.cact === "repay" ? $("c2-amt") : $("c2-gnot")).focus();
+        });
+      });
+      $("c2-gnot").addEventListener("input", refreshC2Confirm);
+      $("c2-amt").addEventListener("input", refreshC2Confirm);
+      $("c2-full-btn").addEventListener("click", () => {
+        const p = priceMicro();
+        const debt = myDebt();
+        if (p == null || debt <= 0) return;
+        try { $("c2-gnot").value = fmt(cdp.gnotForWusdCeil(BigInt(debt), BigInt(p))); } catch (_) {}
+        refreshC2Confirm();
+      });
+
+      // ---- borrower sign + send (Adena DoContract against bank/v2) ----
+      const cLabel = { mint: "Mint", repay: "Repay", repaygnot: "GNOT repayment", add: "Add collateral", remove: "Remove collateral" };
+      $("c2-sign-btn").addEventListener("click", async () => {
+        const w = state.wallet;
+        if (!w || !state.cact) return;
+        const act = state.cact;
+        const gAmt = amtFrom("c2-gnot");
+        const wAmt = amtFrom("c2-amt");
+        if ((act === "mint" || act === "repay") && wAmt == null) return;
+        if ((act === "add" || act === "remove" || act === "repaygnot") && gAmt == null) return;
+        const g = gAmt == null ? 0 : gAmt;
+        const send = g > 0 ? g + "ugnot" : "";
+        let func, args;
+        if (act === "mint") { func = "Mint"; args = [String(wAmt)]; }
+        else if (act === "repay") { func = "Repay"; args = [String(wAmt)]; }
+        else if (act === "repaygnot") { func = "RepayWithGNOT"; args = []; }
+        else if (act === "add") { func = "AddCollateral"; args = []; }
+        else { func = "RemoveCollateral"; args = [String(gAmt)]; }
+        const btn = $("c2-sign-btn");
+        btn.disabled = true;
+        const old = btn.textContent;
+        btn.textContent = "Adena is asking…";
+        const res = await sendCall(w.address, func, args, send, BANK_V2_PKG);
+        btn.textContent = old;
+        const box = $("c2-tx-msg");
+        if (res && res.code === 0 && res.status === "success" && res.data) {
+          const h = String(res.data.hash || "");
+          const tx = '<code class="txhash">' + h + '</code><button type="button" class="txcheck" data-hash="' + h + '">Check on chain</button><span class="txcheck-out" aria-live="polite"></span>';
+          // COPY-PROPOSAL (Step 9, awaiting owner ratification): confirmations
+          // with six decimals per the voice law.
+          let text = "";
+          if (act === "mint") text = "Minted " + fmt(wAmt) + " WUSD at block " + res.data.height + (g > 0 ? " against " + fmt(g) + " GNOT of new collateral" : " against your locked collateral") + ". Transaction " + tx + " Your debt carries the amount plus the one-time fee of 1 percent.";
+          else if (act === "repay") text = "Repaid up to " + fmt(Math.min(myDebt(), wAmt)) + " WUSD at block " + res.data.height + ". Transaction " + tx + ".";
+          else if (act === "repaygnot") text = "GNOT repayment signed at block " + res.data.height + ". Transaction " + tx + " The chain valued " + fmt(g) + " GNOT at the live median, capped the repayment at your debt and refunded any excess.";
+          else if (act === "add") text = "Locked " + fmt(gAmt) + " GNOT as collateral at block " + res.data.height + ". Transaction " + tx + ".";
+          else text = "Removed " + fmt(gAmt) + " GNOT from collateral at block " + res.data.height + ". Transaction " + tx + ".";
+          box.innerHTML = '<p class="msg ok">' + text + "</p>";
+          // DoContract returns at broadcast; the block lands seconds later.
+          setTimeout(pollV2, 7000);
+        } else {
+          const why = res && res.message ? res.message : "unknown reason";
+          box.innerHTML = '<p class="msg bad">' + cLabel[act] + " refused: " + why + " Nothing changed.</p>";
+        }
+        renderV2();
+      });
+
+      // ---- saver forms + pre-sign confirmation ----
+      function refreshS2Confirm() {
+        const act = state.s2act;
+        const c = state.cdpV2, sys = state.sysV2;
+        if (!act || !c || !sys) return;
+        const amt = state.s2allShares && act === "withdraw"
+          ? Number(cdp.amountForWithdraw(BigInt(c.myShares), BigInt(sys.poolWusdMicro), BigInt(sys.totalShares)))
+          : amtFrom("s2-amt");
+        $("s2-amt").disabled = state.s2allShares;
+        // button sentences reuse the ratified v1 all-shares strings
+        $("s2-all-shares-btn").textContent = state.s2allShares ? "Using every share you hold (" + c.myShares + " shares)" : "Use every share I hold";
+        $("s2row-dep").hidden = act !== "deposit";
+        $("s2row-shares").hidden = act !== "deposit";
+        $("s2row-burn").hidden = act !== "withdraw";
+        $("s2row-pays").hidden = act !== "withdraw";
+        let refuse = null;
+        if (amt == null) refuse = "Enter an amount above zero.";
+        if (act === "deposit") {
+          $("s2c-dep").textContent = amt == null ? "—" : fmt(amt) + " WUSD";
+          let shares = null;
+          if (amt != null) {
+            try { shares = cdp.sharesForDeposit(BigInt(amt), BigInt(sys.poolWusdMicro), BigInt(sys.totalShares)); }
+            catch (e) { refuse = "Deposit refused: " + strip(e) + "."; }
+          }
+          $("s2c-shares").textContent = shares == null ? "—" : shares + " shares";
+          $("s2c-after").textContent = shares == null ? "—" : (c.myShares + Number(shares)) + " shares ≈ " + fmt(c.mySavingsMicro + amt) + " WUSD";
+          // COPY-PROPOSAL (Step 9, awaiting owner ratification): the v2 twin
+          // of the ratified v1 balance refusal; it names where WUSD comes
+          // from now that there is no faucet.
+          if (amt != null && amt > c.myWusdMicro) refuse = "Deposit refused: you hold " + fmt(c.myWusdMicro) + " WUSD. The borrower lane mints WUSD against GNOT collateral.";
+        } else {
+          const shares = state.s2allShares ? c.myShares : sharesForWusdV2(amt, sys);
+          // over-withdrawal: the ask redeems more shares than the saver holds;
+          // no hypothetical numbers, the refusal line carries the reason.
+          const over = shares != null && shares > c.myShares;
+          let pays = null;
+          if (shares != null && shares > 0 && !over) {
+            try { pays = cdp.amountForWithdraw(BigInt(shares), BigInt(sys.poolWusdMicro), BigInt(sys.totalShares)); }
+            catch (e) { refuse = "Withdraw refused: " + strip(e) + "."; }
+          }
+          $("s2c-burn").textContent = shares == null || over ? "—" : shares + " shares";
+          // the dust parenthetical reuses the ratified v1 sentence
+          $("s2c-pays").textContent = pays == null ? "—" : fmt(pays) + " WUSD" + (amt != null && !state.s2allShares && pays != null && pays < BigInt(amt) ? " (rounding dust stays in the pool)" : "");
+          $("s2c-after").textContent = shares == null || over ? "—" : (c.myShares - shares) + " shares ≈ " + fmt(Math.max(0, c.mySavingsMicro - Number(pays == null ? 0n : pays))) + " WUSD";
+          // refusal shapes reuse the ratified v1 sentences
+          if (over) refuse = "Withdraw refused: you hold " + c.myShares + " shares.";
+          else if (amt != null && shares != null && shares <= 0) refuse = "Withdraw refused: that amount redeems no shares at the current share price.";
+          else if (pays != null && pays === 0n) refuse = "Withdraw refused: those shares redeem for nothing. Dust stays in the pool for the remaining savers.";
+        }
+        const rl = $("s2-refuse-line");
+        rl.hidden = !refuse;
+        rl.textContent = refuse || "";
+        if (refuse) $("s2c-after").textContent = "—"; // never show a refused outcome
+        $("s2-sign-btn").disabled = !!refuse || !state.wallet;
+      }
+      document.querySelectorAll(".s2act").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.s2act = b.getAttribute("data-s2act");
+          state.s2allShares = false;
+          $("s2-amt").value = "";
+          $("s2-tx-msg").innerHTML = "";
+          renderV2();
+          $("s2-amt").focus();
+        });
+      });
+      $("s2-amt").addEventListener("input", () => { state.s2allShares = false; refreshS2Confirm(); });
+      $("s2-all-shares-btn").addEventListener("click", () => {
+        const c = state.cdpV2, sys = state.sysV2;
+        state.s2allShares = !state.s2allShares;
+        if (state.s2allShares && c && sys) {
+          try { $("s2-amt").value = fmt(cdp.amountForWithdraw(BigInt(c.myShares), BigInt(sys.poolWusdMicro), BigInt(sys.totalShares))); } catch (_) {}
+        } else $("s2-amt").value = "";
+        refreshS2Confirm();
+      });
+      $("s2-sign-btn").addEventListener("click", async () => {
+        const w = state.wallet, c = state.cdpV2, sys = state.sysV2;
+        if (!w || !state.s2act || !c || !sys) return;
+        const act = state.s2act;
+        let func, args, amt = null, shares = null;
+        if (act === "deposit") {
+          amt = amtFrom("s2-amt");
+          if (amt == null) return;
+          func = "DepositWUSD"; args = [String(amt)];
+        } else {
+          shares = state.s2allShares ? c.myShares : sharesForWusdV2(amtFrom("s2-amt"), sys);
+          if (shares == null || shares <= 0) return;
+          func = "WithdrawWUSD"; args = [String(shares)];
+        }
+        const btn = $("s2-sign-btn");
+        btn.disabled = true;
+        const old = btn.textContent;
+        btn.textContent = "Adena is asking…";
+        const res = await sendCall(w.address, func, args, "", BANK_V2_PKG);
+        btn.textContent = old;
+        const box = $("s2-tx-msg");
+        if (res && res.code === 0 && res.status === "success" && res.data) {
+          const h = String(res.data.hash || "");
+          const tx = '<code class="txhash">' + h + '</code><button type="button" class="txcheck" data-hash="' + h + '">Check on chain</button><span class="txcheck-out" aria-live="polite"></span>';
+          // confirmations reuse the ratified v1 deposit/withdraw sentences
+          const text = act === "deposit"
+            ? "Deposited " + fmt(amt) + " WUSD at block " + res.data.height + ". Transaction " + tx + " Your shares rise with the pool."
+            : "Withdrawal signed at block " + res.data.height + ". Transaction " + tx + " The chain burned your shares and paid the dollars.";
+          box.innerHTML = '<p class="msg ok">' + text + "</p>";
+          setTimeout(pollV2, 7000);
+        } else {
+          const why = res && res.message ? res.message : "unknown reason";
+          box.innerHTML = '<p class="msg bad">' + (act === "deposit" ? "Deposit" : "Withdraw") + " refused: " + why + " Nothing changed.</p>";
+        }
+        renderV2();
+      });
+
+      // ---- live reads (v2) ----
+      async function pollV2() {
+        if (!chain.bankLive) {
+          const foot = document.getElementById("foot-status");
+          if (foot) foot.textContent = "Mainnet · bank v2 not live";
+          return;
+        }
+        try {
+          const [oText, bText] = await Promise.all([qrender(ORACLE_RENDER_PATH), qrender(BANK_V2_RENDER_PATH)]);
+          state.oracle = parseOracleDashboard(oText);
+          state.bankV2 = parseBankV2Render(bText);
+          if (state.wallet) {
+            try {
+              state.cdpV2 = await readCdpStateV2(state.wallet.address);
+              state.sysV2 = state.cdpV2;
+              state.s2ReadFailed = false;
+            } catch (e) {
+              state.cdpV2 = null;
+              state.s2ReadFailed = true;
+              $("s2-note").textContent = "Savings read failed: " + String((e && e.message) || e);
+              try { state.sysV2 = await readSystemStateV2(); } catch (_) { state.sysV2 = null; }
+            }
+          } else {
+            state.cdpV2 = null;
+            state.sysV2 = await readSystemStateV2();
+          }
+          renderV2();
+          // Footer status (M8.8 pattern): page-owned, per poll.
+          const foot = document.getElementById("foot-status");
+          if (foot) foot.textContent = chain.short + " · oracle height " + (state.oracle ? state.oracle.chainHeight : "—") + " · bank v2 height " + (state.bankV2 ? state.bankV2.chainHeight : "—") + " · checked " + new Date().toLocaleTimeString();
+        } catch (e) {
+          $("c2-act-note").textContent = "Cannot read " + chain.short + " right now: " + String((e && e.message) || e);
+        }
+      }
+      renderActive = renderV2;
+      pollActive = pollV2;
+      pollV2();
+      window.setInterval(pollV2, 12000);
+    } // ---- end bank v2 lane ----
 
     // reveals
     const io = new IntersectionObserver((es) => {
