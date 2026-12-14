@@ -39,13 +39,21 @@ One command does the browser login, project + service creation, upload and deplo
 Approve the browser sign-in when it appears. `-y` skips the surrounding prompts,
 `--new` creates the project + service from this directory, and the upload
 includes `bin/` (it is not gitignored). The image builds from `Dockerfile`.
-For the Onyx pilot set CHAIN=onyx in Step 5; add a mainnet service later with
-`railway add` in the same project. Then in the dashboard open the service
-Settings and confirm the Cron Schedule is `*/5 * * * *` in case it was not picked
-up from railway.json. The image build does not need the secrets; only the
-container run does, so set the variables in Step 5 before the first cron fire.
+The image build does not need the secrets; only the container run does, so set
+the variables in Step 5 before the first cron fire.
 
-## Step 5. Set the secrets (dashboard, service Variables)
+Cron, restart policy and start command live in `.railway/railway.ts`
+(Infrastructure as Code), NOT in railway.json: new Railway services ignore
+Config as Code entirely, which is why railway.json was deleted. After any
+change to the IaC file:
+    railway config plan     (read-only preview; must show 0 to destroy)
+    railway config apply --yes
+Variables are `managed: false` in the IaC file, so plan/apply never read or
+write them; they are set once with `railway variable set` (Step 5). The
+`railway` npm package in this directory is the CLI's own SDK, needed locally to
+evaluate the IaC file; it is not part of the feeder image.
+
+## Step 5. Set the secrets (CLI, masked; or dashboard Variables tab)
     GNOKEY_PASSWORD           any value. It only encrypts the ephemeral on-disk
                               copy inside the container, and both the import and
                               the signing read this same value, so it does not
@@ -53,26 +61,40 @@ container run does, so set the variables in Step 5 before the first cron fire.
     FEEDER_KUCOIN_MNEMONIC    the feeder-kucoin bip39 phrase
     FEEDER_KRAKEN_MNEMONIC    the feeder-kraken bip39 phrase
     FEEDER_COINGECKO_MNEMONIC the feeder-coingecko bip39 phrase
-    CHAIN                     mainnet   (or onyx)
+    CHAIN                     onyx      (mainnet for the mainnet service)
     MODE                      once      (leave as once for cron)
 Optional: FEED_INTERVAL (loop mode only), GAS_WANTED (default 9000000),
 ORACLE_PKG (default the waag oracle/v1).
+The mnemonics were set from PowerShell via stdin redirection so the phrases
+never entered argv or shell history:
+    cmd /c 'railway variable set FEEDER_KUCOIN_MNEMONIC --stdin --skip-deploys < file.txt'
+Use `--skip-deploys` while setting a batch, then redeploy once. WARNING:
+`railway variable list` prints raw values, never masked. Do not run it in a
+shared screen or agent transcript; the Variables tab in the dashboard masks
+them. Variables only reach containers on a NEW deployment, so after setting
+them run `railway redeploy -y` (or let a config apply create one).
 
 ## Step 6. Trigger the first run and verify
 - Fire one run immediately instead of waiting for the clock:
-    railway cron run
-  (or `railway redeploy`).
+    railway cron run --yes
 - Watch it:
     railway logs        (build, deploy and run logs)
-    railway cron list   (recent cron runs and their status)
+    railway cron list   (schedule, recent cron runs and their status)
+    railway status      (Cron jobs section shows the schedule and next run)
 - The run log should show `entrypoint: keys imported; starting feeder`, then one
   `cycle 1 (HEALTHY ...)` line with three ok prices, then the process exits.
 - Confirm the chain oracle stays ANSWERING by running this a few times over
   about 20 minutes. The median age should stay under 300 blocks:
     bash build-scripts/bank_v2_step11_postfresh.sh
-- CLI confirmed installed: `railway 5.79.0`. Non-secret variables (CHAIN, MODE)
-  can also be set from PowerShell with `railway variable set CHAIN=mainnet`, but
-  set the three mnemonics in the dashboard so they never enter shell history.
+- CLI confirmed installed: `railway 5.79.0`.
+
+## Current deployment (Onyx pilot, Dec 14 2026)
+- Project weighhouse-feeder `6d962608-0f9d-4df9-a386-3116965b4c30`, service
+  `9893b6e9-137d-4bdb-8f48-026cb09beb25`, environment production, region iad.
+- Cron `*/5 * * * *`, restartPolicy NEVER, startCommand /entrypoint.sh, builder
+  DOCKERFILE, all set through `.railway/railway.ts` + `railway config apply`.
+- Six variables set: CHAIN=onyx, MODE=once, GNOKEY_PASSWORD (random), and the
+  three FEEDER_*_MNEMONIC secrets.
 
 ## Cost and funding (important)
 - Each mainnet SubmitPrice pays the full gas cap, 11250 ugnot. One 3-source cycle
@@ -91,8 +113,11 @@ ORACLE_PKG (default the waag oracle/v1).
 - You can pause spend at any time by disabling the service in the Railway
   dashboard, then re-enable it before a demo or judging.
 
-## Adding Onyx later
-Create a second service in the same project from the same image, set CHAIN=onyx
-and the same three mnemonics, and give it the same cron. The feeder addresses are
-the same on both chains; only the per-chain GNOT balances differ, so make sure the
-onyx feeder keys hold enough testnet GNOT for gas.
+## Adding mainnet later
+The Onyx service went first (pilot). The mainnet service is added only once
+bank/v2 is active on gnoland-1 AND the owner has funded the three feeder
+addresses with real GNOT (see the cost math above). Then: create a second
+service in the same project (declare it in `.railway/railway.ts` or use
+`railway add`), same image, CHAIN=mainnet, MODE=once, the same three mnemonics
+and GNOKEY_PASSWORD, and the same cron. The feeder addresses are the same on
+both chains; only the per-chain GNOT balances differ.
