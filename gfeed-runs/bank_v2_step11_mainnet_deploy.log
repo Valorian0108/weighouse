@@ -1,0 +1,53 @@
+=== bank v2 step 11 MAINNET deploy (deploy): 2026-12-14 17:13:42 +0100 ===
+rpc=https://rpc.gno.land:443 chainid=gnoland-1 signer=alice
+!! DEPLOY MODE: this broadcasts to gnoland-1 and spends REAL GNOT !!
+alice before: data: "39156976ugnot"
+
+-- [1/2] simulate: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0
+   sim: GAS WANTED: 90000000
+   sim: GAS USED:   37240654
+-- gas-wanted 43012955, mainnet gas-fee cap 53766ugnot
+-- [2/2] DEPLOY (BROADCAST): gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0
+   tx: OK!
+   tx: HEIGHT:     2283349
+   tx: TX HASH:    DQxBjmN9tT1FPWC1C2wuWaR06y+YxP7iVl9yea5n2NU=
+
+-- [1/2] simulate: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2
+   sim: GAS WANTED: 400000000
+   sim: GAS USED:   131082444
+-- gas-wanted 151400223, mainnet gas-fee cap 189250ugnot
+-- [2/2] DEPLOY (BROADCAST): gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2
+   tx: OK!
+   tx: HEIGHT:     2283353
+   tx: TX HASH:    T7KK9gUXS+EUVCPX9W7syD6cgBREyYEjRlhzwQttVjA=
+
+=== verify: cdpmath answers, bank v2 renders and is OPEN ===
+cdpmath MintingFeeMicroWUSD(1000000) = Data: vm.InvalidPkgPathError{abciError:vm.abciError{}} (expect (10000 int64))
+FAIL: cdpmath fee wrong
+cdpmath HealthFactor100(2 GNOT, 45000, 45000) = Data: vm.InvalidPkgPathError{abciError:vm.abciError{}} (expect (125 int64))
+FAIL: cdpmath hf wrong
+Data: vm.InvalidPkgPathError{abciError:vm.abciError{}}
+Msg Traces:
+    0  /gnoroot/gno.land/pkg/sdk/vm/errors.go:89 - package not found: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:93
+    1  /gnoroot/gno.land/pkg/sdk/vm/errors.go:89
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:2012
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1977
+    4  /gnoroot/gno.land/pkg/sdk/vm/handler.go:212
+    5  /gnoroot/gno.land/pkg/sdk/vm/handler.go:150
+    6  /gnoroot/tm2/pkg/sdk/baseapp.go:641
+    7  /gnoroot/tm2/pkg/sdk/baseapp.go:473
+    8  /gnoroot/tm2/pkg/bft/abci/client/local_client.go:193
+    9  /gnoroot/tm2/pkg/bft/appconn/app_conn.go:144
+   10  /gnoroot/tm2/pkg/bft/rpc/core/abci.go:31
+... 17 more lines elided
+FAIL: bank v2 not OPEN
+FAIL: bank v2 debt not zero
+Paused() = Data: vm.InvalidPkgPathError{abciError:vm.abciError{}} (expect (false bool))
+Admin() = Data: vm.InvalidPkgPathError{abciError:vm.abciError{}}
+FAIL: bank born paused
+FAIL: admin is not the deployer
+alice after: data: "38913960ugnot"
+6 verification checks failed
+STEP11_DEPLOY_DONE

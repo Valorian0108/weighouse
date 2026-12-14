@@ -1,0 +1,5 @@
+=== feeder sim on Onyx: 2026-12-14 16:38:05 +0100 ===
+feeder: 2026/12/14 16:38:08 start: interval=1m0s mode=SIMULATE-ONLY (dry run) remote=https://rpc.onyx.testnets.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/12/14 16:38:18 cycle 1 (HEALTHY, 9.838s): kucoin $0.043800 ok | kraken $0.043470 ok | coingecko $0.043324 ok
+FEEDER_sim_DONE
+=== feeder loop on Onyx: 2026-12-14 16:39:03 +0100 ===

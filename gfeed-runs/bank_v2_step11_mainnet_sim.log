@@ -1,0 +1,18 @@
+=== bank v2 step 11 MAINNET deploy (simulate): 2026-12-14 16:52:28 +0100 ===
+rpc=https://rpc.gno.land:443 chainid=gnoland-1 signer=alice
+alice before: data: "39156976ugnot"
+
+-- [1/2] simulate: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0
+   sim: GAS WANTED: 90000000
+   sim: GAS USED:   37240654
+-- gas-wanted 43012955, mainnet gas-fee cap 53766ugnot
+-- dry-run only, not broadcast
+
+-- [1/2] simulate: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2
+   sim: GAS WANTED: 400000000
+   sim: GAS USED:   131082444
+-- gas-wanted 151400223, mainnet gas-fee cap 189250ugnot
+-- dry-run only, not broadcast
+
+OK! step 11 simulate pass complete: no broadcast, no GNOT spent. Review STORAGE FEE + TOTAL TX COST above.
+STEP11_SIMULATE_DONE
