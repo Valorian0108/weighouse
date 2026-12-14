@@ -32,14 +32,18 @@ Open the backup and copy ONLY the feeder lines. Do not copy alice.
     grep -iE -A1 'feeder-(kucoin|kraken|coingecko)' /home/user_realz/gno_keys_MNEMONICS_backup.txt
 Keep them private. You will paste each one into a Railway secret.
 
-## Step 4. Create the project and service (PowerShell, from the railway dir)
+## Step 4. Create the project, service and deploy (PowerShell)
+One command does the browser login, project + service creation, upload and deploy:
     cd "C:\Users\USER\weighhouse-mainnet\railway"
-    railway init
-    railway up
-`railway init` names the project (for example weighhouse-feeder). `railway up`
-uploads this directory and builds the image. Then in the Railway dashboard open
-the service Settings and confirm the Cron Schedule is `*/5 * * * *` (every five
-minutes) in case it was not picked up from railway.json.
+    railway up -y --new --name weighhouse-feeder
+Approve the browser sign-in when it appears. `-y` skips the surrounding prompts,
+`--new` creates the project + service from this directory, and the upload
+includes `bin/` (it is not gitignored). The image builds from `Dockerfile`.
+For the Onyx pilot set CHAIN=onyx in Step 5; add a mainnet service later with
+`railway add` in the same project. Then in the dashboard open the service
+Settings and confirm the Cron Schedule is `*/5 * * * *` in case it was not picked
+up from railway.json. The image build does not need the secrets; only the
+container run does, so set the variables in Step 5 before the first cron fire.
 
 ## Step 5. Set the secrets (dashboard, service Variables)
     GNOKEY_PASSWORD           any value. It only encrypts the ephemeral on-disk
