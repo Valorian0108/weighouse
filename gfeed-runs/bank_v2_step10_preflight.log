@@ -1,0 +1,48 @@
+=== 1. chain ===
+"network":"onyx-1",
+"latest_block_height":"1845828",
+"catching_up":false
+
+=== 2. oracle render (first 14 lines) ===
+data: # GNOT/USD price feed
+
+chain height: 1845829
+admin:        g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+config:       staleness 300 blocks | deviation limit 10.00% | quorum 2 fresh source(s)
+
+## GNOT
+
+published median: $0.039012  (39012 raw)
+  published at height 1599504, 246325 ago, from 3 source(s)
+GetPrice status:  REFUSING (median is stale)
+quorum:           0 of 3 sources fresh (0 consistent, needs 2)
+
+| source | price | age (blocks) | status | key | rejected |
+
+=== 3. cdpmath presence (qeval MintingFeeMicroWUSD(1000000), expect 10000) ===
+Log: --= Error =--
+Data: vm.InvalidPkgPathError{abciError:vm.abciError{}}
+Msg Traces:
+
+=== 4. bank v2 presence (expect an error: not deployed yet) ===
+Log: --= Error =--
+Data: vm.InvalidPkgPathError{abciError:vm.abciError{}}
+Msg Traces:
+
+=== 5. bank v1 render head (the live testnet bank) ===
+data: # The Waag - bank (WUSD money market)
+
+chain height: 1845830
+collateral:   GNOT (real GNOT, held at g1f6pvfwccrpvrdegq2lyh459ny8daxfwj7lra7n)
+debt + savings: WUSD, the bank's own testnet dollar
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+
+
+=== 6. deployer and demo balances ===
+alice: g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+height: 0
+data: "12968668ugnot"
+demo-bob: g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+height: 0
+data: "2510063ugnot"
+PREFLIGHT_DONE

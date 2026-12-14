@@ -1,0 +1,205 @@
+=== bank v2 step 8 security surface greps: 2026-12-13 21:49:57 +0100 ===
+production files: admin.gno bank.gno borrowing.gno feed.gno liquidate.gno render.gno saving.gno views.gno
+
+--- A1 exported functions ---
+admin.gno:28:func Admin() address {
+admin.gno:33:func Paused() bool {
+admin.gno:38:func Pause(cur realm, stop bool) {
+borrowing.gno:56:func Mint(cur realm, amountMicroWUSD int64) {
+borrowing.gno:128:func Repay(cur realm, amountMicroWUSD int64) {
+borrowing.gno:158:func AddCollateral(cur realm) {
+borrowing.gno:185:func RemoveCollateral(cur realm, amountUgnot int64) {
+borrowing.gno:231:func RepayWithGNOT(cur realm) {
+liquidate.gno:29:func Liquidate(cur realm, borrower address, repayMicroWUSD int64) {
+render.gno:15:func Render(path string) string {
+saving.gno:42:func DepositWUSD(cur realm, amountMicroWUSD int64) {
+saving.gno:73:func WithdrawWUSD(cur realm, shares int64) {
+views.gno:9:func BalanceOf(who address) int64 {
+views.gno:14:func TotalSupply() int64 {
+views.gno:19:func GetDecimals() int64 {
+views.gno:24:func PoolAddress() address {
+views.gno:29:func CollateralOf(who address) int64 {
+views.gno:38:func DebtOf(who address) int64 {
+views.gno:47:func PositionOf(who address) (collateralUgnot, principalMicroWUSD, feeMicroWUSD int64) {
+views.gno:56:func ReserveWusd() int64 {
+views.gno:61:func ReserveGnot() int64 {
+views.gno:66:func PoolWusd() int64 {
+views.gno:71:func TotalShares() int64 {
+views.gno:76:func SaverSharesOf(who address) int64 {
+views.gno:82:func SavingsBalanceOf(who address) int64 {
+views.gno:93:func PoolSnapshot() (totalCollateral, totalDebt, poolWusd, shares, reserveWusd, reserveGnot, badDebt int64, paused bool) {
+
+--- A2 exported package-level vars/consts (incl. block declarations) ---
+bank.gno: 	Asset = "GNOT"
+bank.gno: 	OraclePath = "gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1"
+bank.gno: 	WUSDName     = "Waag Dollar"
+bank.gno: 	WUSDSymbol   = "WUSD"
+bank.gno: 	WUSDDecimals = 6
+bank.gno: 	DeployEvent            = "BankDeployed"
+bank.gno: 	PauseEvent             = "BankPause"
+bank.gno: 	MintEvent              = "BankMint"
+bank.gno: 	RepayEvent             = "BankRepay"
+bank.gno: 	RepayGnotEvent         = "BankRepayGNOT"
+bank.gno: 	CollateralAddedEvent   = "BankCollateralAdded"
+bank.gno: 	CollateralRemovedEvent = "BankCollateralRemoved"
+bank.gno: 	DepositEvent           = "BankDeposit"
+bank.gno: 	WithdrawEvent          = "BankWithdraw"
+bank.gno: 	LiquidateEvent         = "BankLiquidated"
+bank.gno: 	BadDebtEvent           = "BankBadDebt"
+bank.gno: 	Token  *grc20.Token
+
+--- A3 requireUserCall sites (identity from the frame, never a parameter) ---
+borrowing.gno:25:func requireUserCall(cur realm, op string) address {
+borrowing.gno:57:	who := requireUserCall(cur, "Mint")
+borrowing.gno:129:	who := requireUserCall(cur, "Repay")
+borrowing.gno:159:	who := requireUserCall(cur, "AddCollateral")
+borrowing.gno:186:	who := requireUserCall(cur, "RemoveCollateral")
+borrowing.gno:232:	who := requireUserCall(cur, "RepayWithGNOT")
+liquidate.gno:30:	who := requireUserCall(cur, "Liquidate")
+saving.gno:43:	who := requireUserCall(cur, "DepositWUSD")
+saving.gno:74:	who := requireUserCall(cur, "WithdrawWUSD")
+
+--- A4 assertAdmin sites ---
+admin.gno:17:func assertAdmin(cur realm) {
+admin.gno:39:	assertAdmin(cur)
+
+--- A5 refuseSentCoins coverage ---
+admin.gno:40:	refuseSentCoins("Pause")
+bank.gno:173:func refuseSentCoins(op string) {
+borrowing.gno:130:	refuseSentCoins("Repay")
+borrowing.gno:187:	refuseSentCoins("RemoveCollateral")
+liquidate.gno:31:	refuseSentCoins("Liquidate")
+saving.gno:44:	refuseSentCoins("DepositWUSD")
+saving.gno:75:	refuseSentCoins("WithdrawWUSD")
+
+--- A6 banker sites (want: exactly one, fresh per call) ---
+bank.gno:153:	b := banker.NewBanker(banker.BankerTypeRealmSend, cur)
+
+--- A7 unsafe sites (want: OriginSend only) ---
+bank.gno:160:	sent := unsafe.OriginSend()
+bank.gno:174:	if len(unsafe.OriginSend()) > 0 {
+
+--- A8 ledger sites (the WUSD mint/burn authority) ---
+borrowing.gno:105:	checkErr(ledger.Mint(who, amountMicroWUSD))
+borrowing.gno:106:	checkErr(ledger.Mint(poolAddr, poolCut))
+borrowing.gno:107:	checkErr(ledger.Mint(poolAddr, reserveCut))
+borrowing.gno:142:	checkErr(ledger.Burn(who, repaid))
+borrowing.gno:262:	checkErr(ledger.Burn(poolAddr, repaid))
+liquidate.gno:76:	checkErr(ledger.Burn(who, repayMicroWUSD))
+liquidate.gno:98:			checkErr(ledger.Burn(poolAddr, absorbed))
+saving.gno:56:	checkErr(ledger.Transfer(who, poolAddr, amountMicroWUSD))
+saving.gno:91:	checkErr(ledger.Transfer(poolAddr, who, amount))
+
+--- A9 recover/revive in production (want: none) ---
+(none)
+
+--- A10 avl usage ---
+bank.gno:104:	positions avl.Tree
+bank.gno:107:	saverShares avl.Tree
+
+--- A11 cross( sites in production ---
+bank.gno:128:	grc20reg.Register(cross(cur), Token, "")
+
+--- A12 imports ---
+      9 
+      5 	"strconv"
+      4 	"gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0"
+      4 	"chain"
+      2 	"strings"
+      1 	oracle "gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1"
+      1 	"gno.land/r/nt/grc20reg/v0"
+      1 	"gno.land/p/nt/grc20/v0"
+      1 	"gno.land/p/nt/avl/v0"
+      1 	"chain/runtime/unsafe"
+      1 	"chain/runtime"
+      1 	"chain/banker"
+
+--- A13 IsUserCall vs bare IsUser (want: no bare IsUser) ---
+admin.gno:19:	if !caller.IsUserCall() {
+borrowing.gno:27:	if !caller.IsUserCall() {
+(no bare IsUser)
+
+--- A14 realm-typed stored state (want: none) ---
+(none)
+
+--- A15 grc20 surface (Token export vs PrivateLedger) ---
+bank.gno:96:	Token  *grc20.Token
+bank.gno:97:	ledger *grc20.PrivateLedger
+bank.gno:126:	Token, ledger = grc20.NewToken(WUSDName, WUSDSymbol, WUSDDecimals, 0, cur)
+
+--- A16 risk gates on every price-dependent/pausable entry ---
+borrowing.gno:63:	mustFeedAnswering("mint")
+borrowing.gno:201:	mustFeedAnswering("collateral removal")
+borrowing.gno:234:	mustFeedAnswering("GNOT repayment")
+feed.gno:80:func mustFeedAnswering(op string) {
+liquidate.gno:38:	mustFeedAnswering("liquidation")
+
+--- A17 pointer-returning exported funcs (want: none) ---
+(none)
+
+--- A18 time/rand/http on-chain (want: none) ---
+(none)
+
+--- A19 Iterate callbacks (want: only our own closures) ---
+render.gno:54:	positions.Iterate("", "", func(key string, value any) bool {
+
+--- A20 price reads (every read must precede its writes) ---
+borrowing.gno:64:	price := gnotPrice()
+borrowing.gno:202:	price := gnotPrice()
+borrowing.gno:235:	price := gnotPrice()
+feed.gno:28:// feedAnswering reports whether oracle.GetPrice(Asset) will return a price
+feed.gno:90:func gnotPrice() int64 {
+feed.gno:91:	price, _ := oracle.GetPrice(Asset)
+liquidate.gno:39:	price := gnotPrice()
+
+--- A21 emit trail (every mutation event-logged) ---
+admin.gno:49:	chain.Emit(PauseEvent, "paused", state, "by", admin.String())
+bank.gno:130:	chain.Emit(
+borrowing.gno:114:	chain.Emit(
+borrowing.gno:147:	chain.Emit(
+borrowing.gno:174:	chain.Emit(
+borrowing.gno:218:	chain.Emit(
+borrowing.gno:272:	chain.Emit(
+liquidate.gno:103:		chain.Emit(
+liquidate.gno:113:	chain.Emit(
+saving.gno:61:	chain.Emit(
+saving.gno:96:	chain.Emit(
+
+--- A22 test inventory ---
+bank_test.gno:7
+borrowing_test.gno:13
+liquidate_test.gno:5
+pause_test.gno:3
+property_test.gno:5
+saving_test.gno:7
+scenario_test.gno:4
+security_test.gno:1
+total test functions: 45
+
+--- A23 cdpmath exported surface ---
+109:func MustValidAmount(a int64) {
+117:func MustValidCollateral(c int64) {
+127:func MustValidPrice(p int64) {
+134:func MustValidDebt(d int64) {
+141:func MustValidPool(p int64) {
+148:func MustValidShares(s int64) {
+183:func CollateralValueMicroUSD(collateralUgnot, priceMicroUSD int64) int64 {
+194:func MintingFeeMicroWUSD(amountMicroWUSD int64) int64 {
+201:func DebtAfterMintMicroWUSD(amountMicroWUSD int64) int64 {
+215:func MaxMintMicroWUSD(collateralUgnot, priceMicroUSD, existingDebtMicroWUSD int64) int64 {
+239:func HealthFactor100(collateralUgnot, priceMicroUSD, debtMicroWUSD int64) int64 {
+252:func IsLiquidatable(collateralUgnot, priceMicroUSD, debtMicroWUSD int64) bool {
+268:func MaxRepayableMicroWUSD(debtMicroWUSD int64) int64 {
+277:func MaxRepayForCollateralMicroWUSD(collateralUgnot, priceMicroUSD int64) int64 {
+291:func SeizeUgnotForRepayMicroWUSD(repayMicroWUSD, priceMicroUSD int64) int64 {
+304:func GnotForWusdCeil(wusdMicro, priceMicroUSD int64) int64 {
+320:func SplitFeeMicroWUSD(feeMicroWUSD, poolWusd, totalShares int64) (poolCut, reserveCut int64) {
+355:func SharesForDeposit(amountMicroWUSD, poolWusd, totalShares int64) int64 {
+399:func AmountForWithdraw(shares, poolWusd, totalShares int64) int64 {
+
+--- A24 cdpmath imports (want: pure, no chain access) ---
+
+--- A25 cdpmath state/callbacks (want: none) ---
+(no package vars or function params)
+
+=== GREPS_DONE ===

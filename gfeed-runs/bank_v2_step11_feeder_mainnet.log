@@ -1,0 +1,43 @@
+=== feeder sim on MAINNET: 2026-12-14 17:21:34 +0100 ===
+rpc=https://rpc.gno.land:443 chainid=gnoland-1 gas-wanted=2000000 gas-fee=2500ugnot
+INFO:       suggested gas-wanted (gas used + 5%): 6813063
+TX HASH:    
+--= Error =--
+Data: out of gas error
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:gas used (6488631) exceeds tx's gas wanted (2000000) during operation: simulation
+--= /Error =--)) | kraken 43890 SUBMIT-ERR(kraken: gnokey failed: exit status 1 (output: Enter password.
+GAS WANTED: 2000000
+GAS USED:   6494571
+HEIGHT:     0
+EVENTS:     [{"type":"PriceSubmitted","attrs":[{"key":"asset","value":"GNOT"},{"key":"source","value":"kraken"},{"key":"price","value":"43890"},{"key":"height","value":"2283482"}],"pkg_path":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1"}]
+INFO:       suggested gas-wanted (gas used + 5%): 6819300
+TX HASH:    
+--= Error =--
+Data: out of gas error
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:gas used (6494571) exceeds tx's gas wanted (2000000) during operation: simulation
+--= /Error =--)) | coingecko 43656 SUBMIT-ERR(coingecko: gnokey failed: exit status 1 (output: Enter password.
+GAS WANTED: 2000000
+GAS USED:   7185245
+HEIGHT:     0
+EVENTS:     [{"type":"PriceSubmitted","attrs":[{"key":"asset","value":"GNOT"},{"key":"source","value":"coingecko"},{"key":"price","value":"43656"},{"key":"height","value":"2283482"}],"pkg_path":"gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1"}]
+INFO:       suggested gas-wanted (gas used + 5%): 7544508
+TX HASH:    
+--= Error =--
+Data: out of gas error
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:gas used (7185245) exceeds tx's gas wanted (2000000) during operation: simulation
+--= /Error =--))
+exit status 1
+FEEDER_MAINNET_sim_DONE
+=== feeder sim on MAINNET: 2026-12-14 17:23:25 +0100 ===
+rpc=https://rpc.gno.land:443 chainid=gnoland-1 gas-wanted=9000000 gas-fee=11250ugnot
+feeder: 2026/12/14 17:23:25 start: interval=1m0s mode=SIMULATE-ONLY (dry run) remote=https://rpc.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/12/14 17:23:34 cycle 1 (HEALTHY, 8.832s): kucoin $0.043920 ok | kraken $0.043890 ok | coingecko $0.043655 ok
+FEEDER_MAINNET_sim_DONE
+=== feeder once on MAINNET: 2026-12-14 17:23:48 +0100 ===
+rpc=https://rpc.gno.land:443 chainid=gnoland-1 gas-wanted=9000000 gas-fee=11250ugnot
+feeder: 2026/12/14 17:23:48 start: interval=1m0s mode=BROADCAST remote=https://rpc.gno.land:443 pkgpath=gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 retries=1 quorum=2 alert-after=3 alert-repeat=10
+feeder: 2026/12/14 17:24:01 cycle 1 (HEALTHY, 13.524s): kucoin $0.043920 HEIGHT:     2283519 | kraken $0.043890 HEIGHT:     2283520 | coingecko $0.043655 HEIGHT:     2283521
+FEEDER_MAINNET_once_DONE

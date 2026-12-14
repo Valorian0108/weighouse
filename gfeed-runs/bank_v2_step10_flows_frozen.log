@@ -1,0 +1,39 @@
+=== bank v2 step 10 flows, phase frozen: 2026-12-14 05:22:02 +0100 ===
+bob=g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+feed status:  REFUSING (median is stale)
+  [sim refusal ok] gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2 1000000ugnot: Data: bank v2: mint refused while the price feed is frozen (only 0 of 2 required sources fresh) - we freeze before we lie
+   tx: HEIGHT:     0
+   tx: TX HASH:    
+   tx: --= Error =--
+   tx: Data: bank v2: mint refused while the price feed is frozen (only 0 of 2 required sources fresh) - we freeze before we lie
+   tx:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+  [sim refusal ok] gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2 : Data: bank v2: liquidation refused while the price feed is frozen (only 0 of 2 required sources fresh) - we freeze before we lie
+  [sim refusal ok] gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2 : Data: bank v2: no collateral to remove
+  [sim refusal ok] gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2 : Data: bank v2: WUSD ledger refused the move: insufficient balance
+
+=== bank v2 render after phase frozen ===
+data: # weighhouse bank v2
+
+chain height: 1846474
+collateral:   GNOT, held at g1l0akqdc46xvvzg0j4kfewlzku5qmlzepfj9dqu
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+pause key:    g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+parameters:   fixed at deploy; no setter
+status:       OPEN
+
+## Totals
+
+total debt:        0.000000 WUSD
+pool WUSD:         0.000000 WUSD
+savings shares:    0
+reserve WUSD:      0.000000 WUSD
+reserve GNOT:      0.000000 GNOT
+bad debt:          0.000000 WUSD
+collateral held:   0.000000 GNOT
+WUSD in existence: 0.000000 WUSD
+
+## Positions
+
+(no open positions)
+OK! phase frozen done
+STEP10_FLOWS_DONE

@@ -1,0 +1,181 @@
+=== bank v2 accounting cross-check ===
+
+=== fixture A: full lifecycle at $0.045 ===
+[PASS] A1 bob debt: got 10100000, want 10100000
+[PASS] A1 reserve WUSD (no shares yet): got 100000, want 100000
+[PASS] A1 supply: got 10100000, want 10100000
+[PASS] A2 carol debt: got 50500000, want 50500000
+[PASS] A2 reserve WUSD: got 600000, want 600000
+[PASS] A2 supply: got 60600000, want 60600000
+[PASS] A3 bob shares: got 5000000, want 5000000
+[PASS] A3 pool: got 5000000, want 5000000
+[PASS] A3 bob WUSD left: got 5000000, want 5000000
+[PASS] A4 carol shares: got 20000000, want 20000000
+[PASS] A4 pool: got 25000000, want 25000000
+[PASS] A4 total shares: got 25000000, want 25000000
+[PASS] A4 supply unchanged: got 60600000, want 60600000
+[PASS] A5 dave debt: got 20200000, want 20200000
+[PASS] A5 fee split to the pool: got 25180000, want 25180000
+[PASS] A5 fee split to the reserve: got 620000, want 620000
+[PASS] A5 shares unchanged: got 25000000, want 25000000
+[PASS] A5 bob savings value rose: got 5036000, want 5036000
+[PASS] A5 supply: got 80800000, want 80800000
+[PASS] A6 bob debt: got 9100000, want 9100000
+[PASS] A6 total debt: got 79800000, want 79800000
+[PASS] A6 supply: got 79800000, want 79800000
+[PASS] A7 carol collateral: got 6000000000, want 6000000000
+[PASS] A7 total collateral: got 9000000000, want 9000000000
+[PASS] A8 carol collateral: got 5500000000, want 5500000000
+[PASS] A8 total collateral: got 8500000000, want 8500000000
+[PASS] A9 bob second deposit shares: got 992851, want 992851
+[PASS] A9 pool: got 26180000, want 26180000
+[PASS] A9 total shares: got 25992851, want 25992851
+[PASS] A9 bob WUSD left: got 3000000, want 3000000
+[PASS] A10 withdrawal pays one micro less: got 999999, want 999999
+[PASS] A10 pool keeps the micro: got 25180001, want 25180001
+[PASS] A10 bob shares back to the first deposit: got 5000000, want 5000000
+[PASS] A10 total shares: got 25000000, want 25000000
+[PASS] A11 bob collateral: got 600000000, want 600000000
+[PASS] A11 total collateral: got 8100000000, want 8100000000
+[PASS] A12 supply equals debt: got 79800000, want 79800000
+[PASS] A12 final debt: got 79800000, want 79800000
+[PASS] A12 final reserve WUSD: got 620000, want 620000
+[PASS] A12 GNOT held by the realm: got 8100000000, want 8100000000
+
+=== fixture A2: repay in GNOT, partial and full with refund ===
+[PASS] A2.1 reserve funded by three fees: got 10100000, want 10100000
+[PASS] A2.1 bob debt: got 10100000, want 10100000
+[PASS] A2.2 partial repay: got 5000000, want 5000000
+[PASS] A2.2 no refund: got 0, want 0
+[PASS] A2.2 bob debt: got 5100000, want 5100000
+[PASS] A2.2 reserve WUSD: got 5100000, want 5100000
+[PASS] A2.2 reserve GNOT: got 111111112, want 111111112
+[PASS] A2.3 repay capped at the debt: got 5100000, want 5100000
+[PASS] A2.3 refund: got 36666666, want 36666666
+[PASS] A2.3 bob debt zero: got 0, want 0
+[PASS] A2.3 reserve WUSD empty: got 0, want 0
+[PASS] A2.3 reserve GNOT: got 224444446, want 224444446
+[PASS] A2.3 bob collateral untouched: got 1000000000, want 1000000000
+[PASS] A2.3 supply equals debt: got 1010000000, want 1010000000
+[PASS] A2.3 realm GNOT: got 101224444446, want 101224444446
+[PASS] A2.4 GNOT repay needs reserve WUSD: refused with the reserve does not hold enough WUSD - repay with WUSD instead
+
+=== fixture B: 20, 30 and 50 percent drops ===
+[PASS] B1 debt: got 20200000, want 20200000
+  -20 percent: price 36000, value 36000000, ratio 1.7822, liquidatable False
+[PASS] B2 ratio at -20 percent: got 1782178, want 1782178
+[PASS] B2 healthy at -20 percent
+  -30 percent: price 31500, value 31500000, ratio 1.5594, liquidatable True
+[PASS] B3 ratio at -30 percent: got 1559405, want 1559405
+[PASS] B3 liquidatable at -30 percent
+  -50 percent: price 22500, value 22500000, ratio 1.1139, liquidatable True
+[PASS] B4 ratio at -50 percent: got 1113861, want 1113861
+[PASS] B4 liquidatable at -50 percent
+[PASS] B5 exactly 160 percent is healthy
+[PASS] B6 one micro-USD of price below is liquidatable
+[PASS] B7 one micro-WUSD more debt is liquidatable
+[PASS] B8 one micro-WUSD less debt stays healthy
+
+=== fixture C: crash, liquidation, bad debt ===
+[PASS] C1 reserve from both fees: got 1100000, want 1100000
+[PASS] C1 carol debt: got 101000000, want 101000000
+[PASS] C2 dave is liquidatable
+[PASS] C2 carol is still healthy
+[PASS] C3 collateral cap binds below the close factor: got 909090, want 909090
+[PASS] C4 seized GNOT: got 999999000, want 999999000
+[PASS] C4 dust to the reserve: got 1000, want 1000
+[PASS] C4 written off: got 9190910, want 9190910
+[PASS] C4 absorbed by the reserve: got 1100000, want 1100000
+[PASS] C4 uncovered bad debt: got 8090910, want 8090910
+[PASS] C4 dave position gone: got None, want None
+[PASS] C4 supply equals debt plus bad debt: got 109090910, want 109090910
+[PASS] C4 remaining debt is carol's: got 101000000, want 101000000
+[PASS] C4 reserve GNOT is the dust: got 1000, want 1000
+[PASS] C4 realm GNOT: got 250000001000, want 250000001000
+[PASS] C5 new fee lands in the reserve: got 1000000, want 1000000
+[PASS] C5 bad debt is still disclosed: got 8090910, want 8090910
+
+=== fixture D: bank run on savings ===
+[PASS] D1 pool: got 100000000, want 100000000
+[PASS] D1 shares: got 100000000, want 100000000
+[PASS] D2 pool after three fee splits: got 102700000, want 102700000
+[PASS] D2 shares unchanged: got 100000000, want 100000000
+  dave withdrew 20540000 micro-WUSD
+  carol withdrew 30810000 micro-WUSD
+  bob withdrew 51350000 micro-WUSD
+[PASS] D3 dave payout: got 20540000, want 20540000
+[PASS] D3 carol payout: got 30810000, want 30810000
+[PASS] D3 bob payout: got 51350000, want 51350000
+[PASS] D4 pool drained to zero: got 0, want 0
+[PASS] D4 shares drained to zero: got 0, want 0
+[PASS] D5 savers together gained exactly the fees: got 2700000, want 2700000
+[PASS] D5 supply still equals debt: got 606000000, want 606000000
+
+=== fixture E: bounds and refusals ===
+[PASS] E1 mint below the minimum: refused with amount must be >= 1 WUSD and <= 1,000 WUSD
+[PASS] E2 mint above the per-user cap: refused with amount must be >= 1 WUSD and <= 1,000 WUSD
+[PASS] E3 mint past the 200 percent limit: refused with mint refused - the position would fall below 200 percent
+[PASS] E4 mint with a price above the ceiling: refused with price out of range
+[PASS] E5 nothing was booked: got 0, want 0
+[PASS] E5 supply is zero: got 0, want 0
+[PASS] E6 remove below the 1 GNOT minimum: refused with collateral must be zero or >= 1 GNOT
+[PASS] E7 remove more than the position holds: refused with cannot remove more collateral than the position holds
+[PASS] E8 repay with no WUSD held: refused with nothing to repay
+[PASS] E9 overdraw the savings pool: refused with cannot withdraw more shares than the address holds
+[PASS] E10 debt at the ceiling: got 4999500000, want 4999500000
+[PASS] E11 the sixth position is refused: refused with system debt ceiling reached
+[PASS] E11 supply equals debt: got 4999500000, want 4999500000
+[PASS] E12 repeat minter debt: got 999900000, want 999900000
+[PASS] E12 repeat mint system debt: got 4999500000, want 4999500000
+[PASS] E12 repeat mint supply: got 4999500000, want 4999500000
+[PASS] E13 a new sub-1-GNOT collateral position is refused: refused with collateral must be zero or >= 1 GNOT
+[PASS] E14 a sub-1-GNOT debt repayment is refused: refused with collateral must be zero or >= 1 GNOT
+[PASS] E15 deposit rounding cannot cross the pool excess cap: refused with pool excess cap exceeded
+[PASS] E16 deposit landing exactly on the excess cap: got 500249, want 500249
+[PASS] E16 exact cap post-state: got 1000000000, want 1000000000
+
+=== fixture F: int64 bounds ===
+[PASS] F collateral value at the caps fits int64 (10000000000000000)
+[PASS] F seize at the debt ceiling fits int64 (5500000000000000)
+[PASS] F gnot for wusd at the ceiling fits int64 (5000000000000000)
+[PASS] F withdraw at the share cap fits int64 (6000000000)
+[PASS] F deposit near the share cap fits int64 (833333333)
+[PASS] F max mint at the caps fits int64 (990099009)
+[PASS] F max repay for collateral fits int64 (5000000000)
+[PASS] F1 a price above the ceiling is refused: refused with price out of range
+[PASS] F2 collateral above the cap is refused: refused with collateral out of range
+
+=== fixture H: disclosed deep-liquidation ratio boundary ===
+[PASS] H2 collateral value: got 80800000, want 80800000
+[PASS] H2 debt: got 101000000, want 101000000
+[PASS] H2 ratio before: got 800000, want 800000
+[PASS] H3 seized GNOT: got 55000000000, want 55000000000
+[PASS] H3 collateral remaining: got 25000000000, want 25000000000
+[PASS] H3 debt remaining: got 50500000, want 50500000
+[PASS] H3 ratio after: got 500000, want 500000
+[PASS] H3 no dust: got 0, want 0
+[PASS] H3 no write-off with collateral left: got 0, want 0
+[PASS] H3 no reserve absorption: got 0, want 0
+[PASS] H3 bad debt remains zero: got 0, want 0
+[PASS] H3 the ratio decrease is reproduced
+
+=== fixture G: 25,000 seeded accounting operations ===
+  seed 2: 3596 accepted, 1009 refused, debt 769229539, bad debt 115431225, pool 526642758
+  seed 17: 3613 accepted, 1007 refused, debt 869046960, bad debt 0, pool 499387560
+  seed 101: 3577 accepted, 952 refused, debt 827787392, bad debt 41193422, pool 399219579
+  seed 1009: 3552 accepted, 997 refused, debt 827332007, bad debt 125739719, pool 804443936
+  seed 45000: 3564 accepted, 1055 refused, debt 643760404, bad debt 17509009, pool 327744959
+[PASS] G mint: accepted 2481, refused 650
+[PASS] G repay: accepted 2716, refused 445
+[PASS] G add: accepted 3095, refused 0
+[PASS] G remove: accepted 2023, refused 1129
+[PASS] G repay_gnot: accepted 280, refused 2783
+[PASS] G deposit: accepted 3058, refused 13
+[PASS] G withdraw: accepted 3126, refused 0
+[PASS] G liquidate: accepted 1123, refused 0
+[PASS] G coverage: bad_debt
+[PASS] G coverage: refund
+[PASS] G coverage: dust
+[PASS] G coverage: pool_excess
+
+OK! every fixture matched the independent model and every invariant held

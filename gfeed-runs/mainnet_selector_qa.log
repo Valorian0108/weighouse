@@ -1,0 +1,22 @@
+weighhouse mainnet selector QA - 2026-12-13
+branch: mainnet, worktree C:\Users\USER\weighhouse-mainnet
+
+BUILD
+astro build: 4 pages built, Complete!
+
+COPY
+qa/copy_diff.py: every visible string is specimen-verbatim, ledged, or mechanical
+OK!
+
+GEOMETRY
+qa/layout-invariants.js, 24 checks: 4 pages x 2 chains x 3 widths (1440, 1100, 390).
+All pass. No horizontal overflow, containment holds, touch targets 44px, no collisions.
+OK!
+
+LIVE READ CHECK
+mainnet: hero stamp REFUSING, 0 of 3 fresh, published at height 2239290 on gnoland-1.
+The app reads the live mainnet oracle through rpc.gno.land and hides the bank lanes.
+Onyx: RPC https://rpc.onyx.testnets.gno.land:443 was down during this QA run (502/timeout);
+this is a provider outage, not an app change. The Onyx lane is unchanged from the live testnet app.
+
+OK!

@@ -1,0 +1,143 @@
+=== bank v2 step 10 flows, phase crash: 2026-12-14 05:29:46 +0100 ===
+bob=g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+start median 45000; stepping down 9 percent inside the guard
+   tx: OK!
+   tx: HEIGHT:     1846598
+   tx: TX HASH:    1nZbzdqnWYE/wOL0Wz8lUYWH6WyGhCAX14BwpEcOisc=
+   tx: OK!
+   tx: HEIGHT:     1846600
+   tx: TX HASH:    yJTnFrb8YSXR8Yq9TmDEeSu96IGhxlm0JpwdKg42ybU=
+  step 1: submitted 40950, median now 40950
+   tx: OK!
+   tx: HEIGHT:     1846602
+   tx: TX HASH:    5Yj3ZnyMKS9EKq29Q0eWpubNTSgKQmLl8cRBLXBYIOA=
+   tx: OK!
+   tx: HEIGHT:     1846603
+   tx: TX HASH:    AHXp/kQx3uQlXHhGa814s0OsRlFBJyTdpG/5j3UjcUA=
+  step 2: submitted 37264, median now 37264
+   tx: OK!
+   tx: HEIGHT:     1846605
+   tx: TX HASH:    spIJUai34wvG9ta6Jb6c8P4IvqZan4tKJmrjpJ+lUIQ=
+   tx: OK!
+   tx: HEIGHT:     1846606
+   tx: TX HASH:    s/FqS5KbjKf2mT/hLc/OsPIxjKzHOCcWZUpb455MhB0=
+  step 3: submitted 33910, median now 33910
+   tx: OK!
+   tx: HEIGHT:     1846608
+   tx: TX HASH:    M55qKK2nhmIOv341fcjmJoo7IoshiMHW2dRW0Je3nlY=
+   tx: OK!
+   tx: HEIGHT:     1846609
+   tx: TX HASH:    qHiPUCFHg5PSAG6/0VZ7mD+wyordX7jkebaopFZ53uM=
+  step 4: submitted 30858, median now 30858
+   tx: OK!
+   tx: HEIGHT:     1846611
+   tx: TX HASH:    J1hmmBTyAklttZrbHocvsucwDCef0NpXGdgDVUMeuxw=
+   tx: OK!
+   tx: HEIGHT:     1846613
+   tx: TX HASH:    FV/JLKyJoVjCQgWGg77k7AWrpOhdOxGqJxNz5+kr3xs=
+  step 5: submitted 28080, median now 28080
+   tx: OK!
+   tx: HEIGHT:     1846615
+   tx: TX HASH:    nzBXt36HTKMben1PW/XJFjA5S0wA29RGq9vWv4DgrvM=
+   tx: OK!
+   tx: HEIGHT:     1846616
+   tx: TX HASH:    trdBeDUz4ixK7K/aZLJ+OJGPSb4ebqbEX4y8Ba/fHzU=
+  step 6: submitted 25552, median now 25552
+   tx: OK!
+   tx: HEIGHT:     1846618
+   tx: TX HASH:    sXw71QbO11GOq+zpQo50z0uzuTgJ7I6O/kmjmvxlzWw=
+   tx: OK!
+   tx: HEIGHT:     1846619
+   tx: TX HASH:    WsS/XPUx8pobyrL92aQwpYUfSwqLew0Y/jVFj2aY9aM=
+  step 7: submitted 23252, median now 23252
+   tx: OK!
+   tx: HEIGHT:     1846621
+   tx: TX HASH:    e1S4ffJUk06BCcfIJ/wwL6sEIq2wWMlHHkmkWZNBvtc=
+   tx: OK!
+   tx: HEIGHT:     1846622
+   tx: TX HASH:    hf6kBv8zkELDw1rjFDJdZczuKwH6nbFHl3cH3jzUfPw=
+  step 8: submitted 21159, median now 21159
+   tx: OK!
+   tx: HEIGHT:     1846624
+   tx: TX HASH:    HhjYLiwHhKe/HL+HuYObe+3ab6fwMzGPxdVZVJtvDGk=
+   tx: OK!
+   tx: HEIGHT:     1846625
+   tx: TX HASH:    PiidRr479E7gHoCrGEAVgxI96332O/N+kM1aBI3l0M8=
+  step 9: submitted 19254, median now 19254
+   tx: OK!
+   tx: HEIGHT:     1846626
+   tx: TX HASH:    6kiYClbCsuT3Uefp21cwdG0jbZUcKV1odI+RIBRVUkc=
+   tx: OK!
+   tx: HEIGHT:     1846627
+   tx: TX HASH:    5RgoPTctZMEho7jqK5PrFTdn0qdKVqX0Q1HS/b02I4o=
+  step 10: submitted 17521, median now 17521
+   tx: OK!
+   tx: HEIGHT:     1846629
+   tx: TX HASH:    ZJ+hL0DMNlKB8cYYGc/5uJWFjSfTvu0l8xMEcB8rFJI=
+   tx: OK!
+   tx: HEIGHT:     1846631
+   tx: TX HASH:    qx2VL3U5wUTD4r/+sh96p0yNRfPQr6K4Z/Jta3r4Uxk=
+  step 11: submitted 15944, median now 15944
+   tx: OK!
+   tx: HEIGHT:     1846633
+   tx: TX HASH:    h/WupBaX9Af11pj3pfJfwCEVg6vXrPuoVgAL8ab3a9o=
+   tx: OK!
+   tx: HEIGHT:     1846635
+   tx: TX HASH:    i27Ub3U2Wi5nbqVRahKlKsWaIYb2S1mVovxE/frJdzA=
+  step 12: submitted 14509, median now 14509
+   tx: OK!
+   tx: HEIGHT:     1846637
+   tx: TX HASH:    A1sESRUQ+MRLcOepg1V+XaCH2QEtvgeHGkJAxoUoAT4=
+   tx: OK!
+   tx: HEIGHT:     1846638
+   tx: TX HASH:    zsFZhccctT9QzMSCSGqCcGlJn8t5VQoHxBDsYOWLreE=
+  step 13: submitted 13203, median now 13203
+   tx: OK!
+   tx: HEIGHT:     1846640
+   tx: TX HASH:    v/sl8MzLcQudNxe0HMST2W27EBIM1CkR/EWKyOnuCIE=
+   tx: OK!
+   tx: HEIGHT:     1846641
+   tx: TX HASH:    mkqIpWRtfQfaTbbaqUcFR0RpDUA809ePPJ55X8U8CJk=
+  step 14: submitted 12014, median now 12014
+   tx: OK!
+   tx: HEIGHT:     1846643
+   tx: TX HASH:    J8F1vDB91gdyO3axaVBPffX0FNox1df48truk9hFWm4=
+   tx: OK!
+   tx: HEIGHT:     1846644
+   tx: TX HASH:    /mMcEPBB8zhoxZFFSpeEgySAuKYOUZSwwZZubFhlenk=
+  step 15: submitted 10932, median now 10932
+   tx: OK!
+   tx: HEIGHT:     1846646
+   tx: TX HASH:    CXE5mNEa4X7YKqEYZQ76ac6p14KOUPkynE2xISW3cbo=
+   tx: OK!
+   tx: HEIGHT:     1846647
+   tx: TX HASH:    haNSO7bTM35dIbfDs82qQvMh+qzOA6LAp6o+FwEr7OM=
+  step 16: submitted 9948, median now 9948
+  median under the reserve line
+
+=== bank v2 render after phase crash ===
+data: # weighhouse bank v2
+
+chain height: 1846647
+collateral:   GNOT, held at g1l0akqdc46xvvzg0j4kfewlzku5qmlzepfj9dqu
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+pause key:    g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+parameters:   fixed at deploy; no setter
+status:       OPEN
+
+## Totals
+
+total debt:        0.610000 WUSD
+pool WUSD:         0.400000 WUSD
+savings shares:    400000
+reserve WUSD:      0.010000 WUSD
+reserve GNOT:      0.000000 GNOT
+bad debt:          0.000000 WUSD
+collateral held:   50.400000 GNOT
+WUSD in existence: 0.610000 WUSD
+
+## Positions
+
+| g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 50.400000 GNOT | 0.610000 WUSD |
+OK! phase crash done
+STEP10_FLOWS_DONE

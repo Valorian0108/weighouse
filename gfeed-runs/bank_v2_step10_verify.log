@@ -1,0 +1,25 @@
+=== bank v2 step 10 verify: 2026-12-14 04:52:14 +0100 ===
+"latest_block_height":"1845971",
+cdpmath MintingFeeMicroWUSD(1000000) = (10000 int64) (expect (10000 int64))
+cdpmath HealthFactor100(2000000, 45000, 45000) = (125 int64) (expect (125 int64))
+cdpmath IsLiquidatable(1 GNOT, 45000, 30 WUSD) = (true bool) (expect (true bool))
+# weighhouse bank v2
+
+chain height: 1845971
+collateral:   GNOT, held at g1l0akqdc46xvvzg0j4kfewlzku5qmlzepfj9dqu
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+pause key:    g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+parameters:   fixed at deploy; no setter
+status:       OPEN
+
+## Totals
+
+total debt:        0.000000 WUSD
+pool WUSD:         0.000000 WUSD
+savings shares:    0
+reserve WUSD:      0.000000 WUSD
+reserve GNOT:      0.000000 GNOT
+Paused() = (false bool) (expect (false bool)) | Admin() = ("g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh" .uverse.address)
+PoolWusd() = (0 int64) (expect (0 int64)) | TotalShares() = (0 int64) (expect (0 int64))
+OK! bank v2 verified live on Onyx: math answers, empty bank OPEN, pause key is the deployer
+STEP10_VERIFY_DONE

@@ -1,0 +1,161 @@
+=== bank v2 step 7 gnodev rehearsal: 2026-12-13 11:26:58 +0100 ===
+
+=== 0. unit gates (fmt, lint, tests) ===
+FMT_EXIT=0
+LINT_EXIT=0
+ok      . 	5.60s
+TEST_EXIT=0
+
+=== 1. start gnodev (fresh chain) ===
+gnodev pid 511
+node ready after ~8s
+
+=== 2. deploy proven stack ===
+-- [2/2] DEPLOY: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0 (gas-wanted 42883813)
+   tx: OK!
+   tx: HEIGHT:     3
+   sim: --= Error =--
+   sim:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:--= Error =--
+   sim: Data: std.UnauthorizedError{abciError:std.abciError{}}
+   sim: --= /Error =--
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0 (gas-wanted 132000000)
+   tx: OK!
+   tx: HEIGHT:     3
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0 (gas-wanted 80847174)
+   tx: OK!
+   tx: HEIGHT:     5
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 (gas-wanted 130921077)
+   tx: OK!
+   tx: HEIGHT:     7
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v1 (gas-wanted 80890483)
+   tx: OK!
+   tx: HEIGHT:     9
+-- [2/2] DEPLOY: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/lendmath/v0 (gas-wanted 93963705)
+
+=== 3. fund feeders and demo-bob ===
+demo-bob address: g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+  [send alice -> g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 20000000ugnot] OK! HEIGHT:     5 
+  [send alice -> g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh 20000000ugnot] OK! HEIGHT:     7 
+  [send alice -> g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw 20000000ugnot] OK! HEIGHT:     9 
+  [send alice -> g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d 1100000000ugnot] OK! HEIGHT:     11 
+
+=== 4. oracle at 0.045 ===
+  [sim] OK! GAS USED:   4509618 
+  [tx]  OK! HEIGHT:     13 
+  [sim] OK! GAS USED:   5092024 
+  [tx]  OK! HEIGHT:     15 
+  [sim] OK! GAS USED:   5630542 
+  [tx]  OK! HEIGHT:     17 
+  [sim] OK! GAS USED:   7478361 
+  [tx]  OK! HEIGHT:     19 
+  [sim] OK! GAS USED:   7614829 
+  [tx]  OK! HEIGHT:     21 
+
+=== 5. deploy cdpmath and bank/v2 ===
+-- addpkg gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0 attempt 1 (gas-wanted 90000000, fee 2250000ugnot)
+   tx: OK!
+   tx: HEIGHT:     23
+-- addpkg gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2 attempt 1 (gas-wanted 400000000, fee 10000000ugnot)
+   tx: OK!
+   tx: HEIGHT:     25
+
+=== 6. bob mints 10 WUSD against 1,000 GNOT; alice 1 WUSD; bob saves 1 WUSD ===
+  [sim -send 1000000000ugnot] OK! GAS USED:   15697828 
+  [tx  -send 1000000000ugnot] OK! HEIGHT:     27 
+  [sim -send 1000000000ugnot] OK! GAS USED:   16434940 
+  [tx  -send 1000000000ugnot] OK! HEIGHT:     29 
+  [sim] OK! GAS USED:   8736880 
+  [tx]  OK! HEIGHT:     31 
+  [bob debt] height: 0 data: (10100000 int64)
+  PASS: bob debt = 10100000
+  [reserve before pause] height: 0 data: (110000 int64)
+  PASS: reserve before pause = 110000
+  [bob shares] height: 0 data: (1000000 int64)
+  PASS: bob shares = 1000000
+
+=== 7. the owner pauses; the dashboard says PAUSED ===
+  [sim] OK! GAS USED:   2498743 
+  [tx]  OK! HEIGHT:     33 
+  PASS: status PAUSED
+  [Paused view] height: 0 data: (true bool)
+  PASS: Paused view = true
+
+=== 8. new risk refused: mint, remove, liquidation, and a non-owner pause ===
+  [mint while paused] GAS USED:   1816268 --= Error =-- Data: bank v2: Mint refused while the bank is paused 
+  PASS: mint while paused refused (paused)
+  [remove while paused] GAS USED:   1723541 --= Error =-- Data: bank v2: RemoveCollateral refused while the bank is paused 
+  PASS: remove while paused refused (paused)
+  [liquidate while paused] GAS USED:   1802177 --= Error =-- Data: bank v2: Liquidate refused while the bank is paused 
+  PASS: liquidate while paused refused (paused)
+  [bob cannot pause] GAS USED:   1498763 --= Error =-- Data: bank v2: caller is not the admin 
+  PASS: bob cannot pause refused (not the admin)
+  [paused still set after bob's try] height: 0 data: (true bool)
+  PASS: paused still set after bob's try = true
+
+=== 9. exits and savings stay open while paused ===
+  [sim] OK! GAS USED:   8194130 
+  [tx]  OK! HEIGHT:     35 
+  [debt after paused WUSD repay] height: 0 data: (10000000 int64)
+  PASS: debt after paused WUSD repay = 10000000
+  [sim -send 10000000ugnot] OK! GAS USED:   6160517 
+  [tx  -send 10000000ugnot] OK! HEIGHT:     37 
+  [collateral after paused add] height: 0 data: (1010000000 int64)
+  PASS: collateral after paused add = 1010000000
+  [sim] OK! GAS USED:   9064233 
+  [tx]  OK! HEIGHT:     39 
+  [sim] OK! GAS USED:   8692531 
+  [tx]  OK! HEIGHT:     41 
+  [bob shares after paused save] height: 0 data: (1960000 int64)
+  PASS: bob shares after paused save = 1960000
+  [sim -send 1000000ugnot] OK! GAS USED:   16229132 
+  [tx  -send 1000000ugnot] OK! HEIGHT:     43 
+  [debt after paused GNOT repay] height: 0 data: (9955000 int64)
+  PASS: debt after paused GNOT repay = 9955000
+  [reserve after paused GNOT repay] height: 0 data: (65000 int64)
+  PASS: reserve after paused GNOT repay = 65000
+
+=== 10. the owner unpauses; new risk is open again ===
+  [sim] OK! GAS USED:   2498569 
+  [tx]  OK! HEIGHT:     45 
+  [Paused view after unpause] height: 0 data: (false bool)
+  PASS: Paused view after unpause = false
+  PASS: status OPEN
+
+=== 11. final dashboard ===
+   height: 0
+   data: # weighhouse bank v2
+   
+   chain height: 46
+   collateral:   GNOT, held at g1l0akqdc46xvvzg0j4kfewlzku5qmlzepfj9dqu
+   oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+   pause key:    g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+   parameters:   fixed at deploy; no setter
+   status:       OPEN
+   
+   ## Totals
+   
+   total debt:        10.965000 WUSD
+   pool WUSD:         1.960000 WUSD
+   savings shares:    1960000
+   reserve WUSD:      0.065000 WUSD
+   reserve GNOT:      1.000000 GNOT
+   bad debt:          0.000000 WUSD
+   collateral held:   2010.000000 GNOT
+   WUSD in existence: 10.965000 WUSD
+   
+   ## Positions
+   
+   | g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh | 1000.000000 GNOT | 1.010000 WUSD |
+  PASS: total debt 10.965
+  PASS: pool 1.96
+  PASS: shares 1960000
+  PASS: reserve WUSD 0.065
+  PASS: reserve GNOT 1
+  PASS: collateral 2010
+  PASS: supply 10.965
+  PASS: bob collateral row
+  PASS: bob debt row
+
+=== 12. result ===
+OK! bank v2 pause proven on gnodev: new risk stopped, every exit and savings open, non-owner refused
+REHEARSAL_DONE

@@ -3,11 +3,23 @@
 // Wordmark is weighhouse per NAME GATE O44; rename pass pulled forward from
 // M8.7 by the owner on 2026-12-03 (rename pass approved).
 import "../styles/global.css";
+import { CHAINS } from "../lib/chains.js";
 interface Props {
   title: string;
   current: "home" | "bank" | "watcher" | "about";
 }
 const { title, current } = Astro.props;
+// Step 9: the pre-paint lane flag is baked from chains.js at build time, so
+// the Step 10/11 flips stay a one-word edit in chains.js with no second map
+// to keep in sync. Mirrors getBankVersion()'s normalization ("v2" or "v1").
+// is:inline scripts are not template-processed by Astro, so the values are
+// interpolated here and the whole script is injected with set:html.
+const bankLane = (c: { bankVersion?: string }) => (c.bankVersion === "v2" ? "v2" : "v1");
+const prePaint = `try {
+        var waagChain = localStorage.getItem("waag.chain") === "mainnet" ? "mainnet" : "onyx";
+        document.documentElement.dataset.chain = waagChain;
+        document.documentElement.dataset.bank = waagChain === "mainnet" ? "${bankLane(CHAINS.mainnet)}" : "${bankLane(CHAINS.onyx)}";
+      } catch (e) {}`;
 const links = [
   { href: "/", id: "home", label: "Home" },
   { href: "/bank/", id: "bank", label: "Bank" },
@@ -24,6 +36,9 @@ const links = [
     <!-- noindex until the app is named and launched (O39/O41) -->
     <meta name="robots" content="noindex" />
     <title>{title}</title>
+    <!-- Set the chain and bank lane before first paint so neither the
+         mainnet/testnet views nor the hidden bank lane flash. -->
+    <script is:inline set:html={prePaint} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
@@ -39,6 +54,17 @@ const links = [
           <a href={l.href} aria-current={l.id === current ? "page" : undefined}>{l.label}</a>
         ))}
       </div>
+      <div class="chain-switch" id="chain-switch" title="Network">
+        <button id="chain-btn" class="chain-btn btn btn-ghost" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Network">
+          <span class="chain-dot" aria-hidden="true"></span>
+          <span id="chain-label">Onyx testnet</span>
+          <span class="chain-caret" aria-hidden="true"></span>
+        </button>
+        <ul id="chain-list" class="chain-list" role="listbox" aria-label="Network" hidden>
+          <li role="option" data-chain="onyx" aria-selected="true" tabindex="-1">Onyx testnet</li>
+          <li role="option" data-chain="mainnet" aria-selected="false" tabindex="-1">Mainnet</li>
+        </ul>
+      </div>
       <button id="connect-btn" class="btn btn-ghost nav-connect" type="button">Connect Adena</button>
     </nav>
 
@@ -49,7 +75,9 @@ const links = [
          Hidden until a polling page's bank render says FROZEN. -->
     <div id="freeze-banner" class="rail" role="status" hidden data-qa-container="freeze-banner">
       <span class="rail-dot" aria-hidden="true"></span>
-      <span>Feed frozen. Borrow, remove collateral and liquidate refuse until two sources are fresh again. Repay, withdraw and faucet stay open.</span>
+      <!-- id added in Step 9: the v2 lane swaps in its own sentence (pause and
+           v2 gate wording); the v1 default text below stays verbatim. -->
+      <span id="freeze-text">Feed frozen. Borrow, remove collateral and liquidate refuse until two sources are fresh again. Repay, withdraw and faucet stay open.</span>
       <span class="rail-why" id="freeze-reason"></span>
     </div>
 
@@ -61,21 +89,82 @@ const links = [
 
     <footer class="foot" data-qa-container="footer">
       <div class="wrap foot-in">
-        <!-- copy specimen context 12, verbatim -->
-        <p>We freeze before we lie. · Onyx testnet · every receipt in the open · prior art: ale_lend and Tapster, cited with respect</p>
+        <!-- owner decision 2026-12-14: the motto is gone from public copy;
+             the footer keeps the chain name, the receipt promise and the
+             prior-art citation, specimen context 12 minus the motto. -->
+        <p><span id="foot-chain">Onyx testnet</span> · every receipt in the open · prior art: ale_lend and Tapster, cited with respect</p>
         <p>
           <a href="https://github.com/Valorian0108/the_waag" rel="noopener">Contract receipts</a>
           <span aria-hidden="true">·</span>
-          <span id="foot-status">Reading Onyx…</span>
+          <span id="foot-status">Reading the chain…</span>
         </p>
       </div>
     </footer>
 
     <script>
       // Navbar connect: real injected-provider calls (docs.adena.app, 2026-12-03).
-      import { connectWallet } from "../lib/wallet.js";
+      import { connectWallet, autoConnect } from "../lib/wallet.js";
+      import { getChain, getChainKey, setChain } from "../lib/chains.js";
+      const chain = getChain();
       const btn = document.getElementById("connect-btn");
       const note = document.getElementById("wallet-note");
+      const csw = document.getElementById("chain-switch");
+      const cbtn = document.getElementById("chain-btn");
+      const clist = document.getElementById("chain-list");
+      const footChain = document.getElementById("foot-chain");
+      // Custom listbox chain switcher (owner decision 2026-12-14): the open
+      // popup of a native select is OS-drawn and cannot carry the site style,
+      // so the switcher is a button plus a role=listbox panel. Picking another
+      // chain reloads, exactly like the old select's change handler.
+      function chainOptions() { return Array.from(clist.querySelectorAll('[role="option"]')); }
+      function chainOpen(open) {
+        clist.hidden = !open;
+        csw.setAttribute("data-open", open ? "true" : "false");
+        cbtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) {
+          const cur = clist.querySelector('[data-chain="' + getChainKey() + '"]');
+          (cur || chainOptions()[0]).focus();
+        }
+      }
+      function chainPick(li) {
+        const key = li.getAttribute("data-chain");
+        chainOpen(false);
+        cbtn.focus();
+        if (key && key !== getChainKey()) { setChain(key); location.reload(); }
+      }
+      if (cbtn && clist && csw) {
+        const clabel = document.getElementById("chain-label");
+        if (clabel) clabel.textContent = chain.label;
+        chainOptions().forEach((li) => {
+          li.setAttribute("aria-selected", li.getAttribute("data-chain") === getChainKey() ? "true" : "false");
+        });
+        cbtn.addEventListener("click", () => chainOpen(clist.hidden));
+        cbtn.addEventListener("keydown", (ev) => {
+          if (ev.key === "ArrowDown" && clist.hidden) { ev.preventDefault(); chainOpen(true); }
+        });
+        clist.addEventListener("click", (ev) => {
+          const li = ev.target.closest ? ev.target.closest('[role="option"]') : null;
+          if (li) chainPick(li);
+        });
+        clist.addEventListener("keydown", (ev) => {
+          const opts = chainOptions();
+          const i = opts.indexOf(document.activeElement);
+          if (ev.key === "ArrowDown") { ev.preventDefault(); opts[(i + 1) % opts.length].focus(); }
+          else if (ev.key === "ArrowUp") { ev.preventDefault(); opts[(i - 1 + opts.length) % opts.length].focus(); }
+          else if (ev.key === "Escape") { ev.preventDefault(); chainOpen(false); cbtn.focus(); }
+          else if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); if (i >= 0) chainPick(opts[i]); }
+        });
+        document.addEventListener("click", (ev) => {
+          if (!clist.hidden && !csw.contains(ev.target)) chainOpen(false);
+        });
+      }
+      // Session persistence (owner observation 2026-12-14): Adena remembers the
+      // approval per origin, and AddEstablish answers 4001 ALREADY_CONNECTED
+      // without a popup, so a page load may restore the wallet silently. Only
+      // visitors who connected earlier in this tab session are auto-restored;
+      // a first visit never gets an unsolicited popup.
+      autoConnect();
+      if (footChain) footChain.textContent = chain.label;
       function showNote(text) {
         if (!note) return;
         note.textContent = text;
@@ -88,8 +177,8 @@ const links = [
         const w = e.detail;
         if (w && w.address) {
           paint(w.address);
-          if (w.chainId && w.chainId !== "onyx-1") {
-            showNote("Adena is on " + w.chainId + ". Signing will ask Adena to switch to Onyx (onyx-1) first.");
+          if (w.chainId && w.chainId !== chain.chainId) {
+            showNote("Adena is on " + w.chainId + ". Signing will ask it to switch to " + chain.chainId + ".");
           } else if (note) {
             note.hidden = true;
           }

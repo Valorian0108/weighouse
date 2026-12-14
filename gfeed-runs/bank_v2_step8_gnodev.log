@@ -1,0 +1,208 @@
+=== bank v2 step 8 gnodev rehearsal: 2026-12-13 22:11:29 +0100 ===
+
+=== 0. unit gates (bank fmt, lint, tests; cdpmath fmt, lint, tests) ===
+BANK_FMT_EXIT=0
+BANK_LINT_EXIT=0
+ok      . 	8.90s
+BANK_TEST_EXIT=0
+CDPMATH_FMT_EXIT=0
+CDPMATH_LINT_EXIT=0
+ok      . 	4.22s
+CDPMATH_TEST_EXIT=0
+
+=== 1. start gnodev (fresh chain) ===
+gnodev pid 515
+node ready after ~6s
+
+=== 2. deploy proven stack ===
+-- [2/2] DEPLOY: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0 (gas-wanted 42883813)
+   tx: OK!
+   tx: HEIGHT:     3
+   sim: --= Error =--
+   sim:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:--= Error =--
+   sim: Data: std.UnauthorizedError{abciError:std.abciError{}}
+   sim: --= /Error =--
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0 (gas-wanted 132000000)
+   tx: OK!
+   tx: HEIGHT:     3
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0 (gas-wanted 80847174)
+   tx: OK!
+   tx: HEIGHT:     5
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 (gas-wanted 130921077)
+   tx: OK!
+   tx: HEIGHT:     7
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v1 (gas-wanted 80890483)
+   tx: OK!
+   tx: HEIGHT:     9
+-- [2/2] DEPLOY: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/lendmath/v0 (gas-wanted 93963705)
+
+=== 3. fund feeders and demo-bob ===
+demo-bob address: g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+  [send alice -> g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 20000000ugnot] OK! HEIGHT:     5 
+  [send alice -> g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh 20000000ugnot] OK! HEIGHT:     7 
+  [send alice -> g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw 20000000ugnot] OK! HEIGHT:     9 
+  [send alice -> g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d 2200000000ugnot] OK! HEIGHT:     11 
+
+=== 4. oracle at 0.045 ===
+  [sim] OK! GAS USED:   4509618 
+  [tx]  OK! HEIGHT:     13 
+  [sim] OK! GAS USED:   5092024 
+  [tx]  OK! HEIGHT:     15 
+  [sim] OK! GAS USED:   5630542 
+  [tx]  OK! HEIGHT:     17 
+  [sim] OK! GAS USED:   7478361 
+  [tx]  OK! HEIGHT:     19 
+  [sim] OK! GAS USED:   7614829 
+  [tx]  OK! HEIGHT:     21 
+
+=== 5. deploy cdpmath and bank/v2 ===
+-- addpkg gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0 attempt 1 (gas-wanted 90000000, fee 2250000ugnot)
+   tx: OK!
+   tx: HEIGHT:     23
+-- addpkg gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2 attempt 1 (gas-wanted 400000000, fee 10000000ugnot)
+   tx: OK!
+   tx: HEIGHT:     25
+
+=== 6. core flow: bob mints 10 WUSD / 1000 GNOT, saves 1, repeat-mints 5 (FV1 accounting) ===
+  [sim -send 1000000000ugnot] OK! GAS USED:   15686985 
+  [tx  -send 1000000000ugnot] OK! HEIGHT:     27 
+  [bob debt after first mint] height: 0 data: (10100000 int64)
+  PASS: bob debt after first mint = 10100000
+  [reserve holds the whole fee while no shares exist] height: 0 data: (100000 int64)
+  PASS: reserve holds the whole fee while no shares exist = 100000
+  [supply after first mint] height: 0 data: (10100000 int64)
+  PASS: supply after first mint = 10100000
+  [sim] OK! GAS USED:   8283093 
+  [tx]  OK! HEIGHT:     29 
+  [bob shares] height: 0 data: (1000000 int64)
+  PASS: bob shares = 1000000
+  [sim -send 1000000000ugnot] OK! GAS USED:   16320160 
+  [tx  -send 1000000000ugnot] OK! HEIGHT:     31 
+  [bob debt after repeat mint (10.1 + 5.05)] height: 0 data: (15150000 int64)
+  PASS: bob debt after repeat mint (10.1 + 5.05) = 15150000
+  [pool WUSD after 90 percent fee cut] height: 0 data: (1045000 int64)
+  PASS: pool WUSD after 90 percent fee cut = 1045000
+  [reserve WUSD after repeat mint] height: 0 data: (105000 int64)
+  PASS: reserve WUSD after repeat mint = 105000
+  [supply equals all minted minus nothing burned] height: 0 data: (15150000 int64)
+  PASS: supply equals all minted minus nothing burned = 15150000
+
+=== 7. caps and coin guards refuse (FV3 included) ===
+  [per-position cap on a 1000 WUSD request] GAS USED:   10785234 --= Error =-- Data: bank v2: per-position cap - total debt would be 1025150000 micro-WUSD, cap is 1000000000 
+  PASS: per-position cap on a 1000 WUSD request refused (per-position cap)
+  [pause with attached coins] GAS USED:   2022223 --= Error =-- Data: bank v2: Pause takes no coins 
+  PASS: pause with attached coins refused (takes no coins)
+  [the refused pause set nothing] height: 0 data: (false bool)
+  PASS: the refused pause set nothing = false
+
+=== 8. short pause matrix: new risk stops, exits stay open ===
+  [sim] OK! GAS USED:   2684684 
+  [tx]  OK! HEIGHT:     33 
+  [paused] height: 0 data: (true bool)
+  PASS: paused = true
+  [mint while paused] GAS USED:   1811086 --= Error =-- Data: bank v2: Mint refused while the bank is paused 
+  PASS: mint while paused refused (paused)
+  [sim] OK! GAS USED:   7790028 
+  [tx]  OK! HEIGHT:     35 
+  [debt after paused repay] height: 0 data: (15100000 int64)
+  PASS: debt after paused repay = 15100000
+  [sim] OK! GAS USED:   2349426 
+  [tx]  OK! HEIGHT:     37 
+  [unpaused] height: 0 data: (false bool)
+  PASS: unpaused = false
+
+=== 9. D2 live: split fresh pair refuses atomically, then self-heals ===
+-- shorten the staleness window through the oracle's own admin SetConfig
+  [sim] OK! GAS USED:   3998130 
+  [tx]  OK! HEIGHT:     39 
+-- pump 22 blocks so the published median goes stale (window is 20)
+-- every source is stale now: GetPrice refuses with its no-quorum message
+  [GetPrice after pump] Log: --= Error =-- Data: errors.FmtError{format:"oracle: not enough fresh sources to answer", args:[]interface {}(nil)} Msg Traces:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - VM panic: oracle: not enough fresh so
+  PASS: GetPrice refuses with no fresh sources
+-- kucoin returns at 45000, kraken disagrees at 90000: both stored (O23 stand-aside), no publish
+  [sim] OK! GAS USED:   7157189 
+  [tx]  OK! HEIGHT:     85 
+  [sim] OK! GAS USED:   6578216 
+  [tx]  OK! HEIGHT:     87 
+  PASS: two fresh sources at the raw precheck
+  [GetPrice during split] Log: --= Error =-- Data: errors.FmtError{format:"oracle: published median is stale", args:[]interface {}(nil)} Msg Traces:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - VM panic: oracle: published median is stale St
+  PASS: GetPrice still refuses the split pair
+  PASS: bank dashboard still renders OPEN
+-- every price-dependent entry refuses with the ORACLE's stale message,
+--   and NOT with the bank's frozen message: that is D2 live (precheck passed,
+--   the GetPrice call is the trust anchor, the refusal aborts the whole tx)
+  PASS: mint refuses on the oracle stale message
+  PASS: the bank frozen-feed gate did not fire (precheck saw fresh=2)
+  [remove collateral during split feed] GAS USED:   9671949 --= Error =-- Data: oracle: published median is stale 
+  PASS: remove collateral during split feed refused (stale)
+  [liquidate during split feed] GAS USED:   9256096 --= Error =-- Data: oracle: published median is stale 
+  PASS: liquidate during split feed refused (stale)
+  [gnot repay during split feed] GAS USED:   9453482 --= Error =-- Data: oracle: published median is stale 
+  PASS: gnot repay during split feed refused (stale)
+  [bob debt untouched by the refusals] height: 0 data: (15100000 int64)
+  PASS: bob debt untouched by the refusals = 15100000
+  [bob collateral untouched by the refusals] height: 0 data: (2000000000 int64)
+  PASS: bob collateral untouched by the refusals = 2000000000
+-- the price-free exit stays open during the split feed
+  [sim] OK! GAS USED:   7541940 
+  [tx]  OK! HEIGHT:     89 
+  [debt after split-feed repay] height: 0 data: (15000000 int64)
+  PASS: debt after split-feed repay = 15000000
+-- self-heal: kraken rejoins 45000, the consistent pair republishes, no admin action
+  [sim] OK! GAS USED:   7237489 
+  [tx]  OK! HEIGHT:     91 
+  [GetPrice after heal] height: 0 data: (45000 gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0.Price) (91 int64)
+  PASS: GetPrice answers 45000 again
+  [sim -send 1000000000ugnot] OK! GAS USED:   16444509 
+  [tx  -send 1000000000ugnot] OK! HEIGHT:     93 
+  [alice debt after the heal] height: 0 data: (1010000 int64)
+  PASS: alice debt after the heal = 1010000
+-- restore the production configuration
+  [sim] OK! GAS USED:   3680342 
+  [tx]  OK! HEIGHT:     95 
+  PASS: oracle config restored to 300 blocks
+
+=== 10. custody reconciliation and final dashboard ===
+pool address: g1l0akqdc46xvvzg0j4kfewlzku5qmlzepfj9dqu
+  [pool balance] height: 0 data: "3000000000ugnot"
+  PASS: pool GNOT custody equals booked collateral (2000 bob + 1000 alice)
+  [supply after everything] height: 0 data: (16010000 int64)
+  PASS: supply after everything = 16010000
+  [reserve GNOT stays zero (no liquidations, no dust)] height: 0 data: (0 int64)
+  PASS: reserve GNOT stays zero (no liquidations, no dust) = 0
+   height: 0
+   data: # weighhouse bank v2
+   
+   chain height: 96
+   collateral:   GNOT, held at g1l0akqdc46xvvzg0j4kfewlzku5qmlzepfj9dqu
+   oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+   pause key:    g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+   parameters:   fixed at deploy; no setter
+   status:       OPEN
+   
+   ## Totals
+   
+   total debt:        16.010000 WUSD
+   pool WUSD:         1.054000 WUSD
+   savings shares:    1000000
+   reserve WUSD:      0.106000 WUSD
+   reserve GNOT:      0.000000 GNOT
+   bad debt:          0.000000 WUSD
+   collateral held:   3000.000000 GNOT
+   WUSD in existence: 16.010000 WUSD
+   
+   ## Positions
+   
+   | g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh | 1000.000000 GNOT | 1.010000 WUSD |
+  PASS: status OPEN
+  PASS: total debt 16.01
+  PASS: pool 1.054
+  PASS: reserve WUSD 0.106
+  PASS: shares 1000000
+  PASS: bad debt zero
+  PASS: collateral held 3000
+  PASS: supply 16.01
+
+=== 11. result ===
+OK! bank v2 step 8 proven on gnodev: repeat-mint ceiling accounting exact, caps enforced, pause refuses coins, split fresh pair refused atomically with the oracle stale message and self-healed
+REHEARSAL_DONE

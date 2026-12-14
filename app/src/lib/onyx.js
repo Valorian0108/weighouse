@@ -1,4 +1,5 @@
-// The Waag app — Onyx read path (ledger O33: direct browser to Onyx, no relay ever).
+// The Waag app - direct chain read path (ledger O33: direct browser read, no relay ever).
+// The chain is selected in chains.js; the realm paths are identical on both chains.
 // Plain ESM JS (no TypeScript, no dependencies) so Node can run the same parsers the
 // browser runs, which is what makes the Python cross-check (O43 layer 2) possible.
 //
@@ -6,7 +7,8 @@
 //   1. amino JSON: abci_query "height" MUST be a quoted string ("0"), bare 0 dies -32602.
 //   2. qrender payload lives at result.response.ResponseBase.Data (capitalized), NOT .value.
 
-export const RPC = "https://rpc.onyx.testnets.gno.land:443";
+import { getChain } from "./chains.js";
+
 export const ORACLE_RENDER_PATH =
   "gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1:";
 export const BANK_RENDER_PATH =
@@ -15,6 +17,11 @@ export const BANK_RENDER_PATH =
 // Onyx serves vm/qeval with access-control-allow-origin: *, and its own error
 // message teaches the data syntax: "<pkgpath>.<expression>" (dot, not newline).
 export const BANK_PKG = "gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v1";
+// Bank v2 (Step 9 lane): same namespace, the CDP surface proven in Step 8
+// (gfeed/docs/BANK_V2_SECURITY.md). Same realm paths on both chains, like v1.
+export const BANK_V2_RENDER_PATH =
+  "gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2:";
+export const BANK_V2_PKG = "gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2";
 
 async function abciQuery(method, data, fetchImpl, tries, delayMs) {
   const body = {
@@ -26,7 +33,7 @@ async function abciQuery(method, data, fetchImpl, tries, delayMs) {
   let lastErr = null;
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetchImpl(RPC + "/", {
+      const r = await fetchImpl(getChain().rpcUrl + "/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
@@ -58,6 +65,11 @@ export async function qeval(expr, fetchImpl = fetch, tries = 3, delayMs = 4000) 
   return abciQuery("vm/qeval", BANK_PKG + "." + expr, fetchImpl, tries, delayMs);
 }
 
+// qeval against the v2 realm: per-position views and the v2 PoolSnapshot.
+export async function qevalV2(expr, fetchImpl = fetch, tries = 3, delayMs = 4000) {
+  return abciQuery("vm/qeval", BANK_V2_PKG + "." + expr, fetchImpl, tries, delayMs);
+}
+
 // txProof: the cometbft /tx endpoint on the same RPC. Proven live from the app
 // origin 2026-12-03 (M8.6 liquidation hash returned height 1599754). Broadcast
 // results hand us base64 hashes; /tx wants 0xHEX, hence b64ToHex. A hash the
@@ -70,11 +82,19 @@ export function b64ToHex(b64) {
   for (let i = 0; i < bin.length; i++) s += bin.charCodeAt(i).toString(16).padStart(2, "0");
   return s.toUpperCase();
 }
+// Adena has handed us both encodings across versions: base64 in the M8.6
+// proofs, plain hex for the owner's Step 10 signatures (2026-12-14). The /tx
+// endpoint wants 0xHEX, so detect hex first and only decode when it is base64.
+export function hashToHex(h) {
+  const s = String(h || "").trim();
+  if (/^[0-9a-fA-F]{64}$/.test(s)) return s.toUpperCase();
+  return b64ToHex(s);
+}
 export async function txProof(hashB64, fetchImpl = fetch, tries = 3, delayMs = 4000) {
   let lastErr = null;
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetchImpl(RPC + "/tx?hash=0x" + b64ToHex(hashB64));
+      const r = await fetchImpl(getChain().rpcUrl + "/tx?hash=0x" + hashToHex(hashB64));
       if (!r.ok) throw new Error("http " + r.status);
       const j = await r.json();
       if (j.error) {
@@ -134,7 +154,7 @@ export async function readSaverState(addr, fetchImpl = fetch) {
 }
 
 export async function rpcStatus(fetchImpl = fetch) {
-  const r = await fetchImpl(RPC + "/status");
+  const r = await fetchImpl(getChain().rpcUrl + "/status");
   if (!r.ok) throw new Error("status http " + r.status);
   const j = await r.json();
   return {
@@ -233,5 +253,113 @@ export function parseBankRender(text) {
     borrowAprPct: rates ? rates[2] : null,
     ratePerBlockPpb: rates ? Number(rates[3]) : null,
     vaults,
+  };
+}
+
+// ---- Bank v2 dashboard parser ------------------------------------------------
+// Parses the render output of bank/v2. Shapes verified against render.gno
+// (primary source, read 2026-12-14) and the fixtures captured from a fresh
+// gnodev chain (app/qa/fixtures/gnodev-bank-v2-*.txt). Differences from v1:
+// the status line reads OPEN or PAUSED, the totals are labeled differently,
+// and position rows carry stored numbers only (collateral and debt); any
+// health figure is computed in the page from the oracle price and the
+// cdpmath.js mirror, exactly like the chain computes it.
+export function parseBankV2Render(text) {
+  const g = (re) => text.match(re);
+  const height = g(/^chain height: (\d+)/m);
+  const cust = g(/^collateral:\s+GNOT, held at (g1[a-z0-9]+)/m);
+  const oracle = g(/^oracle:\s+(gno\.land\/\S+)/m);
+  const pauseKey = g(/^pause key:\s+(g1[a-z0-9]+)/m);
+  const status = g(/^status:\s+(OPEN|PAUSED)(.*)$/m);
+  const debt = g(/^total debt:\s+([0-9.]+) WUSD/m);
+  const pool = g(/^pool WUSD:\s+([0-9.]+) WUSD/m);
+  const shares = g(/^savings shares:\s+(\d+)/m);
+  const resW = g(/^reserve WUSD:\s+([0-9.]+) WUSD/m);
+  const resG = g(/^reserve GNOT:\s+([0-9.]+) GNOT/m);
+  const bad = g(/^bad debt:\s+([0-9.]+) WUSD/m);
+  const coll = g(/^collateral held:\s+([0-9.]+) GNOT/m);
+  const exist = g(/^WUSD in existence: ([0-9.]+) WUSD/m);
+  const positions = [];
+  const rowRe = /^\| (g1[a-z0-9]+) \| ([0-9.]+) GNOT \| ([0-9.]+) WUSD \|$/gm;
+  let m;
+  while ((m = rowRe.exec(text)) !== null) {
+    positions.push({ addr: m[1], collateral: m[2], debt: m[3] });
+  }
+  return {
+    chainHeight: height ? Number(height[1]) : null,
+    poolAddr: cust ? cust[1] : null,
+    oraclePath: oracle ? oracle[1] : null,
+    pauseKey: pauseKey ? pauseKey[1] : null,
+    paused: status ? status[1] === "PAUSED" : null,
+    statusText: status ? (status[1] + status[2]).trim() : null,
+    noPositions: /^\(no open positions\)/m.test(text),
+    totals: {
+      totalDebtMicro: debt ? microFromFormatted(debt[1]) : null,
+      poolWusdMicro: pool ? microFromFormatted(pool[1]) : null,
+      totalShares: shares ? Number(shares[1]) : null,
+      reserveWusdMicro: resW ? microFromFormatted(resW[1]) : null,
+      reserveGnotUgnot: resG ? microFromFormatted(resG[1]) : null,
+      badDebtMicro: bad ? microFromFormatted(bad[1]) : null,
+      collateralUgnot: coll ? microFromFormatted(coll[1]) : null,
+      existenceMicro: exist ? microFromFormatted(exist[1]) : null,
+    },
+    positions,
+  };
+}
+
+// qeval prints one returned value per line: "(45000 int64)", and the v2
+// PoolSnapshot ends with a bool: "(false bool)". parseInt64Tuple picks the
+// int64s in order; this reads the trailing flag.
+export function parseTrailingBool(text) {
+  const m = /\((true|false) bool\)/.exec(text);
+  return m ? m[1] === "true" : null;
+}
+
+// PoolSnapshot -> the system fields both v2 readers share. Field order per
+// views.gno: (totalCollateral, totalDebt, poolWusd, shares, reserveWusd,
+// reserveGnot, badDebt int64, paused bool).
+function systemFromSnapshotV2(snap) {
+  const s = parseInt64Tuple(snap);
+  return {
+    totalCollateralUgnot: s[0],
+    totalDebtMicro: s[1],
+    poolWusdMicro: s[2],
+    totalShares: s[3],
+    reserveWusdMicro: s[4],
+    reserveGnotUgnot: s[5],
+    badDebtMicro: s[6],
+    paused: parseTrailingBool(snap),
+  };
+}
+
+// System-only read for visitors with no wallet connected: totals, share-price
+// inputs and the pause flag. Read-only, one round trip.
+export async function readSystemStateV2(fetchImpl = fetch) {
+  return systemFromSnapshotV2(await qevalV2("PoolSnapshot()", fetchImpl));
+}
+
+// One round trip set for the v2 lane: system totals (share price, pause flag)
+// plus the connected visitor's own position, savings and WUSD balance. All
+// read-only.
+export async function readCdpStateV2(addr, fetchImpl = fetch) {
+  const [snap, coll, debt, shares, sav, wusd] = await Promise.all([
+    qevalV2("PoolSnapshot()", fetchImpl),
+    qevalV2('CollateralOf(address("' + addr + '"))', fetchImpl),
+    qevalV2('DebtOf(address("' + addr + '"))', fetchImpl),
+    qevalV2('SaverSharesOf(address("' + addr + '"))', fetchImpl),
+    qevalV2('SavingsBalanceOf(address("' + addr + '"))', fetchImpl),
+    qevalV2('BalanceOf(address("' + addr + '"))', fetchImpl),
+  ]);
+  const one = (t) => {
+    const v = parseInt64Tuple(t);
+    return v.length ? v[0] : null;
+  };
+  return {
+    ...systemFromSnapshotV2(snap),
+    myCollateralUgnot: one(coll),
+    myDebtMicro: one(debt),
+    myShares: one(shares),
+    mySavingsMicro: one(sav),
+    myWusdMicro: one(wusd),
   };
 }

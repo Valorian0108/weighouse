@@ -1,0 +1,63 @@
+=== bank v2 step 9 QA chain: 2026-12-14 02:33:35 +0100 ===
+
+=== 1. start gnodev (fresh chain, stays up) ===
+gnodev pid 437
+node ready after ~5s
+
+=== 2. deploy proven stack ===
+-- [2/2] DEPLOY: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/feedmath/v0 (gas-wanted 42883813)
+   tx: OK!
+   tx: HEIGHT:     3
+   sim: --= Error =--
+   sim:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:--= Error =--
+   sim: Data: std.UnauthorizedError{abciError:std.abciError{}}
+   sim: --= /Error =--
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v0 (gas-wanted 132000000)
+   tx: OK!
+   tx: HEIGHT:     3
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v0 (gas-wanted 80847174)
+   tx: OK!
+   tx: HEIGHT:     5
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1 (gas-wanted 130921077)
+   tx: OK!
+   tx: HEIGHT:     7
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/demo/v1 (gas-wanted 80890483)
+   tx: OK!
+   tx: HEIGHT:     9
+-- [2/2] DEPLOY: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/lendmath/v0 (gas-wanted 93963705)
+
+=== 3. fund feeders and demo-bob ===
+demo-bob address: g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+  [send alice -> g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0 20000000ugnot] OK! HEIGHT:     5 
+  [send alice -> g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh 20000000ugnot] OK! HEIGHT:     7 
+  [send alice -> g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw 20000000ugnot] OK! HEIGHT:     9 
+  [send alice -> g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d 1200000000ugnot] OK! HEIGHT:     11 
+
+=== 4. oracle at 0.045 ===
+  [tx] OK! HEIGHT:     13 
+  [tx] OK! HEIGHT:     15 
+  [tx] OK! HEIGHT:     17 
+  [tx] OK! HEIGHT:     19 
+  [tx] OK! HEIGHT:     21 
+
+=== 5. deploy cdpmath and bank/v2 ===
+-- addpkg gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0 attempt 1 (gas-wanted 90000000, fee 2250000ugnot)
+   tx: OK!
+   tx: HEIGHT:     23
+-- addpkg gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2 attempt 1 (gas-wanted 400000000, fee 10000000ugnot)
+   tx: OK!
+   tx: HEIGHT:     25
+
+=== 6. bob mints 10 WUSD against 1000 GNOT, saves 1 ===
+  [tx -send 1000000000ugnot] OK! HEIGHT:     27 
+  [tx] OK! HEIGHT:     29 
+
+=== 7. verify the QA state ===
+status:       OPEN
+total debt:        10.100000 WUSD
+pool WUSD:         1.000000 WUSD
+collateral held:   1000.000000 GNOT
+| g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 1000.000000 GNOT | 10.100000 WUSD |
+BOBADDR=g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+OK! QA chain is up: oracle fresh at 45000, bank v2 OPEN, bob position 1000 GNOT / 10 WUSD, node stays running on http://127.0.0.1:26657
+QA_CHAIN_DONE

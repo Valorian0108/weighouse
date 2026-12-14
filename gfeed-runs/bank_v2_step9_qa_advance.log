@@ -1,0 +1,7 @@
+start height: 230
+progress 50 txs: ok=50 fail=0 height=327
+progress 100 txs: ok=100 fail=0 height=427
+progress 150 txs: ok=150 fail=0 height=527
+reached height 545 >= target 545
+final height: 545 (ok=158 fail=0)
+OK! chain advanced past the 300-block staleness window without a new price

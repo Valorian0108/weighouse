@@ -1,0 +1,16 @@
+=== step 10 owner wallet top-up: 2026-12-14 15:26:06 +0100 ===
+wallet before: data: "4935154ugnot"
+-- feeder-kucoin -> g1kyhz2wtpvjd3quhs4c28pe46zt39qqzvrg0g0n 32000000ugnot
+   sim: GAS USED:   934620  -> gw 1079486 fee 1349ugnot
+OK!
+HEIGHT:     1856528
+TX HASH:    QPxuPnyYfOKBGRkIUDLddnTrJT+EeB8TlrFwkrT9MnE=
+-- feeder-kraken -> g1kyhz2wtpvjd3quhs4c28pe46zt39qqzvrg0g0n 14000000ugnot
+   sim: GAS USED:   934637  -> gw 1079505 fee 1349ugnot
+OK!
+HEIGHT:     1856530
+TX HASH:    1SPP95t8PESwdhExCDh8NJLI1q/qS7t9Vrv1MerHUUQ=
+wallet after:  data: "50935154ugnot"
+kucoin after:  data: "4577494ugnot"
+kraken after:  data: "2022829ugnot"
+OK! owner wallet topped up with 46 GNOT for the Adena signature pass

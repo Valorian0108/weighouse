@@ -1,0 +1,9 @@
+ok   empty: 16 fields agree
+ok   active: 18 fields agree
+ok   paused: 18 fields agree
+ok   snapshot ints agree: [1000000000, 10100000, 1000000, 1000000, 100000, 0, 0]
+ok   snapshot bool agrees: False
+ok   bob views agree: [10100000, 1000000000, 1000000, 1000000, 9000000]
+exact pins: 30 checked
+FAILURES: 0
+OK! the app's v2 parser and the independent Python parser agree on every fixture field, and every pinned value matches the Step 8 accounting

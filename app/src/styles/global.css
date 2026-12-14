@@ -67,6 +67,43 @@ main :focus-visible { outline-color:var(--ink-on-green); }
 .navlinks a:hover { background:rgba(238,117,64,.28); } /* MOTION: nav pills fill toward orange */
 .navlinks a[aria-current="page"] { background:var(--orange); color:var(--ink); font-weight:700; }
 .nav-connect { margin-left:8px; }
+/* Chain switcher (Step 10, owner decision 2026-12-14): the closed control is a
+   ghost pill built from the same .btn .btn-ghost rules as Connect Adena, so the
+   two nav controls share one shape (owner: two different shapes side by side
+   read as unfinished). The open panel is a custom role=listbox card, because a
+   native select's popup is OS-drawn and cannot carry the site style. Keyboard:
+   Enter/Space opens, arrows move, Enter picks, Escape closes and returns focus. */
+.chain-switch { position:relative; display:inline-block; }
+.chain-btn .chain-dot { width:8px; height:8px; border-radius:50%; background:var(--green-60); box-shadow:0 0 0 3px rgba(246,243,236,.08); flex:none; }
+html[data-chain="mainnet"] .chain-btn .chain-dot { background:var(--orange); }
+html[data-chain="mainnet"] .chain-btn { box-shadow:inset 0 0 0 1px rgba(238,117,64,.65); }
+.chain-caret { width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent; border-top:5px solid currentColor; transition:transform var(--t-fast) var(--ease-out); } /* MOTION: caret turns with the open list */
+.chain-switch[data-open="true"] .chain-caret { transform:rotate(180deg); }
+.chain-list { position:absolute; top:calc(100% + 6px); right:0; z-index:40; min-width:100%; margin:0; padding:6px; list-style:none; background:var(--panel); border:1px solid var(--panel-edge); border-radius:var(--r-card); box-shadow:var(--shadow-card); }
+.chain-list [role="option"] { color:var(--ink); font:600 13px/1 var(--font-body); padding:10px 12px; border-radius:8px; cursor:pointer; white-space:nowrap; }
+.chain-list [role="option"]:hover, .chain-list [role="option"]:focus-visible { background:rgba(238,117,64,.28); color:var(--ink); outline:none; }
+.chain-list [role="option"][aria-selected="true"] { background:var(--orange); color:var(--ink); font-weight:700; }
+.chain-switch:focus-within { border-color:var(--orange); }
+html[data-chain="mainnet"] .chain-switch { border-color:rgba(238,117,64,.65); }
+[data-mainnet-only] { display:none !important; }
+html[data-chain="mainnet"] [data-mainnet-only] { display:block !important; }
+html[data-chain="mainnet"] [data-bank-only] { display:none !important; }
+html[data-chain="mainnet"] [data-onyx-only] { display:none !important; }
+/* Bank lane toggles (Step 9): v1 and v2 markup ship side by side; <html
+   data-bank> (set pre-paint from chains.js bankVersion) picks the lane, so a
+   chain can flip with a one-word profile change and no redeploy of markup. */
+[data-bank-v2-only] { display:none !important; }
+html[data-bank="v2"] [data-bank-v2-only] { display:block !important; }
+html[data-bank="v2"] [data-bank-v1-only] { display:none !important; }
+/* The hidden attribute must beat every lane and chain toggle above: the v2
+   liquidation lane ships hidden inside a v2-only panel, and the !important
+   display rules would otherwise paint it (Step 9 browser QA catch). These
+   selectors carry one more attribute than the toggles, so they win. */
+html[data-bank] [data-bank-v1-only][hidden],
+html[data-bank] [data-bank-v2-only][hidden],
+html[data-chain] [data-mainnet-only][hidden],
+html[data-chain] [data-onyx-only][hidden],
+html[data-chain] [data-bank-only][hidden] { display:none !important; }
 
 /* ---- buttons (DESIGN §4; text on orange is ink-navy: contrast catch, see report) ---- */
 .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 22px; border-radius:var(--r-pill); font-family:var(--font-body); font-weight:700; font-size:14px; border:0; cursor:pointer; text-decoration:none; transition:transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out), filter var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out); }
@@ -152,6 +189,8 @@ main :focus-visible { outline-color:var(--ink-on-green); }
 .sec-head { font-family:var(--font-display); font-size:clamp(26px,4vw,34px); font-weight:700; letter-spacing:-.02em; line-height:1.15; margin-bottom:6px; }
 .sec-sub { color:var(--green-78); font-size:14px; max-width:640px; margin-bottom:24px; }
 .fine { font-size:13px; line-height:1.6; color:var(--ink-70); margin-top:12px; }
+.path-link { display:flex; align-items:center; min-height:44px; color:var(--ink); font-size:13px; line-height:1.45; word-break:break-all; text-decoration:underline; text-decoration-color:rgba(28,36,64,.35); text-underline-offset:3px; }
+.path-link:hover { text-decoration-color:var(--ink); }
 .tline { margin-top:14px; font-size:12px; color:var(--ink-60); font-variant-numeric:tabular-nums; }
 .panel.err { box-shadow:inset 0 0 0 1px rgba(192,57,43,.45), var(--shadow-panel); }
 .panel.err h3 { color:var(--danger); }
@@ -173,13 +212,14 @@ main :focus-visible { outline-color:var(--ink-on-green); }
   .st { padding:3px 7px; font-size:11px; }
   .panel { padding:16px; }
   /* phone: the watcher's five columns cannot fit 326px of panel; rows become
-     two-column cards instead (O43 catch: escaper SPAN.st at 390) */
-  #vault-table thead { display:none; }
-  #vault-rows tr { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; padding:10px 0; border-top:1px solid var(--panel-edge); }
-  #vault-rows tr:first-child { border-top:0; }
-  #vault-rows td { border:0; padding:2px 0; }
-  #vault-rows td:first-child { grid-column:1 / -1; font-weight:700; }
-  #vault-rows td.num { text-align:left; }
+     two-column cards instead (O43 catch: escaper SPAN.st at 390). Step 9: the
+     v2 position table (#pos-table) gets the same card treatment. */
+  #vault-table thead, #pos-table thead { display:none; }
+  #vault-rows tr, #pos-rows tr { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; padding:10px 0; border-top:1px solid var(--panel-edge); }
+  #vault-rows tr:first-child, #pos-rows tr:first-child { border-top:0; }
+  #vault-rows td, #pos-rows td { border:0; padding:2px 0; }
+  #vault-rows td:first-child, #pos-rows td:first-child { grid-column:1 / -1; font-weight:700; }
+  #vault-rows td.num, #pos-rows td.num { text-align:left; }
 }
 .table tbody tr { transition:background-color var(--t-fast) var(--ease-out); } /* MOTION: rows tint 4% ink */
 .table tbody tr:hover { background:rgba(28,36,64,.04); }
@@ -255,6 +295,7 @@ main :focus-visible { outline-color:var(--ink-on-green); }
 .txcheck:hover { filter:brightness(1.25); }
 .txcheck[disabled] { opacity:.5; cursor:wait; }
 .txcheck-out { display:block; margin-top:6px; font-size:12.5px; font-variant-numeric:tabular-nums; }
+.txheight { font-variant-numeric:tabular-nums; }  /* receipt block number, filled from the chain after broadcast */
 .hf { height:8px; border-radius:var(--r-pill); background:rgba(28,36,64,.1); overflow:hidden; margin-top:14px; }
 .hf i { display:block; height:100%; width:0%; border-radius:var(--r-pill); transition:width var(--t-med) var(--ease-out), background-color var(--t-med) var(--ease-out); }
 .hf i.z-green { background:var(--ok); }
@@ -270,7 +311,7 @@ main :focus-visible { outline-color:var(--ink-on-green); }
 .st.vliq { background:rgba(192,57,43,.14); color:var(--danger); }
 .st.vfroz { background:rgba(238,117,64,.18); color:#9c4a1f; } /* darkened orange: #ee7540 on paper fails AA */
 /* M8.6 live-session owner catch: the Liquidate button sat glued under the
-   state pill; give it its own line with air. */
-#vault-table .liq-btn { margin-top:10px; }
+   state pill; give it its own line with air. Step 9: same for the v2 lane. */
+#vault-table .liq-btn, #pos-table .liq2-btn { margin-top:10px; }
 .btn-ghost.onpanel-btn { color:var(--ink-70); box-shadow:inset 0 0 0 1px rgba(28,36,64,.3); }
 .btn-ghost.onpanel-btn:hover { background:rgba(28,36,64,.06); }

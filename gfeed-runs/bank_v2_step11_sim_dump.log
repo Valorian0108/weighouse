@@ -1,0 +1,27 @@
+==================== gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0 ====================
+Enter password.
+
+OK!
+GAS WANTED: 90000000
+GAS USED:   37240654
+HEIGHT:     0
+EVENTS:     []
+INFO:       estimated gas usage: 37240654 (suggested, with 5% margin: 39102687), gas fee: 39103ugnot, current gas price: 1ugnot/1000gas
+
+TX HASH:    
+PKGPATH:    gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0
+----- source bytes: 27169 bytes across 1 non-test files -----
+==================== gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2 ====================
+Enter password.
+
+OK!
+GAS WANTED: 400000000
+GAS USED:   131082444
+HEIGHT:     0
+EVENTS:     []
+INFO:       estimated gas usage: 131082444 (suggested, with 5% margin: 137636567), gas fee: 137637ugnot, current gas price: 1ugnot/1000gas
+
+TX HASH:    
+PKGPATH:    gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2
+----- source bytes: 100652 bytes across 8 non-test files -----
+STEP11_SIMDUMP_DONE

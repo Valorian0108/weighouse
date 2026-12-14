@@ -1,0 +1,37 @@
+start median 45000; target below 16000 (bob liquidatable)
+  [tx SubmitPrice kucoin GNOT 40950] OK! 
+  [tx SubmitPrice kraken GNOT 40950] OK! 
+  step 1: submitted 40950, median now 40950
+  [tx SubmitPrice kucoin GNOT 37264] OK! 
+  [tx SubmitPrice kraken GNOT 37264] OK! 
+  step 2: submitted 37264, median now 37264
+  [tx SubmitPrice kucoin GNOT 33910] OK! 
+  [tx SubmitPrice kraken GNOT 33910] OK! 
+  step 3: submitted 33910, median now 33910
+  [tx SubmitPrice kucoin GNOT 30858] OK! 
+  [tx SubmitPrice kraken GNOT 30858] OK! 
+  step 4: submitted 30858, median now 30858
+  [tx SubmitPrice kucoin GNOT 28080] OK! 
+  [tx SubmitPrice kraken GNOT 28080] OK! 
+  step 5: submitted 28080, median now 28080
+  [tx SubmitPrice kucoin GNOT 25552] OK! 
+  [tx SubmitPrice kraken GNOT 25552] OK! 
+  step 6: submitted 25552, median now 25552
+  [tx SubmitPrice kucoin GNOT 23252] OK! 
+  [tx SubmitPrice kraken GNOT 23252] OK! 
+  step 7: submitted 23252, median now 23252
+  [tx SubmitPrice kucoin GNOT 21159] OK! 
+  [tx SubmitPrice kraken GNOT 21159] OK! 
+  step 8: submitted 21159, median now 21159
+  [tx SubmitPrice kucoin GNOT 19254] OK! 
+  [tx SubmitPrice kraken GNOT 19254] OK! 
+  step 9: submitted 19254, median now 19254
+  [tx SubmitPrice kucoin GNOT 17521] OK! 
+  [tx SubmitPrice kraken GNOT 17521] OK! 
+  step 10: submitted 17521, median now 17521
+  [tx SubmitPrice kucoin GNOT 15944] OK! 
+  [tx SubmitPrice kraken GNOT 15944] OK! 
+  step 11: submitted 15944, median now 15944
+  median below the 160% line
+median now: 15944
+OK! phase crash done

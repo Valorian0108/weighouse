@@ -1,0 +1,46 @@
+ok   [0] collateralValue [1600000000, 1000000] -> 1600000000
+ok   [1] collateralValue [999999999999, 10000000000] -> 9999999999990000
+ok   [2] collateralValue [0, 45000] -> 0
+ok   [3] mintingFee [1000000] -> 10000
+ok   [4] mintingFee [1000001] -> 10001
+ok   [5] mintingFee [1000000000] -> 10000000
+ok   [6] debtAfterMint [10000000] -> 10100000
+ok   [7] debtAfterMint [5000000] -> 5050000
+ok   [8] maxMint [1000000000, 45000, 0] -> 22277227
+ok   [9] maxMint [1000000000, 45000, 15150000] -> 7277227
+ok   [10] maxMint [2000000000, 45000, 45000000] -> 0
+ok   [11] healthFactor100 [0, 45000, 0] -> 1000000
+ok   [12] healthFactor100 [2000000000, 45000, 15150000] -> 371
+ok   [13] healthFactor100 [1600000000, 1000000, 1000000000] -> 100
+ok   [14] isLiquidatable [1600000000, 1000000, 1000000000] -> false
+ok   [15] isLiquidatable [1600000000, 1000000, 1000000001] -> true
+ok   [16] isLiquidatable [2000000000, 45000, 0] -> false
+ok   [17] maxRepayable [15100000] -> 7550000
+ok   [18] maxRepayable [1] -> 0
+ok   [19] maxRepayForCollateral [34718750, 16000] -> 505000
+ok   [20] seize [505000, 16000] -> 34718750
+ok   [21] gnotForWusdCeil [505000, 16000] -> 31562500
+ok   [22] splitFee [100000, 0, 0] -> 0|100000
+ok   [23] splitFee [50000, 1000000, 1000000] -> 45000|5000
+ok   [24] splitFee [1000000000, 1009990000, 10000000] -> 10000|999990000
+ok   [25] sharesForDeposit [1000000, 0, 0] -> 1000000
+ok   [26] sharesForDeposit [100000000, 1045000, 1000000] -> 95693779
+ok   [27] amountForWithdraw [1000000, 1045000, 1000000] -> 1045000
+ok   [28] amountForWithdraw [500000, 1045000, 1000000] -> 522500
+ok   [29] sharesForDeposit [1000000, 1000000000, 1] -> E:cdpmath: deposit mints zero shares
+ok   [30] sharesForDeposit [1000000000, 4900000000, 4900000000] -> E:cdpmath: share cap exceeded
+ok   [31] sharesForDeposit [1000000000, 5500000000, 4500000000] -> E:cdpmath: share cap exceeded
+ok   [32] sharesForDeposit [1000000000, 4900000000, 3900000000] -> E:cdpmath: pool excess cap exceeded
+ok   [33] sharesForDeposit [1000000, 5, 0] -> E:cdpmath: pool has WUSD but no shares
+ok   [34] sharesForDeposit [1000000, 100, 101] -> E:cdpmath: pool below shares
+ok   [35] amountForWithdraw [0, 0, 0] -> E:cdpmath: no shares to redeem
+ok   [36] amountForWithdraw [101, 200, 100] -> E:cdpmath: shares exceed total
+ok   [37] mintingFee [999999] -> E:cdpmath: amount must be >= 1 WUSD and <= 1,000 WUSD
+ok   [38] collateralValue [500000, 45000] -> E:cdpmath: collateral must be zero or >= 1 GNOT
+ok   [39] seize [0, 45000] -> E:cdpmath: repay out of range
+ok   [40] gnotForWusdCeil [0, 45000] -> E:cdpmath: wusd out of range
+ok   [41] splitFee [-1, 0, 0] -> E:cdpmath: fee out of range
+fixed cases: 42, random differential: 4000, mismatches: 0
+properties: 2000 draws x P1..P6, failures: 0
+FAILURES: 0
+OK! the app's cdpmath.js and the Python mirror of cdpmath.gno agree on every case, every refusal message and every property

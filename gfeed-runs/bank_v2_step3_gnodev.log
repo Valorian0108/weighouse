@@ -1,0 +1,70 @@
+=== bank v2 step 3 gnodev rehearsal: 2026-12-13 10:24:54 +0100 ===
+
+=== 0. unit gates (fmt, lint, tests) ===
+-- gno fmt -diff (must be empty)
+FMT_EXIT=0
+-- gno lint (must be quiet)
+LINT_EXIT=0
+-- gno test (must be ok)
+ok      . 	2.23s
+TEST_EXIT=0
+
+=== 1. start gnodev (fresh chain) ===
+gnodev pid 448
+
+=== 2. readiness probe ===
+node ready after ~4s
+
+=== 3. deploy cdpmath and bank/v2 ===
+-- addpkg gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0 attempt 1 (gas-wanted 90000000, fee 2250000ugnot)
+   tx: OK!
+   tx: HEIGHT:     3
+-- addpkg gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2 attempt 1 (gas-wanted 400000000, fee 10000000ugnot)
+   tx: HEIGHT:     0
+   tx: --= Error =--
+   tx: Data: unauthorized error
+   tx:     0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:--= Error =--
+-- addpkg gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2 attempt 2 (gas-wanted 400000000, fee 10000000ugnot)
+   tx: OK!
+   tx: HEIGHT:     3
+
+=== 4. empty dashboard render ===
+height: 0
+data: # weighhouse bank v2
+
+chain height: 4
+collateral:   GNOT, held at g1l0akqdc46xvvzg0j4kfewlzku5qmlzepfj9dqu
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+pause key:    g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+parameters:   fixed at deploy; no setter
+status:       OPEN
+
+## Totals
+
+total debt:        0.000000 WUSD
+pool WUSD:         0.000000 WUSD
+savings shares:    0
+reserve WUSD:      0.000000 WUSD
+reserve GNOT:      0.000000 GNOT
+bad debt:          0.000000 WUSD
+collateral held:   0.000000 GNOT
+WUSD in existence: 0.000000 WUSD
+
+## Positions
+
+(no open positions)
+  PASS: dashboard title
+  PASS: status open
+  PASS: zero supply
+  PASS: no positions
+  PASS: fixed parameters disclosed
+
+=== 5. pause key view ===
+height: 0
+data: ("g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh" .uverse.address)
+height: 0
+data: (false bool)
+
+=== 6. result ===
+OK! bank v2 deployed on gnodev and renders empty
+REHEARSAL_DONE

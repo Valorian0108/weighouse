@@ -109,37 +109,63 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <a class="btn btn-primary" href="/bank/">Open the bank</a>
           <a class="btn btn-ghost" href="#law">Read the law</a>
         </div>
-        <p class="stamp" id="hero-stamp">Reading Onyx…</p>
+        <p class="stamp" id="hero-stamp">Reading the chain…</p>
       </header>
     </div>
 
-    <section class="blk" id="bank">
+    <section class="blk" id="bank" data-bank-only>
       <div class="wrap">
         <span class="k">The bank</span>
         <h2>WUSD, lent against the weighed number</h2>
-        <p class="body">Deposit WUSD and earn 90% of what borrowers pay, or post GNOT collateral and draw against it. One pool, live on chain: <b id="w-supplied">—</b> WUSD supplied, <b id="w-borrowed">—</b> out the door, <b id="w-collateral">—</b> GNOT held as collateral, borrow APR now <b id="w-apr">—</b>. Your wallet signs every action. The site cannot move a micro.</p>
-        <div class="steps">
+        <p class="body" data-bank-v1-only>Deposit WUSD and earn 90% of what borrowers pay, or post GNOT collateral and draw against it. One pool, live on chain: <b id="w-supplied">—</b> WUSD supplied, <b id="w-borrowed">—</b> out the door, <b id="w-collateral">—</b> GNOT held as collateral, borrow APR now <b id="w-apr">—</b>. Your wallet signs every action. The site cannot move a micro.</p>
+        <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): v2 stats
+             sentence; the last two sentences reuse ratified v1 copy verbatim -->
+        <p class="body" data-bank-v2-only>Deposit WUSD and earn 90 percent of every minting fee, or post GNOT collateral and mint against it. One pool, live on chain: <b id="w2-pool">—</b> WUSD in the savings pool, <b id="w2-debt">—</b> WUSD of debt outstanding, <b id="w2-collateral">—</b> GNOT held as collateral, one-time minting fee <b id="w2-fee">1%</b>. Your wallet signs every action. The site cannot move a micro.</p>
+        <div class="steps" data-bank-v1-only>
           <div class="step"><span class="no">SAVERS</span><h3>Deposit, earn, leave anytime</h3><p>The rate is law: 10% APR when the pool sits idle, up to 100% when every dollar is lent. Withdraw returns principal plus your share of interest, to the micro.</p></div>
           <div class="step"><span class="no">BORROWERS</span><h3>Post GNOT, draw up to 70%</h3><p>Collateral is valued at the live median, never at a guess. Repay any time. The debt you owe is exact, floors and all, and the chain shows it to everyone.</p></div>
           <div class="step"><span class="no">WATCHERS</span><h3>Any vault, seen by all</h3><p>Every vault publishes its collateral, debt and health factor each block. A vault past 75% is repaired by whoever gets there first, owner included.</p></div>
         </div>
+        <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): v2 step cards -->
+        <div class="steps" data-bank-v2-only>
+          <div class="step"><span class="no">SAVERS</span><h3>Deposit, earn, leave anytime</h3><p>The pool earns 90 percent of every minting fee, so the share price rises as the bank is used and never falls. Withdraw returns your shares' WUSD, to the micro, even while the bank is paused.</p></div>
+          <div class="step"><span class="no">BORROWERS</span><h3>Post GNOT, mint up to 50%</h3><p>Collateral is valued at the live median, never at a guess. Each mint books a one-time fee of 1 percent. There is no interest and no due date, and the debt you owe is exact, floors and all.</p></div>
+          <div class="step"><span class="no">WATCHERS</span><h3>Any position, seen by all</h3><p>Every position publishes its collateral and debt each block. Below 160 percent collateral the position is repaired by whoever gets there first, owner included.</p></div>
+        </div>
       </div>
     </section>
 
-    <section class="blk" id="law">
+    <section class="blk" data-mainnet-only>
+      <div class="wrap">
+        <span class="k">The bank</span>
+        <h2>WUSD is not on mainnet yet</h2>
+        <p class="body">The GNOT-backed WUSD v2 is in design. Until it is live, the bank stays on Onyx testnet. Switch the network above to Onyx to use the v1 bank with test GNOT. The oracle above is already live on mainnet.</p>
+      </div>
+    </section>
+
+    <section class="blk" id="law" data-onyx-only>
       <div class="wrap">
         <span class="k">The law</span>
         <h2>Four numbers, compiled in, no admin override</h2>
-        <div class="laws">
+        <div class="laws" data-bank-v1-only>
           <div><b>70% / 75%</b><p>Borrow to 70% of collateral value; at 75% the vault turns liquidatable. The gap between them is the warning band.</p></div>
           <div><b>50%</b><p>Close factor. One liquidation repays at most half the debt, so no one can unwind a position in a single swing.</p></div>
           <div><b>110%</b><p>Seizure value. The liquidator takes collateral worth the repayment plus a tenth. That tenth pays the watchers.</p></div>
           <div><b>300 blocks</b><p>Staleness. Past it the oracle refuses, and Borrow, RemoveCollateral and Liquidate stop cold until fresh prices return.</p></div>
         </div>
+        <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): v2 law cards.
+             The 50% and 110% cards reuse the ratified v1 sentences verbatim;
+             both are exactly true of cdpmath.gno. -->
+        <div class="laws" data-bank-v2-only>
+          <div><b>200% / 160%</b><p>Mint to half your collateral's value; below 160 percent the position turns liquidatable. The gap between them is the warning band.</p></div>
+          <div><b>50%</b><p>Close factor. One liquidation repays at most half the debt, so no one can unwind a position in a single swing.</p></div>
+          <div><b>110%</b><p>Seizure value. The liquidator takes collateral worth the repayment plus a tenth. That tenth pays the watchers.</p></div>
+          <div><b>300 blocks</b><p>Staleness. Past it the oracle refuses, and Mint, RemoveCollateral, GNOT repayment and Liquidate stop cold until fresh prices return.</p></div>
+        </div>
       </div>
     </section>
 
-    <section class="blk" id="proof">
+    <section class="blk" id="proof" data-onyx-only>
       <div class="wrap">
         <span class="k">The proof</span>
         <h2>It has already run, on the live testnet</h2>
@@ -154,7 +180,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="wrap" style="padding-bottom:56px">
       <!-- Error state (DESIGN §6): plain reason + retry, never a silent void -->
       <div class="panel err" id="net-error" hidden>
-        <h3>Cannot read Onyx</h3>
+        <h3>Cannot read the chain</h3>
         <p class="fine" id="net-error-reason"></p>
         <p style="margin-top:14px"><button class="btn btn-primary" id="retry-btn" type="button">Try again</button></p>
       </div>
@@ -162,11 +188,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   </div>
 
   <script>
-    // Home live reads: browser straight to Onyx (ledger O33, no relay ever).
+    // Home live reads: browser straight to the selected chain (ledger O33, no relay ever).
     // Parsers are the exact modules proven by qa/crosscheck_*.py against fixtures.
-    import { qrender, parseOracleDashboard, parseBankRender, ORACLE_RENDER_PATH, BANK_RENDER_PATH } from "../lib/onyx.js";
+    import { qrender, parseOracleDashboard, parseBankRender, parseBankV2Render, ORACLE_RENDER_PATH, BANK_RENDER_PATH, BANK_V2_RENDER_PATH } from "../lib/onyx.js";
+    import { getChain, getBankVersion } from "../lib/chains.js";
     import { wireTxChecks } from "../lib/txcheck.js";
     wireTxChecks();
+
+    const chain = getChain();
+    // Step 9: which bank lane the selected chain runs (chains.js bankVersion).
+    const BANKV = getBankVersion();
 
     const $ = (id) => document.getElementById(id);
     const micro = (v) => (v == null ? "—" : (v / 1e6).toFixed(6));
@@ -200,7 +231,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       const freshN = o.sources.filter((s) => s.status === "FRESH").length;
       setText("hero-stamp", (o.getPriceStatus || "UNKNOWN") + " · " + freshN +
         " of 3 fresh · published at height " + o.publishedAtHeight +
-        " on onyx-1 · refuses below quorum 2");
+        " on " + chain.chainId + " · refuses below quorum 2");
     }
 
     function renderBank(b) {
@@ -221,18 +252,53 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       setText("w-apr", b.borrowAprPct || "—");
     }
 
+    // Bank v2 home card (Step 9): totals straight from the v2 render; the rail
+    // shows the pause and frozen-feed sentences, same as bank/watcher pages.
+    // COPY-PROPOSAL (Step 9, awaiting owner ratification): rail sentences.
+    function renderBankV2(b) {
+      lastBank = b;
+      const answering = !!(lastOracle && lastOracle.getPriceStatus === "ANSWERING");
+      const banner = $("freeze-banner");
+      if (banner) {
+        let text = null;
+        if (b.paused && !answering) text = "Bank paused and feed frozen. Mint, remove collateral, GNOT repayment and liquidate refuse. Repay with WUSD, add collateral and savings stay open.";
+        else if (b.paused) text = "Bank paused. Mint, remove collateral and liquidate refuse until the owner reopens. Repay with WUSD, add collateral and savings stay open.";
+        else if (!answering) text = "Feed frozen. Mint, remove collateral, GNOT repayment and liquidate refuse until two sources are fresh again. Repay with WUSD, add collateral and savings stay open.";
+        if (text) {
+          if (banner.hidden) { banner.hidden = false; banner.classList.remove("show"); void banner.offsetWidth; banner.classList.add("show"); }
+          setText("freeze-text", text);
+          setText("freeze-reason", "");
+        } else {
+          banner.hidden = true;
+          banner.classList.remove("show");
+        }
+      }
+      setText("w2-pool", micro(b.totals.poolWusdMicro));
+      setText("w2-debt", micro(b.totals.totalDebtMicro));
+      setText("w2-collateral", micro(b.totals.collateralUgnot));
+    }
+
     let busy = false;
     async function poll() {
       if (busy) return;
       busy = true;
       const errEl = $("net-error");
       try {
-        const [oText, bText] = await Promise.all([qrender(ORACLE_RENDER_PATH), qrender(BANK_RENDER_PATH)]);
+        const oText = await qrender(ORACLE_RENDER_PATH);
         renderOracle(parseOracleDashboard(oText));
-        renderBank(parseBankRender(bText));
+        if (chain.bankLive) {
+          if (BANKV === "v2") {
+            const bText = await qrender(BANK_V2_RENDER_PATH);
+            renderBankV2(parseBankV2Render(bText));
+          } else {
+            const bText = await qrender(BANK_RENDER_PATH);
+            renderBank(parseBankRender(bText));
+          }
+        }
         if (errEl) errEl.hidden = true;
         const t = new Date().toLocaleTimeString();
-        setText("foot-status", "Onyx · oracle height " + (lastOracle ? lastOracle.chainHeight : "—") + " · bank height " + (lastBank ? lastBank.chainHeight : "—") + " · checked " + t);
+        setText("foot-status", chain.short + " · oracle height " + (lastOracle ? lastOracle.chainHeight : "—") +
+          (chain.bankLive && lastBank ? " · bank " + (BANKV === "v2" ? "v2 " : "") + "height " + lastBank.chainHeight : "") + " · checked " + t);
       } catch (e) {
         if (errEl) { errEl.hidden = false; setText("net-error-reason", String((e && e.message) || e)); }
       } finally {

@@ -1,0 +1,46 @@
+=== bank v2 step 10 flows, phase heal: 2026-12-14 05:23:01 +0100 ===
+bob=g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+start median 39012; stepping up 9 percent toward 45000
+   tx: OK!
+   tx: HEIGHT:     1846489
+   tx: TX HASH:    E7LrHmAcp/RFYmMcVf68OHUhhJIdJN8/KWa/X7xBLks=
+   tx: OK!
+   tx: HEIGHT:     1846490
+   tx: TX HASH:    W2dbp65Y+fEvyYElbIXmFmUgssQj/G5jSKFlR7yiod4=
+  step 1: submitted 42523, median now 42523
+   tx: OK!
+   tx: HEIGHT:     1846492
+   tx: TX HASH:    MqAwAEtKNtYPvuZ1cZ2S8D2xb2ZeyHrLlW/p2XJXSZI=
+   tx: OK!
+   tx: HEIGHT:     1846493
+   tx: TX HASH:    IZlejJIL7D+HMF19HHXuwjkyMviELlZz57IpJf8RJPc=
+  step 2: submitted 45000, median now 45000
+  median 45000 is at or above target
+feed status:  ANSWERING, median 45000
+
+=== bank v2 render after phase heal ===
+data: # weighhouse bank v2
+
+chain height: 1846494
+collateral:   GNOT, held at g1l0akqdc46xvvzg0j4kfewlzku5qmlzepfj9dqu
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+pause key:    g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+parameters:   fixed at deploy; no setter
+status:       OPEN
+
+## Totals
+
+total debt:        0.000000 WUSD
+pool WUSD:         0.000000 WUSD
+savings shares:    0
+reserve WUSD:      0.000000 WUSD
+reserve GNOT:      0.000000 GNOT
+bad debt:          0.000000 WUSD
+collateral held:   0.000000 GNOT
+WUSD in existence: 0.000000 WUSD
+
+## Positions
+
+(no open positions)
+OK! phase heal done
+STEP10_FLOWS_DONE

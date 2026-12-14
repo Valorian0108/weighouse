@@ -1,0 +1,5 @@
+refresh at price 45000
+  [tx SubmitPrice kucoin GNOT 45000] OK! 
+  [tx SubmitPrice kraken GNOT 45000] OK! 
+median now: 45000
+OK! phase refresh done

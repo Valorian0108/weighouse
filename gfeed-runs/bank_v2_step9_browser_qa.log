@@ -1,0 +1,80 @@
+Bank v2 Step 9 (app v2 lane): browser QA against the local QA gnodev chain
+Date: 2026-12-14 (night session). Chain from build-scripts/bank_v2_step9_qa_chain.sh
+(receipt gfeed-runs/bank_v2_step9_qa_chain.log), same realm paths as Onyx will
+carry at Step 10. App served by astro dev on localhost:4321 with a TEMPORARY
+chains.js edit (onyx rpcUrl to 127.0.0.1:26657, bankVersion v2), reverted
+before commit. Wallet simulated by dispatching the waag:wallet CustomEvent
+with demo-bob g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d (1000 GNOT collateral,
+10.1 WUSD debt, 1000000 savings shares).
+
+PHASES (build-scripts/bank_v2_step9_qa_phase.sh, receipts beside it):
+  crash    median stepped 45000 -> 15944 in 9 percent steps (bank_v2_step9_qa_crash.log)
+  pause    owner Pause(true)
+  unpause  owner Pause(false)
+  restore  median stepped back to 45000 (bank_v2_step9_qa_restore.log)
+  advance  158 self-send txs, height 230 -> 545, no new price, feed crosses the
+           300-block staleness window (bank_v2_step9_qa_advance.log)
+  refresh  both feeders submit 45000 again (bank_v2_step9_qa_refresh.log)
+
+BROWSER MATRIX (in-app browser, tab on localhost:4321, console error-free in
+every state checked):
+  visitor, no wallet: html data-bank="v2"; cdp panel visible, v1 vault panel
+    display:none; footer "Onyx · oracle height 30 · bank v2 height 30".
+  connected, healthy (median 45000): position 1000.000000 GNOT / 10.100000 WUSD,
+    ratio 445.54%, max mint 12.277227 WUSD (fee-aware, matches cdpmath), health
+    factor 2.78 green bar 100%; saver 1000000 shares, 9.000000 WUSD balance,
+    share price 1.000000.
+  borrower forms: mint 5 (fee 0.05, debt2 15.15, hf2 1.85), mint 13 and 100
+    refused with the 200 percent sentence and the sign button disabled,
+    mint with 10 GNOT send row, repay 5, repay 20, repay-with-GNOT 1,
+    add 10, remove 900 refused; per-action field/row visibility exact.
+  saver forms: deposit 5 (5000000 shares), deposit 20 refused against the
+    9 WUSD balance, withdraw 0.5 (500000 shares, dust sentence path), all-shares
+    button fills 1.000000 and disables the input, withdraw 99 refused.
+  connected, liquidatable (median 15944): bank red zone, ratio 157.86%,
+    health factor 0.98 with the liquidatable sentence, max 0; watcher chip
+    "1 liquidatable right now", row LIQUIDATABLE with the Liquidate button,
+    lane numbers repay 5.050000 WUSD, seize 348.406924 GNOT (ceil of
+    5.05 * 1.1 / 0.015944), after 5.050000 WUSD.
+  paused: rail "Bank paused. ...", Mint and Remove collateral disabled with
+    the refusal sentence in title and note line, Repay with WUSD / Add /
+    savings open; watcher chip "liquidations paused", no Liquidate button.
+  frozen (height 546, 300+ blocks past the last SubmitPrice): rail
+    "Feed frozen. ...", ratio and max "not computed while the feed is frozen",
+    health factor sentence keeps collateral and debt visible as evidence,
+    Mint / Repay with GNOT / Remove disabled, Repay with WUSD / Add / savings
+    open; watcher chip "feed frozen", row FROZEN with "n/a (feed frozen)",
+    scan line "feed REFUSING (0 of 3 required fresh)"; home sources STALE.
+  refresh: banner hidden on all pages, ratio 445.54% and max 12.277227 back,
+    watcher chip "none liquidatable right now", scan ANSWERING, home FRESH.
+  no-Adena sign attempt: result box shows "Mint refused: Adena not found in
+    this browser. Nothing changed.", zero console errors.
+
+GEOMETRY (app/qa/layout-invariants.js via same-origin iframes at 1440, 1100,
+390 pixels, wallet connected where the lane needs it):
+  healthy, before the CSS fix below: bank 10/10, watcher 9/9, home 7/7.
+  frozen, after the CSS fix: bank 10/10, watcher 9/9, home 7/7, about 10/10,
+  all three widths, zero failures.
+
+BUGS FOUND AND FIXED IN THIS PASS:
+  1. global.css: the lane toggles (html[data-bank="v2"] [data-bank-v2-only]
+     display:block !important) painted the hidden v2 liquidation lane, because
+     !important display beat the hidden attribute. Fixed with higher-specificity
+     [hidden] rules for every lane and chain toggle; verified hidden in the
+     healthy and paused states and visible with exact numbers when liquidatable.
+  2. bank.astro refreshS2Confirm: refused saver cases printed hypothetical
+     negative share counts. Outcome cells now blank to em dashes whenever a
+     refusal is up; verified on withdraw 99 and deposit 20.
+
+GATES RERUN AFTER REVERTING THE TEMPORARY chains.js EDIT:
+  npm run build: 4 pages, Complete!
+  app/qa/copy_diff.py: OK! (zero unplanned strings)
+  app/qa/crosscheck_bank_v2_parse.py: OK! (30 exact pins, 0 failures)
+  app/qa/crosscheck_cdpmath_js.py: OK! (42 fixed, 4000 differential,
+    2000 property draws, 0 mismatches)
+
+Deferred: signing with a real wallet on Onyx (Onyx RPC down all session; v2 not
+deployed there yet). The lane's sign path is exercised up to the Adena handoff.
+
+OK! Step 9 browser QA complete: every v2 state renders, refuses and recovers
+exactly as the contract does, at every supported width.
