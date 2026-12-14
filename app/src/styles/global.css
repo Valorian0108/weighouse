@@ -70,8 +70,20 @@ main :focus-visible { outline-color:var(--ink-on-green); }
 .chain-switch { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 10px 0 12px; border:1px solid rgba(246,243,236,.28); border-radius:var(--r-pill); background:rgba(246,243,236,.08); }
 .chain-switch .chain-dot { width:8px; height:8px; border-radius:50%; background:var(--green-60); box-shadow:0 0 0 3px rgba(246,243,236,.08); flex:none; }
 html[data-chain="mainnet"] .chain-switch .chain-dot { background:var(--orange); }
-.chain-switch select { appearance:none; -webkit-appearance:none; background:transparent; border:0; color:var(--ink-on-green); font:600 13px/1 var(--font-body); padding:0 14px 0 0; cursor:pointer; outline:none; }
-.chain-switch select option { color:var(--ink); background:var(--panel); }
+/* Chain switcher (Step 10, owner decision 2026-12-14): a custom listbox, not a
+   native select. The open popup of a native select is drawn by the operating
+   system and cannot carry the site's style, so the switcher is a button plus a
+   role=listbox panel in the same ink-on-dark voice as the nav pills. Keyboard:
+   Enter/Space opens, arrows move, Enter picks, Escape closes and returns focus. */
+.chain-switch { position:relative; }
+.chain-btn { display:inline-flex; align-items:center; gap:6px; background:transparent; border:0; color:var(--ink-on-green); font:600 13px/1 var(--font-body); padding:0 2px 0 0; cursor:pointer; }
+.chain-btn:focus-visible { outline:2px solid var(--orange); outline-offset:3px; border-radius:4px; }
+.chain-caret { width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent; border-top:5px solid currentColor; transition:transform var(--t-fast) var(--ease-out); } /* MOTION: caret turns with the open list */
+.chain-switch[data-open="true"] .chain-caret { transform:rotate(180deg); }
+.chain-list { position:absolute; top:calc(100% + 6px); right:0; z-index:40; min-width:100%; margin:0; padding:6px; list-style:none; background:var(--panel); border:1px solid var(--panel-edge); border-radius:var(--r-card); box-shadow:var(--shadow-card); }
+.chain-list [role="option"] { color:var(--ink); font:600 13px/1 var(--font-body); padding:10px 12px; border-radius:8px; cursor:pointer; white-space:nowrap; }
+.chain-list [role="option"]:hover, .chain-list [role="option"]:focus-visible { background:rgba(238,117,64,.28); color:var(--ink); outline:none; }
+.chain-list [role="option"][aria-selected="true"] { background:var(--orange); color:var(--ink); font-weight:700; }
 .chain-switch:focus-within { border-color:var(--orange); }
 html[data-chain="mainnet"] .chain-switch { border-color:rgba(238,117,64,.65); }
 [data-mainnet-only] { display:none !important; }
@@ -284,6 +296,7 @@ html[data-chain] [data-bank-only][hidden] { display:none !important; }
 .txcheck:hover { filter:brightness(1.25); }
 .txcheck[disabled] { opacity:.5; cursor:wait; }
 .txcheck-out { display:block; margin-top:6px; font-size:12.5px; font-variant-numeric:tabular-nums; }
+.txheight { font-variant-numeric:tabular-nums; }  /* receipt block number, filled from the chain after broadcast */
 .hf { height:8px; border-radius:var(--r-pill); background:rgba(28,36,64,.1); overflow:hidden; margin-top:14px; }
 .hf i { display:block; height:100%; width:0%; border-radius:var(--r-pill); transition:width var(--t-med) var(--ease-out), background-color var(--t-med) var(--ease-out); }
 .hf i.z-green { background:var(--ok); }

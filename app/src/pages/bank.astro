@@ -249,7 +249,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     // (mirrored into <html data-bank> pre-paint) decides which lane is wired
     // and polled. The other lane's markup stays display:none.
     const BANKV = getBankVersion();
-    import { wireTxChecks } from "../lib/txcheck.js";
+    import { wireTxChecks, txHeightSpan, resolveTxHeights } from "../lib/txcheck.js";
     wireTxChecks();
     import { sharesForDeposit, amountForWithdraw, sharesForAmount, MAX_AMOUNT_MICRO } from "../lib/shares.js";
     import * as cdp from "../lib/cdpmath.js";
@@ -494,11 +494,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         const tx = '<code class="txhash">' + h + '</code><button type="button" class="txcheck" data-hash="' + h + '">Check on chain</button><span class="txcheck-out" aria-live="polite"></span>';
         const coll = collMicro(), debt = debtMicro();
         let text = "";
-        if (act === "borrow") text = "Borrowed " + fmt(amt) + " WUSD at block " + res.data.height + ". Transaction " + tx + " Your vault now holds " + fmt(coll) + " GNOT against " + fmt(debt + amt) + " WUSD of debt.";
-        else if (act === "repay") text = "Repaid up to " + fmt(Math.min(debt, amt)) + " WUSD at block " + res.data.height + ". Transaction " + tx + ".";
-        else if (act === "add") text = "Locked " + fmt(amt) + " GNOT as collateral at block " + res.data.height + ". Transaction " + tx + ".";
-        else text = "Removed " + fmt(amt) + " GNOT from collateral at block " + res.data.height + ". Transaction " + tx + ".";
+        if (act === "borrow") text = "Borrowed " + fmt(amt) + " WUSD at " + txHeightSpan(h) + ". Transaction " + tx + " Your vault now holds " + fmt(coll) + " GNOT against " + fmt(debt + amt) + " WUSD of debt.";
+        else if (act === "repay") text = "Repaid up to " + fmt(Math.min(debt, amt)) + " WUSD at " + txHeightSpan(h) + ". Transaction " + tx + ".";
+        else if (act === "add") text = "Locked " + fmt(amt) + " GNOT as collateral at " + txHeightSpan(h) + ". Transaction " + tx + ".";
+        else text = "Removed " + fmt(amt) + " GNOT from collateral at " + txHeightSpan(h) + ". Transaction " + tx + ".";
         box.innerHTML = '<p class="msg ok">' + text + "</p>";
+        resolveTxHeights(box);
         // DoContract returns at broadcast; the block lands ~5.7s later (Onyx).
         setTimeout(poll, 7000);
       } else {
@@ -649,11 +650,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         const h = String(res.data.hash || "");
         const tx = '<code class="txhash">' + h + '</code><button type="button" class="txcheck" data-hash="' + h + '">Check on chain</button><span class="txcheck-out" aria-live="polite"></span>';
         const text = {
-          faucet: "Minted " + fmt(amt) + " WUSD to your address at block " + res.data.height + ". Transaction " + tx,
-          deposit: "Deposited " + fmt(amt) + " WUSD at block " + res.data.height + ". Transaction " + tx + " Your shares rise with the pool.",
-          withdraw: "Withdrawal signed at block " + res.data.height + ". Transaction " + tx + " The chain burned your shares and paid the dollars.",
+          faucet: "Minted " + fmt(amt) + " WUSD to your address at " + txHeightSpan(h) + ". Transaction " + tx,
+          deposit: "Deposited " + fmt(amt) + " WUSD at " + txHeightSpan(h) + ". Transaction " + tx + " Your shares rise with the pool.",
+          withdraw: "Withdrawal signed at " + txHeightSpan(h) + ". Transaction " + tx + " The chain burned your shares and paid the dollars.",
         }[act];
         box.innerHTML = '<p class="msg ok">' + text + "</p>";
+        resolveTxHeights(box);
         setTimeout(poll, 7000);
       } else {
         const why = res && res.message ? res.message : "unknown reason";
@@ -933,7 +935,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         $("c2-field-gnot").hidden = !gnotIn;
         $("c2-field-amt").hidden = !wusdIn;
         // COPY-PROPOSAL (Step 9, awaiting owner ratification): field labels
-        $("c2-gnot-label").textContent = act === "mint" ? "GNOT to lock with this mint (optional)" : "Amount (GNOT)";
+        $("c2-gnot-label").textContent = act === "mint" ? "GNOT to lock with this mint" : "Amount (GNOT)";
         $("c2-amt-label").textContent = act === "mint" ? "WUSD to mint" : "Amount (WUSD)";
         $("c2-full-wrap").hidden = act !== "repaygnot";
         const gAmt = gnotIn ? amtFrom("c2-gnot") : null;
@@ -954,6 +956,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           $("c2-coll2").textContent = fmt(coll2) + " GNOT";
           let fee = null;
           if (wAmt == null) refuse = "Enter the WUSD amount to mint.";
+          // COPY-PROPOSAL (Step 10, awaiting owner ratification): mirrors the
+          // sentUGNOT gate. Mint always takes exactly one coin type, so a mint
+          // with zero attached GNOT panics on chain; the owner's Adena simulate
+          // caught this on 2026-12-14 before any signature.
+          else if (g <= 0) refuse = "Mint refused: the call must attach GNOT. Enter the GNOT to lock with this mint.";
           else {
             try { fee = Number(cdp.mintingFeeMicroWUSD(BigInt(wAmt))); }
             catch (e) { refuse = "Mint refused: " + strip(e) + "."; }
@@ -964,8 +971,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             debt2 = debt + wAmt + fee;
             $("c2-debt2").textContent = fmt(debt2) + " WUSD";
             // refusal order mirrors Mint in borrowing.gno: attached coins,
-            // per-position cap, system ceiling, then the 200 percent limit.
-            if (state.wallet && g > 0 && g > state.wallet.gnotMicro) refuse = "Mint refused: your wallet holds " + fmt(state.wallet.gnotMicro) + " GNOT.";
+            // collateral floor, per-position cap, system ceiling, 200 percent.
+            try { cdp.mustValidCollateral(BigInt(coll2)); } catch (e) { refuse = "Mint refused: " + strip(e) + "."; }
+            if (!refuse && state.wallet && g > state.wallet.gnotMicro) refuse = "Mint refused: your wallet holds " + fmt(state.wallet.gnotMicro) + " GNOT.";
             else if (debt2 > Number(cdp.PER_USER_DEBT_CAP_MICRO)) refuse = "Mint refused: per-position cap. Your total debt would be " + fmt(debt2) + " WUSD; the cap is 1000.000000 WUSD.";
             else if (sys.totalDebtMicro + wAmt + fee > Number(cdp.DEBT_CEILING_MICRO)) refuse = "Mint refused: system debt ceiling reached (5000.000000 WUSD).";
             else if (p != null && answering) {
@@ -1073,6 +1081,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         const gAmt = amtFrom("c2-gnot");
         const wAmt = amtFrom("c2-amt");
         if ((act === "mint" || act === "repay") && wAmt == null) return;
+        if (act === "mint" && (gAmt == null || gAmt <= 0)) return; // second wall: Mint must attach GNOT
         if ((act === "add" || act === "remove" || act === "repaygnot") && gAmt == null) return;
         const g = gAmt == null ? 0 : gAmt;
         const send = g > 0 ? g + "ugnot" : "";
@@ -1095,12 +1104,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           // COPY-PROPOSAL (Step 9, awaiting owner ratification): confirmations
           // with six decimals per the voice law.
           let text = "";
-          if (act === "mint") text = "Minted " + fmt(wAmt) + " WUSD at block " + res.data.height + (g > 0 ? " against " + fmt(g) + " GNOT of new collateral" : " against your locked collateral") + ". Transaction " + tx + " Your debt carries the amount plus the one-time fee of 1 percent.";
-          else if (act === "repay") text = "Repaid up to " + fmt(Math.min(myDebt(), wAmt)) + " WUSD at block " + res.data.height + ". Transaction " + tx + ".";
-          else if (act === "repaygnot") text = "GNOT repayment signed at block " + res.data.height + ". Transaction " + tx + " The chain valued " + fmt(g) + " GNOT at the live median, capped the repayment at your debt and refunded any excess.";
-          else if (act === "add") text = "Locked " + fmt(gAmt) + " GNOT as collateral at block " + res.data.height + ". Transaction " + tx + ".";
-          else text = "Removed " + fmt(gAmt) + " GNOT from collateral at block " + res.data.height + ". Transaction " + tx + ".";
+          if (act === "mint") text = "Minted " + fmt(wAmt) + " WUSD at " + txHeightSpan(h) + (g > 0 ? " against " + fmt(g) + " GNOT of new collateral" : " against your locked collateral") + ". Transaction " + tx + " Your debt carries the amount plus the one-time fee of 1 percent.";
+          else if (act === "repay") text = "Repaid up to " + fmt(Math.min(myDebt(), wAmt)) + " WUSD at " + txHeightSpan(h) + ". Transaction " + tx + ".";
+          else if (act === "repaygnot") text = "GNOT repayment signed at " + txHeightSpan(h) + ". Transaction " + tx + " The chain valued " + fmt(g) + " GNOT at the live median, capped the repayment at your debt and refunded any excess.";
+          else if (act === "add") text = "Locked " + fmt(gAmt) + " GNOT as collateral at " + txHeightSpan(h) + ". Transaction " + tx + ".";
+          else text = "Removed " + fmt(gAmt) + " GNOT from collateral at " + txHeightSpan(h) + ". Transaction " + tx + ".";
           box.innerHTML = '<p class="msg ok">' + text + "</p>";
+        resolveTxHeights(box);
           // DoContract returns at broadcast; the block lands seconds later.
           setTimeout(pollV2, 7000);
         } else {
@@ -1210,9 +1220,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           const tx = '<code class="txhash">' + h + '</code><button type="button" class="txcheck" data-hash="' + h + '">Check on chain</button><span class="txcheck-out" aria-live="polite"></span>';
           // confirmations reuse the ratified v1 deposit/withdraw sentences
           const text = act === "deposit"
-            ? "Deposited " + fmt(amt) + " WUSD at block " + res.data.height + ". Transaction " + tx + " Your shares rise with the pool."
-            : "Withdrawal signed at block " + res.data.height + ". Transaction " + tx + " The chain burned your shares and paid the dollars.";
+            ? "Deposited " + fmt(amt) + " WUSD at " + txHeightSpan(h) + ". Transaction " + tx + " Your shares rise with the pool."
+            : "Withdrawal signed at " + txHeightSpan(h) + ". Transaction " + tx + " The chain burned your shares and paid the dollars.";
           box.innerHTML = '<p class="msg ok">' + text + "</p>";
+        resolveTxHeights(box);
           setTimeout(pollV2, 7000);
         } else {
           const why = res && res.message ? res.message : "unknown reason";

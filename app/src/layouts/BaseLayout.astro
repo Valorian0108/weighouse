@@ -54,13 +54,17 @@ const links = [
           <a href={l.href} aria-current={l.id === current ? "page" : undefined}>{l.label}</a>
         ))}
       </div>
-      <label class="chain-switch" title="Network">
+      <div class="chain-switch" id="chain-switch" title="Network">
         <span class="chain-dot" aria-hidden="true"></span>
-        <select id="chain-select" aria-label="Network">
-          <option value="onyx">Onyx testnet</option>
-          <option value="mainnet">Mainnet</option>
-        </select>
-      </label>
+        <button id="chain-btn" class="chain-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Network">
+          <span id="chain-label">Onyx testnet</span>
+          <span class="chain-caret" aria-hidden="true"></span>
+        </button>
+        <ul id="chain-list" class="chain-list" role="listbox" aria-label="Network" hidden>
+          <li role="option" data-chain="onyx" aria-selected="true" tabindex="-1">Onyx testnet</li>
+          <li role="option" data-chain="mainnet" aria-selected="false" tabindex="-1">Mainnet</li>
+        </ul>
+      </div>
       <button id="connect-btn" class="btn btn-ghost nav-connect" type="button">Connect Adena</button>
     </nav>
 
@@ -97,20 +101,67 @@ const links = [
 
     <script>
       // Navbar connect: real injected-provider calls (docs.adena.app, 2026-12-03).
-      import { connectWallet } from "../lib/wallet.js";
+      import { connectWallet, autoConnect } from "../lib/wallet.js";
       import { getChain, getChainKey, setChain } from "../lib/chains.js";
       const chain = getChain();
       const btn = document.getElementById("connect-btn");
       const note = document.getElementById("wallet-note");
-      const sel = document.getElementById("chain-select");
+      const csw = document.getElementById("chain-switch");
+      const cbtn = document.getElementById("chain-btn");
+      const clist = document.getElementById("chain-list");
       const footChain = document.getElementById("foot-chain");
-      if (sel) {
-        sel.value = getChainKey();
-        sel.addEventListener("change", () => {
-          setChain(sel.value);
-          location.reload();
+      // Custom listbox chain switcher (owner decision 2026-12-14): the open
+      // popup of a native select is OS-drawn and cannot carry the site style,
+      // so the switcher is a button plus a role=listbox panel. Picking another
+      // chain reloads, exactly like the old select's change handler.
+      function chainOptions() { return Array.from(clist.querySelectorAll('[role="option"]')); }
+      function chainOpen(open) {
+        clist.hidden = !open;
+        csw.setAttribute("data-open", open ? "true" : "false");
+        cbtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) {
+          const cur = clist.querySelector('[data-chain="' + getChainKey() + '"]');
+          (cur || chainOptions()[0]).focus();
+        }
+      }
+      function chainPick(li) {
+        const key = li.getAttribute("data-chain");
+        chainOpen(false);
+        cbtn.focus();
+        if (key && key !== getChainKey()) { setChain(key); location.reload(); }
+      }
+      if (cbtn && clist && csw) {
+        const clabel = document.getElementById("chain-label");
+        if (clabel) clabel.textContent = chain.label;
+        chainOptions().forEach((li) => {
+          li.setAttribute("aria-selected", li.getAttribute("data-chain") === getChainKey() ? "true" : "false");
+        });
+        cbtn.addEventListener("click", () => chainOpen(clist.hidden));
+        cbtn.addEventListener("keydown", (ev) => {
+          if (ev.key === "ArrowDown" && clist.hidden) { ev.preventDefault(); chainOpen(true); }
+        });
+        clist.addEventListener("click", (ev) => {
+          const li = ev.target.closest ? ev.target.closest('[role="option"]') : null;
+          if (li) chainPick(li);
+        });
+        clist.addEventListener("keydown", (ev) => {
+          const opts = chainOptions();
+          const i = opts.indexOf(document.activeElement);
+          if (ev.key === "ArrowDown") { ev.preventDefault(); opts[(i + 1) % opts.length].focus(); }
+          else if (ev.key === "ArrowUp") { ev.preventDefault(); opts[(i - 1 + opts.length) % opts.length].focus(); }
+          else if (ev.key === "Escape") { ev.preventDefault(); chainOpen(false); cbtn.focus(); }
+          else if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); if (i >= 0) chainPick(opts[i]); }
+        });
+        document.addEventListener("click", (ev) => {
+          if (!clist.hidden && !csw.contains(ev.target)) chainOpen(false);
         });
       }
+      // Session persistence (owner observation 2026-12-14): Adena remembers the
+      // approval per origin, and AddEstablish answers 4001 ALREADY_CONNECTED
+      // without a popup, so a page load may restore the wallet silently. Only
+      // visitors who connected earlier in this tab session are auto-restored;
+      // a first visit never gets an unsolicited popup.
+      autoConnect();
       if (footChain) footChain.textContent = chain.label;
       function showNote(text) {
         if (!note) return;

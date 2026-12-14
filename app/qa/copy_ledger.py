@@ -261,11 +261,16 @@ DYNAMIC = [
     ("Refused on chain: ", "src/lib/txcheck.js"),
     ("the chain says no", "src/lib/txcheck.js"),
     ("Check failed: ", "src/lib/txcheck.js"),
+    # Step 10 fix: Adena answers at broadcast with no height, so receipts print
+    # a txHeightSpan placeholder and resolveTxHeights fills the real block from
+    # the chain (COPY-PROPOSAL, awaiting owner ratification).
+    ("block …", "src/lib/txcheck.js"),
+    ("block unconfirmed", "src/lib/txcheck.js"),
     # bank/watcher footer status (M8.8 fix, owner-approved)
     ("Onyx · oracle height ", "src/pages/bank.astro"),
     ("Onyx · oracle height ", "src/pages/watcher.astro"),
     # watcher.astro liquidation lane (M8.6)
-    ("Liquidation signed at block ", "src/pages/watcher.astro"),
+    ("Liquidation signed at ", "src/pages/watcher.astro"),  # Step 10 fix: the block number now arrives from txProof after broadcast, via txHeightSpan
     (" The row updates from the chain in a moment.", "src/pages/watcher.astro"),  # space-led since the full-hash block replaced "short." (verify pass 2026-12-03)
     ("Liquidate refused: ", "src/pages/watcher.astro"),
     (" Nothing changed.", "src/pages/watcher.astro"),
@@ -287,6 +292,7 @@ DYNAMIC = [
     ("Connect Adena to see your position.", "src/pages/bank.astro"),
     ("Mint refused while the bank is paused. Repay with WUSD, add collateral and savings stay open.", "src/pages/bank.astro"),
     ("Mint refused while the price feed is frozen. Repay with WUSD, add collateral and savings stay open.", "src/pages/bank.astro"),
+    ("Mint refused: the call must attach GNOT. Enter the GNOT to lock with this mint.", "src/pages/bank.astro"),  # Step 10 fix, COPY-PROPOSAL
     ("GNOT repayment refused while the price feed is frozen. Repay with WUSD stays open.", "src/pages/bank.astro"),
     ("Remove collateral refused while the bank is paused. Repay with WUSD, add collateral and savings stay open.", "src/pages/bank.astro"),
     ("Collateral removal refused while the price feed is frozen. Repay with WUSD, add collateral and savings stay open.", "src/pages/bank.astro"),
@@ -307,20 +313,20 @@ DYNAMIC = [
     ("Repay with WUSD burns your WUSD against the debt. It never takes more than you owe.", "src/pages/bank.astro"),
     ("Remove collateral returns GNOT only while the position stays at or above 200 percent.", "src/pages/bank.astro"),
     # bank.astro v2 borrower lane: field labels and confirm values
-    ("GNOT to lock with this mint (optional)", "src/pages/bank.astro"),
+    ("GNOT to lock with this mint", "src/pages/bank.astro"),  # Step 10 fix: the attach is not optional, sentUGNOT demands one coin type
     ("WUSD to mint", "src/pages/bank.astro"),
     (" WUSD (1 percent, one time)", "src/pages/bank.astro"),
     # bank.astro v2 borrower lane: confirmations
     ("Minted ", "src/pages/bank.astro"),
     (" Your debt carries the amount plus the one-time fee of 1 percent.", "src/pages/bank.astro"),
     ("Repaid up to ", "src/pages/bank.astro"),
-    ("GNOT repayment signed at block ", "src/pages/bank.astro"),
+    ("GNOT repayment signed at ", "src/pages/bank.astro"),  # Step 10 fix: height filled from the chain, see txHeightSpan
     (" The chain valued ", "src/pages/bank.astro"),
     (" GNOT at the live median, capped the repayment at your debt and refunded any excess.", "src/pages/bank.astro"),
     ("Locked ", "src/pages/bank.astro"),
-    (" GNOT as collateral at block ", "src/pages/bank.astro"),
+    (" GNOT as collateral at ", "src/pages/bank.astro"),  # Step 10 fix: height filled from the chain
     ("Removed ", "src/pages/bank.astro"),
-    (" GNOT from collateral at block ", "src/pages/bank.astro"),
+    (" GNOT from collateral at ", "src/pages/bank.astro"),  # Step 10 fix: height filled from the chain
     (" refused: ", "src/pages/bank.astro"),
     # bank.astro v2 saver lane
     ("Reading your savings from the chain.", "src/pages/bank.astro"),

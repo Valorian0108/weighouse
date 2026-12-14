@@ -141,7 +141,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     // Step 9: both watcher lanes ship in this page; chains.js bankVersion
     // (mirrored into <html data-bank> pre-paint) decides which one is wired.
     const BANKV = getBankVersion();
-    import { wireTxChecks } from "../lib/txcheck.js";
+    import { wireTxChecks, txHeightSpan, resolveTxHeights } from "../lib/txcheck.js";
     wireTxChecks();
     import { sendCall } from "../lib/wallet.js";
     import * as cdp from "../lib/cdpmath.js";
@@ -280,7 +280,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       if (res && res.code === 0 && res.status === "success" && res.data) {
         const h = String(res.data.hash || "");
         const tx = '<code class="txhash">' + h + '</code><button type="button" class="txcheck" data-hash="' + h + '">Check on chain</button><span class="txcheck-out" aria-live="polite"></span>';
-        box.innerHTML = '<p class="msg ok">Liquidation signed at block ' + res.data.height + ". Transaction " + tx + " The row updates from the chain in a moment.</p>";
+        box.innerHTML = '<p class="msg ok">Liquidation signed at ' + txHeightSpan(h) + ". Transaction " + tx + " The row updates from the chain in a moment.</p>";
+        resolveTxHeights(box);
         // DoContract returns at broadcast; the block lands ~5.7s later (Onyx).
         setTimeout(poll, 7000);
       } else {
@@ -498,7 +499,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           const h = String(res.data.hash || "");
           const tx = '<code class="txhash">' + h + '</code><button type="button" class="txcheck" data-hash="' + h + '">Check on chain</button><span class="txcheck-out" aria-live="polite"></span>';
           // confirmation reuses the ratified v1 sentence word for word
-          box.innerHTML = '<p class="msg ok">Liquidation signed at block ' + res.data.height + ". Transaction " + tx + " The row updates from the chain in a moment.</p>";
+          box.innerHTML = '<p class="msg ok">Liquidation signed at ' + txHeightSpan(h) + ". Transaction " + tx + " The row updates from the chain in a moment.</p>";
+        resolveTxHeights(box);
           // DoContract returns at broadcast; the block lands seconds later.
           setTimeout(pollV2W, 7000);
         } else {

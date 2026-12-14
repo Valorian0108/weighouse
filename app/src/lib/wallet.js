@@ -14,6 +14,7 @@ export function parseUgnot(coins) {
 }
 
 // Connect (AddEstablish) then read account + network. Returns wallet info or { error }.
+const CONNECT_FLAG = "waag-connected";
 export async function connectWallet() {
   const a = window.adena;
   const chain = getChain();
@@ -35,11 +36,31 @@ export async function connectWallet() {
     } catch (_) { /* network read is best-effort; DoContract carries networkInfo anyway */ }
     const w = { address: acc.data.address, gnotMicro: parseUgnot(acc.data.coins), chainId };
     window.waagWallet = w;
+    try { sessionStorage.setItem(CONNECT_FLAG, "1"); } catch (_) { /* storage blocked: persistence off, connect still works */ }
     window.dispatchEvent(new CustomEvent("waag:wallet", { detail: w }));
     return w;
   } catch (e) {
     return { error: "Adena error: " + String((e && e.message) || e) };
   }
+}
+
+// Silent restore on page load (owner observation 2026-12-14): refreshes and
+// page-to-page navigation used to drop the visible connection because nothing
+// re-asked Adena. Adena keeps the approval per origin and AddEstablish answers
+// 4001 ALREADY_CONNECTED with no popup, so re-running the connect is silent for
+// an approved site. The sessionStorage flag limits that to visitors who already
+// connected in this tab session; it dies with the tab, matching the owner's
+// expectation that the connection lasts until the tab closes.
+export async function autoConnect() {
+  let on = false;
+  try { on = sessionStorage.getItem(CONNECT_FLAG) === "1"; } catch (_) { return null; }
+  if (!on) return null;
+  const r = await connectWallet();
+  if (!r || r.error) {
+    try { sessionStorage.removeItem(CONNECT_FLAG); } catch (_) {}
+    return null;
+  }
+  return r;
 }
 
 // One realm call, signed and broadcast by Adena. networkInfo makes Adena switch to

@@ -6,6 +6,32 @@
 // sibling span.txcheck-out as visible text (voice law: never hover-only).
 import { txProof } from "./onyx.js";
 
+// Receipt heights (Step 10 fix): Adena's DoContract answers at broadcast time
+// with the hash only; res.data.height is undefined until the block lands
+// (~5.7s on Onyx). Receipts therefore print txHeightSpan(hash), a placeholder
+// that resolveTxHeights fills from the chain itself via txProof. The ratified
+// sentence shape "… at block N." is kept word for word.
+// COPY-PROPOSAL (Step 10, awaiting owner ratification): the two placeholder
+// strings "block …" and "block unconfirmed"; both are transient receipt states.
+export function txHeightSpan(hashB64) {
+  return '<span class="txheight" data-hash="' + hashB64 + '">block …</span>';
+}
+
+export function resolveTxHeights(root) {
+  const scope = root || document;
+  const spans = scope.querySelectorAll ? scope.querySelectorAll(".txheight[data-hash]") : [];
+  spans.forEach(async (span) => {
+    if (span.getAttribute("data-resolved")) return;
+    span.setAttribute("data-resolved", "1");
+    try {
+      const p = await txProof(span.getAttribute("data-hash"), fetch, 5, 4000);
+      span.textContent = p.height == null ? "block unconfirmed" : "block " + p.height;
+    } catch (e) {
+      span.textContent = "block unconfirmed";
+    }
+  });
+}
+
 export function wireTxChecks() {
   document.addEventListener("click", async (ev) => {
     const btn = ev.target.closest ? ev.target.closest(".txcheck") : null;
