@@ -1,0 +1,48 @@
+=== bank v2 step 10 onyx deploy (deploy): 2026-12-14 04:47:12 +0100 ===
+rpc=https://rpc.onyx.testnets.gno.land:443 chainid=onyx-1 signer=alice
+alice before: data: "12968668ugnot"
+
+-- [1/2] simulate: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0
+   sim: GAS USED:   37240530
+-- gas-wanted 43012812, onyx fee 53766ugnot
+-- [2/2] DEPLOY: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0
+   tx: OK!
+   tx: HEIGHT:     1845890
+   tx: TX HASH:    GDVpXfSd5Tz3Tm2CstsFKLjD0+z2a21EQ1RlT2smIWY=
+
+-- [1/2] simulate: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2
+   sim: GAS USED:   131082320
+-- gas-wanted 151400079, onyx fee 189250ugnot
+-- [2/2] DEPLOY: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2
+   tx: OK!
+   tx: HEIGHT:     1845894
+   tx: TX HASH:    dw9Vpx/0zpSDl7mmxr3X9kJoUPM2WvBup3CAu19eplk=
+
+=== verify: cdpmath answers, bank v2 renders empty and OPEN ===
+cdpmath MintingFeeMicroWUSD(1000000) = Data: vm.InvalidPkgPathError{abciError:vm.abciError{}} (expect 10000)
+FAIL: cdpmath fee wrong
+cdpmath HealthFactor100(2 GNOT, 45000, 45000 micro) = Data: vm.InvalidPkgPathError{abciError:vm.abciError{}} (expect 200)
+FAIL: cdpmath hf wrong
+Data: vm.InvalidPkgPathError{abciError:vm.abciError{}}
+Msg Traces:
+    0  /gnoroot/gno.land/pkg/sdk/vm/errors.go:89 - package not found: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:93
+    1  /gnoroot/gno.land/pkg/sdk/vm/errors.go:89
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:2012
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1977
+    4  /gnoroot/gno.land/pkg/sdk/vm/handler.go:212
+    5  /gnoroot/gno.land/pkg/sdk/vm/handler.go:150
+    6  /gnoroot/tm2/pkg/sdk/baseapp.go:641
+    7  /gnoroot/tm2/pkg/sdk/baseapp.go:473
+    8  /gnoroot/tm2/pkg/bft/abci/client/local_client.go:193
+    9  /gnoroot/tm2/pkg/bft/appconn/app_conn.go:144
+FAIL: bank v2 not OPEN
+FAIL: bank v2 debt not zero
+Paused() = Data: vm.InvalidPkgPathError{abciError:vm.abciError{}} (expect false)
+Admin() = Data: vm.InvalidPkgPathError{abciError:vm.abciError{}} (expect g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh)
+FAIL: bank born paused
+FAIL: admin is not the deployer
+alice after: data: "12725652ugnot"
+6 verification checks failed
+STEP10_DEPLOY_DONE

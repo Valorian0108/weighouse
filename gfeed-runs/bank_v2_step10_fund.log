@@ -1,0 +1,10 @@
+=== bank v2 step 10 fund: feeder-kucoin -> g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d 60000000ugnot · 2026-12-14 05:21:36 +0100 ===
+bob before:     data: "2510063ugnot"
+kucoin before:  data: "97480192ugnot"
+   sim: GAS USED:   934634  -> gw 1079502 fee 1349ugnot
+OK!
+HEIGHT:     1846466
+TX HASH:    xoL+Sb1z0Xr4QGZuu5oUsjMI8EHjHFIhWvnfA0Mh2q4=
+bob after:      data: "62510063ugnot"
+kucoin after:   data: "37478843ugnot"
+OK! demo-bob funded with 60 GNOT on Onyx from feeder-kucoin

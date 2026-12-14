@@ -12,10 +12,10 @@ export const CHAINS = {
     bankLive: true,
     faucet: true,
     real: false,
-    // Which bank lane the chain shows. Onyx flips to "v2" when bank/v2 is
-    // deployed there (plan Step 10); mainnet flips at its deploy (Step 11).
-    // BaseLayout's pre-paint script mirrors this value into <html data-bank>.
-    bankVersion: "v1",
+    // Which bank lane the chain shows. Onyx flipped to "v2" when bank/v2 went
+    // live there (plan Step 10, 2026-12-14); mainnet flips at its deploy
+    // (Step 11). BaseLayout's pre-paint script mirrors this into <html data-bank>.
+    bankVersion: "v2",
   },
   mainnet: {
     key: "mainnet",

@@ -1,0 +1,32 @@
+=== bank v2 step 10 flows, phase addgnot: 2026-12-14 05:25:13 +0100 ===
+bob=g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+   tx: OK!
+   tx: HEIGHT:     1846525
+   tx: TX HASH:    MR7XYZLoMe3Oy+bxfck3UVomO3RkyYhSjwsTBJxoP3w=
+
+=== bank v2 render after phase addgnot ===
+data: # weighhouse bank v2
+
+chain height: 1846525
+collateral:   GNOT, held at g1l0akqdc46xvvzg0j4kfewlzku5qmlzepfj9dqu
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+pause key:    g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+parameters:   fixed at deploy; no setter
+status:       OPEN
+
+## Totals
+
+total debt:        0.610000 WUSD
+pool WUSD:         0.400000 WUSD
+savings shares:    400000
+reserve WUSD:      0.010000 WUSD
+reserve GNOT:      0.000000 GNOT
+bad debt:          0.000000 WUSD
+collateral held:   50.400000 GNOT
+WUSD in existence: 0.610000 WUSD
+
+## Positions
+
+| g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 50.400000 GNOT | 0.610000 WUSD |
+OK! phase addgnot done
+STEP10_FLOWS_DONE

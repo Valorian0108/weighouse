@@ -1,0 +1,37 @@
+=== bank v2 step 10 flows, phase pause: 2026-12-14 05:22:17 +0100 ===
+bob=g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+   tx: OK!
+   tx: HEIGHT:     1846476
+   tx: TX HASH:    YAlI86cC3EM3O3OEF/Cyfks6+Gh1/7dyfFFavlufl58=
+  [sim refusal ok] gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2 1000000ugnot: Data: bank v2: Mint refused while the bank is paused
+   tx: OK!
+   tx: HEIGHT:     1846478
+   tx: TX HASH:    XTfB+GyQpck+4zz6JVlKNTtU4PmCwDZn9zW5vTH2CL8=
+  [sim refusal ok] gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2 1000000ugnot: Data: bank v2: mint refused while the price feed is frozen (only 0 of 2 required sources fresh) - we freeze before we lie
+
+=== bank v2 render after phase pause ===
+data: # weighhouse bank v2
+
+chain height: 1846479
+collateral:   GNOT, held at g1l0akqdc46xvvzg0j4kfewlzku5qmlzepfj9dqu
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+pause key:    g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+parameters:   fixed at deploy; no setter
+status:       OPEN
+
+## Totals
+
+total debt:        0.000000 WUSD
+pool WUSD:         0.000000 WUSD
+savings shares:    0
+reserve WUSD:      0.000000 WUSD
+reserve GNOT:      0.000000 GNOT
+bad debt:          0.000000 WUSD
+collateral held:   0.000000 GNOT
+WUSD in existence: 0.000000 WUSD
+
+## Positions
+
+(no open positions)
+OK! phase pause done
+STEP10_FLOWS_DONE

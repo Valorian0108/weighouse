@@ -1,0 +1,15 @@
+=== bank v2 step 10 onyx deploy (simulate): 2026-12-14 04:46:50 +0100 ===
+rpc=https://rpc.onyx.testnets.gno.land:443 chainid=onyx-1 signer=alice
+alice before: data: "12968668ugnot"
+
+-- [1/2] simulate: gno.land/p/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/cdpmath/v0
+   sim: GAS USED:   37240530
+-- gas-wanted 43012812, onyx fee 53766ugnot
+-- dry-run only, not broadcast
+
+-- [1/2] simulate: gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/bank/v2
+   sim: GAS USED:   131082320
+-- gas-wanted 151400079, onyx fee 189250ugnot
+-- dry-run only, not broadcast
+OK! step 10 simulate pass clean: both packages dry-run without broadcast
+STEP10_SIMULATE_DONE

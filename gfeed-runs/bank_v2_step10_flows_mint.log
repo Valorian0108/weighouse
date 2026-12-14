@@ -1,0 +1,33 @@
+=== bank v2 step 10 flows, phase mint: 2026-12-14 05:23:25 +0100 ===
+bob=g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+feed status:  ANSWERING, median 45000
+   tx: OK!
+   tx: HEIGHT:     1846497
+   tx: TX HASH:    xkJVKYp/DkSLbplbWSzgU4QOiboXwLLG0hbRsFg8B+E=
+
+=== bank v2 render after phase mint ===
+data: # weighhouse bank v2
+
+chain height: 1846497
+collateral:   GNOT, held at g1l0akqdc46xvvzg0j4kfewlzku5qmlzepfj9dqu
+oracle:       gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/waag/oracle/v1
+pause key:    g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh
+parameters:   fixed at deploy; no setter
+status:       OPEN
+
+## Totals
+
+total debt:        1.010000 WUSD
+pool WUSD:         0.000000 WUSD
+savings shares:    0
+reserve WUSD:      0.010000 WUSD
+reserve GNOT:      0.000000 GNOT
+bad debt:          0.000000 WUSD
+collateral held:   50.000000 GNOT
+WUSD in existence: 1.010000 WUSD
+
+## Positions
+
+| g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d | 50.000000 GNOT | 1.010000 WUSD |
+OK! phase mint done
+STEP10_FLOWS_DONE
