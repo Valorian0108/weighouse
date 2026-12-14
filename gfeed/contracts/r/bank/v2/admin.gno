@@ -37,6 +37,7 @@ func Paused() bool {
 // Pause stops or resumes new risk. It cannot move funds or change a parameter.
 func Pause(cur realm, stop bool) {
 	assertAdmin(cur)
+	refuseSentCoins("Pause")
 	if pausedFlag == stop {
 		return
 	}

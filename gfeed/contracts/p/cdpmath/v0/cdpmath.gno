@@ -370,8 +370,19 @@ func SharesForDeposit(amountMicroWUSD, poolWusd, totalShares int64) int64 {
 	if shares <= 0 {
 		panic("cdpmath: deposit mints zero shares")
 	}
-	if totalShares+shares > MaxTotalShares {
+	newPool := poolWusd + amountMicroWUSD
+	newTotalShares := totalShares + shares
+	if newTotalShares > MaxTotalShares {
 		panic("cdpmath: share cap exceeded")
+	}
+	// Deposit rounding adds the floored share discount to the pool's excess.
+	// Validate the post-state, not only the inputs, or a legal-looking deposit
+	// could cross either bound and make later fee or withdrawal math panic.
+	if newPool > MaxPoolWusdMicro {
+		panic("cdpmath: pool cap exceeded")
+	}
+	if newPool-newTotalShares > MaxPoolExcessMicroWUSD {
+		panic("cdpmath: pool excess cap exceeded")
 	}
 	return shares
 }

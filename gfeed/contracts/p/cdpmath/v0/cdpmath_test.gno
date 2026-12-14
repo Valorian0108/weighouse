@@ -228,6 +228,19 @@ func TestShares(t *testing.T) {
 	mustPanic(t, "pool below shares", func() { SharesForDeposit(1000000, 100, 101) })
 	mustPanic(t, "pool with no shares", func() { SharesForDeposit(1000000, 100, 0) })
 	mustPanic(t, "share cap", func() { SharesForDeposit(1000000000, 4900000000, 4900000000) })
+
+	// A deposit adds its share-rounding discount to excess. At the exact cap,
+	// accepting it would break the bounds used by later fee and withdrawal math.
+	mustPanic(t, "deposit crosses excess cap", func() {
+		SharesForDeposit(1000000, 2000000000, 1000000000)
+	})
+	mustPanic(t, "deposit crosses pool cap", func() {
+		SharesForDeposit(1000000, MaxPoolWusdMicro, MaxTotalShares)
+	})
+	// This deposit's 499,751-micro discount lands exactly on the excess cap.
+	got := SharesForDeposit(1000000, 2000000000, 1000499751)
+	eq(t, "deposit landing exactly on excess cap", got, 500249)
+	eq(t, "exact cap post-state", 2001000000-(1000499751+got), MaxPoolExcessMicroWUSD)
 }
 
 // ---- overflow boundaries -------------------------------------------------
@@ -242,4 +255,16 @@ func TestOverflowBoundaries(t *testing.T) {
 	pool := MaxPoolWusdMicro
 	shares := MaxTotalShares
 	eq(t, "full max pool exit", AmountForWithdraw(shares, pool, shares), pool)
+
+	// A legal near-cap deposit exercises an 8e17 intermediate product. Its
+	// post-state remains below all three pool and share bounds.
+	nearCapShares := MaxTotalShares - MaxAmountMicroWUSD
+	nearCapPool := nearCapShares + 800000000
+	got := SharesForDeposit(MaxAmountMicroWUSD, nearCapPool, nearCapShares)
+	eq(t, "near-cap deposit", got, 833333333)
+	if nearCapPool+MaxAmountMicroWUSD > MaxPoolWusdMicro ||
+		nearCapShares+got > MaxTotalShares ||
+		nearCapPool+MaxAmountMicroWUSD-nearCapShares-got > MaxPoolExcessMicroWUSD {
+		t.Error("near-cap deposit crossed a post-state bound")
+	}
 }

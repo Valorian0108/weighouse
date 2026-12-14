@@ -93,6 +93,26 @@ func TestSecondDepositorRoundingFavorsPool(cur realm, t *testing.T) {
 	}
 }
 
+func TestDepositCannotCrossPoolExcessCap(cur realm, t *testing.T) {
+	setupV2(cur, 8250, basePrice)
+
+	// This is a legal pre-state at the excess cap. The one-WUSD deposit would
+	// mint 0.5 shares and leave 0.5 WUSD of new rounding excess above the cap.
+	poolWusdMicro = 2_000_000_000
+	totalShares = 1_000_000_000
+	setSaverShares(carol, totalShares)
+	mintWusd(cur, bob, 1_000_000) // at the cap, its whole fee goes to reserve
+	balanceBefore := BalanceOf(bob)
+
+	testing.SetRealm(testing.NewUserRealm(bob))
+	mustAbortContaining(t, "deposit above pool excess cap", "pool excess cap", func() {
+		DepositWUSD(cross(cur), 1_000_000)
+	})
+	eq(t, "refused deposit did not move WUSD", BalanceOf(bob), balanceBefore)
+	eq(t, "refused deposit did not change pool", poolWusdMicro, 2_000_000_000)
+	eq(t, "refused deposit did not change shares", totalShares, 1_000_000_000)
+}
+
 func TestFirstDepositorCannotCapturePreExistingPool(cur realm, t *testing.T) {
 	setupV2(cur, 8500, basePrice)
 	// No path can create this state (fees go to the reserve while no shares

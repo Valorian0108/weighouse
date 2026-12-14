@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"chain"
+	"chain/banker"
 )
 
 func TestPauseMatrix(cur realm, t *testing.T) {
@@ -103,4 +104,30 @@ func TestPauseDoesNotTouchMoneyOrParameters(cur realm, t *testing.T) {
 	}
 	eq(t, "supply across unpause", TotalSupply(), supply)
 	eq(t, "debt across unpause", totalDebtMicroWUSD, debt)
+}
+
+// Step 8: Pause takes no coins. Like every coin-free entry, a mistaken
+// attachment reverts instead of becoming an orphaned donation that the
+// custody reconciliation would have to explain.
+func TestPauseRefusesAttachedCoins(cur realm, t *testing.T) {
+	setupV2(cur, 15000, basePrice) // setupV2 drains the pool, so zero is the baseline
+
+	testing.IssueCoins(poolAddr, chain.NewCoins(chain.NewCoin("ugnot", 1_000_000)))
+	testing.SetOriginSend(chain.NewCoins(chain.NewCoin("ugnot", 1_000_000)))
+	testing.SetRealm(testing.NewUserRealm(alice))
+	mustAbortContaining(t, "pause with attached coins", "takes no coins", func() {
+		Pause(cross(cur), true)
+	})
+	testing.SetOriginSend(nil)
+
+	if Paused() {
+		t.Error("the refused pause set the flag")
+	}
+	// In production the refusal reverts with its attachment; the test
+	// framework may leave it delivered, so measure and drain it.
+	if stuck := banker.NewReadonlyBanker().GetCoin(poolAddr, "ugnot"); stuck > 0 {
+		drainStuckGnot(cross(cur), stuck)
+	}
+	eq(t, "pool GNOT after the refused pause",
+		banker.NewReadonlyBanker().GetCoin(poolAddr, "ugnot"), 0)
 }

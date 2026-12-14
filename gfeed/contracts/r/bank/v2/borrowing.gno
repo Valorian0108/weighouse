@@ -74,14 +74,16 @@ func Mint(cur realm, amountMicroWUSD int64) {
 	cdpmath.MustValidCollateral(newCollateral)
 
 	fee := cdpmath.MintingFeeMicroWUSD(amountMicroWUSD)
-	newDebt := existingDebt + amountMicroWUSD + fee
+	addedDebt := amountMicroWUSD + fee
+	newDebt := existingDebt + addedDebt
 	if newDebt > cdpmath.PerUserDebtCapMicroWUSD {
 		panic("bank v2: per-position cap - total debt would be " +
 			strconv.FormatInt(newDebt, 10) + " micro-WUSD, cap is " +
 			strconv.FormatInt(cdpmath.PerUserDebtCapMicroWUSD, 10))
 	}
-	if newDebt > cdpmath.DebtCeilingMicroWUSD ||
-		totalDebtMicroWUSD > cdpmath.DebtCeilingMicroWUSD-newDebt {
+	// Only this call's principal plus fee is new system debt. existingDebt is
+	// already included in totalDebtMicroWUSD and must not be counted twice.
+	if totalDebtMicroWUSD > cdpmath.DebtCeilingMicroWUSD-addedDebt {
 		panic("bank v2: system debt ceiling reached (" +
 			strconv.FormatInt(cdpmath.DebtCeilingMicroWUSD, 10) + " micro-WUSD)")
 	}
@@ -105,7 +107,7 @@ func Mint(cur realm, amountMicroWUSD int64) {
 	checkErr(ledger.Mint(poolAddr, reserveCut))
 
 	totalCollateralUgnot += sent
-	totalDebtMicroWUSD += amountMicroWUSD + fee
+	totalDebtMicroWUSD += addedDebt
 	poolWusdMicro += poolCut
 	reserveWusdMicro += reserveCut
 

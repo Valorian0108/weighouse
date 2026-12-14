@@ -154,14 +154,6 @@ func sendGNOT(cur realm, to address, amount int64) {
 	b.SendCoins(poolAddr, to, chain.Coins{chain.NewCoin("ugnot", amount)})
 }
 
-// moveWUSD moves bank dollars inside the bank's own token.
-func moveWUSD(from, to address, amount int64) {
-	if amount <= 0 {
-		return
-	}
-	checkErr(ledger.Transfer(from, to, amount))
-}
-
 // sentUGNOT reads the ugnot attached to the calling transaction. Anything else
 // attached is refused, not guessed at.
 func sentUGNOT() int64 {

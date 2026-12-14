@@ -263,6 +263,30 @@ func TestMintSystemCeiling(cur realm, t *testing.T) {
 	eq(t, "supply equals debt", TotalSupply(), totalDebtMicroWUSD)
 }
 
+func TestMintSystemCeilingCountsOnlyNewDebt(cur realm, t *testing.T) {
+	setupV2(cur, 2250, basePrice)
+
+	for _, u := range []address{bob, carol, dave, erin} {
+		mintAs(cur, u, 50_000_000_000, 990_000_000)
+	}
+	mintAs(cur, alice, 50_000_000_000, 900_000_000)
+	eq(t, "debt before repeat mint", totalDebtMicroWUSD, 4_908_600_000)
+	eq(t, "alice debt before repeat mint", DebtOf(alice), 909_000_000)
+
+	// The new debt is 90.9 WUSD, taking the system to 4,999.5 and alice to
+	// 999.9. Counting alice's existing 909 WUSD again would wrongly refuse it.
+	mintAs(cur, alice, 100_000_000, 90_000_000)
+	eq(t, "alice debt after repeat mint", DebtOf(alice), 999_900_000)
+	eq(t, "system debt after repeat mint", totalDebtMicroWUSD, 4_999_500_000)
+	eq(t, "supply equals debt after repeat mint", TotalSupply(), totalDebtMicroWUSD)
+
+	mustAbortContaining(t, "another mint above the ceiling", "ceiling", func() {
+		mintAs(cur, testDump, 50_000_000_000, 1_000_000)
+	})
+	testing.SetOriginSend(nil)
+	eq(t, "debt unchanged after refusal", totalDebtMicroWUSD, 4_999_500_000)
+}
+
 // ---- gates ---------------------------------------------------------------
 
 func TestMintPausedRefused(cur realm, t *testing.T) {
