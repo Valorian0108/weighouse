@@ -20,15 +20,14 @@
 SPECIMEN_TAGGED = [
     # context 7, freeze banner (BaseLayout)
     "Feed frozen. Borrow, remove collateral and liquidate refuse until two sources are fresh again. Repay, withdraw and faucet stay open.",
-    # context 12, footer (BaseLayout)
-    "We freeze before we lie. · Onyx testnet · every receipt in the open · prior art: ale_lend and Tapster, cited with respect",
+    # context 12, footer (BaseLayout); motto removed by owner 2026-12-14
+    "Onyx testnet · every receipt in the open · prior art: ale_lend and Tapster, cited with respect",
     # context 5, frozen-borrow refusal (bank.astro disabled-button reason)
     "Borrow refused: the feed is stale. No source has published within 300 blocks, so the bank freezes new risk. Repay and withdraw stay open.",
     # context 10, watcher explainer (watcher.astro)
     "The emergency repair, paid to whoever arrives",
     "Liquidation is the bank's emergency repair. Anyone who repays half of a red vault's debt may take that vault's collateral at a 10% discount. The discount is the wage that keeps strangers patrolling, so no central liquidator is needed.",
-    # context 11, about motto + story (about.astro)
-    "We freeze before we lie.",
+    # context 11, about story (the motto heading was removed by owner 2026-12-14)
     "The name weighhouse is the old word for the city weighing house, like Amsterdam's, where every trade began with an honest weight. On gno.land it weighs GNOT against the dollar through three independent feeders, and lends against that weight. When the feed cannot be trusted, the bank freezes new risk instead of publishing a number it cannot stand behind.",
 ]
 

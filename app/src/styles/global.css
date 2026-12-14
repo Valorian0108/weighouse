@@ -67,17 +67,16 @@ main :focus-visible { outline-color:var(--ink-on-green); }
 .navlinks a:hover { background:rgba(238,117,64,.28); } /* MOTION: nav pills fill toward orange */
 .navlinks a[aria-current="page"] { background:var(--orange); color:var(--ink); font-weight:700; }
 .nav-connect { margin-left:8px; }
-.chain-switch { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 10px 0 12px; border:1px solid rgba(246,243,236,.28); border-radius:var(--r-pill); background:rgba(246,243,236,.08); }
-.chain-switch .chain-dot { width:8px; height:8px; border-radius:50%; background:var(--green-60); box-shadow:0 0 0 3px rgba(246,243,236,.08); flex:none; }
-html[data-chain="mainnet"] .chain-switch .chain-dot { background:var(--orange); }
-/* Chain switcher (Step 10, owner decision 2026-12-14): a custom listbox, not a
-   native select. The open popup of a native select is drawn by the operating
-   system and cannot carry the site's style, so the switcher is a button plus a
-   role=listbox panel in the same ink-on-dark voice as the nav pills. Keyboard:
+/* Chain switcher (Step 10, owner decision 2026-12-14): the closed control is a
+   ghost pill built from the same .btn .btn-ghost rules as Connect Adena, so the
+   two nav controls share one shape (owner: two different shapes side by side
+   read as unfinished). The open panel is a custom role=listbox card, because a
+   native select's popup is OS-drawn and cannot carry the site style. Keyboard:
    Enter/Space opens, arrows move, Enter picks, Escape closes and returns focus. */
-.chain-switch { position:relative; }
-.chain-btn { display:inline-flex; align-items:center; gap:6px; background:transparent; border:0; color:var(--ink-on-green); font:600 13px/1 var(--font-body); padding:0 2px 0 0; cursor:pointer; }
-.chain-btn:focus-visible { outline:2px solid var(--orange); outline-offset:3px; border-radius:4px; }
+.chain-switch { position:relative; display:inline-block; }
+.chain-btn .chain-dot { width:8px; height:8px; border-radius:50%; background:var(--green-60); box-shadow:0 0 0 3px rgba(246,243,236,.08); flex:none; }
+html[data-chain="mainnet"] .chain-btn .chain-dot { background:var(--orange); }
+html[data-chain="mainnet"] .chain-btn { box-shadow:inset 0 0 0 1px rgba(238,117,64,.65); }
 .chain-caret { width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent; border-top:5px solid currentColor; transition:transform var(--t-fast) var(--ease-out); } /* MOTION: caret turns with the open list */
 .chain-switch[data-open="true"] .chain-caret { transform:rotate(180deg); }
 .chain-list { position:absolute; top:calc(100% + 6px); right:0; z-index:40; min-width:100%; margin:0; padding:6px; list-style:none; background:var(--panel); border:1px solid var(--panel-edge); border-radius:var(--r-card); box-shadow:var(--shadow-card); }

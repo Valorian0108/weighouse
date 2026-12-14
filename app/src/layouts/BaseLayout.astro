@@ -55,8 +55,8 @@ const links = [
         ))}
       </div>
       <div class="chain-switch" id="chain-switch" title="Network">
-        <span class="chain-dot" aria-hidden="true"></span>
-        <button id="chain-btn" class="chain-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Network">
+        <button id="chain-btn" class="chain-btn btn btn-ghost" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Network">
+          <span class="chain-dot" aria-hidden="true"></span>
           <span id="chain-label">Onyx testnet</span>
           <span class="chain-caret" aria-hidden="true"></span>
         </button>
@@ -89,8 +89,10 @@ const links = [
 
     <footer class="foot" data-qa-container="footer">
       <div class="wrap foot-in">
-        <!-- copy specimen context 12, verbatim -->
-        <p>We freeze before we lie. · <span id="foot-chain">Onyx testnet</span> · every receipt in the open · prior art: ale_lend and Tapster, cited with respect</p>
+        <!-- owner decision 2026-12-14: the motto is gone from public copy;
+             the footer keeps the chain name, the receipt promise and the
+             prior-art citation, specimen context 12 minus the motto. -->
+        <p><span id="foot-chain">Onyx testnet</span> · every receipt in the open · prior art: ale_lend and Tapster, cited with respect</p>
         <p>
           <a href="https://github.com/Valorian0108/the_waag" rel="noopener">Contract receipts</a>
           <span aria-hidden="true">·</span>

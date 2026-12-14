@@ -82,11 +82,19 @@ export function b64ToHex(b64) {
   for (let i = 0; i < bin.length; i++) s += bin.charCodeAt(i).toString(16).padStart(2, "0");
   return s.toUpperCase();
 }
+// Adena has handed us both encodings across versions: base64 in the M8.6
+// proofs, plain hex for the owner's Step 10 signatures (2026-12-14). The /tx
+// endpoint wants 0xHEX, so detect hex first and only decode when it is base64.
+export function hashToHex(h) {
+  const s = String(h || "").trim();
+  if (/^[0-9a-fA-F]{64}$/.test(s)) return s.toUpperCase();
+  return b64ToHex(s);
+}
 export async function txProof(hashB64, fetchImpl = fetch, tries = 3, delayMs = 4000) {
   let lastErr = null;
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetchImpl(getChain().rpcUrl + "/tx?hash=0x" + b64ToHex(hashB64));
+      const r = await fetchImpl(getChain().rpcUrl + "/tx?hash=0x" + hashToHex(hashB64));
       if (!r.ok) throw new Error("http " + r.status);
       const j = await r.json();
       if (j.error) {
