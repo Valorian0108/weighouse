@@ -1,0 +1,11 @@
+=== onyx feeder rebalance: coingecko -> kucoin 4000000ugnot ===
+2026-12-15 21:35:13 +0100
+kucoin    before: data: "387494ugnot"
+coingecko before: data: "12800022ugnot"
+sim: GAS USED:   934610  -> gw 1079475 fee 1349ugnot
+OK!
+HEIGHT:     1885441
+TX HASH:    Fot7QLeNseYLoFQcbe/GeUjBuwUw5z1KvldemGdklM4=
+kucoin    after: data: "4387494ugnot"
+coingecko after: data: "8798673ugnot"
+REBALANCE_DONE
