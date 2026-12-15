@@ -11,7 +11,7 @@ import { txProof } from "./onyx.js";
 // (~5.7s on Onyx). Receipts therefore print txHeightSpan(hash), a placeholder
 // that resolveTxHeights fills from the chain itself via txProof. The ratified
 // sentence shape "… at block N." is kept word for word.
-// COPY-PROPOSAL (Step 10, awaiting owner ratification): the two placeholder
+// COPY-PROPOSAL (Step 10, ratified by owner 2026-12-15): the two placeholder
 // strings "block …" and "block unconfirmed"; both are transient receipt states.
 export function txHeightSpan(hashB64) {
   return '<span class="txheight" data-hash="' + hashB64 + '">block …</span>';

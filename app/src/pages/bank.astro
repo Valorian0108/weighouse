@@ -36,7 +36,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <div class="reveal" data-bank-v2-only>
         <p class="eyebrow sec-eyebrow">Borrower</p>
         <h2 class="sec-head">Your position</h2>
-        <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): v2 borrower section sub -->
+        <!-- COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): v2 borrower section sub -->
         <p class="sec-sub">You may mint WUSD up to half your collateral's worth at the live median price. Each mint books a one-time fee of 1 percent, added to your debt. There is no interest and no due date. Your position stays safe at or above 200 percent collateral. Below 160 percent anyone may liquidate it.</p>
       </div>
 
@@ -113,12 +113,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <label class="p-eyebrow" for="c2-amt" id="c2-amt-label">Amount (WUSD)</label>
             <input id="c2-amt" inputmode="decimal" autocomplete="off" placeholder="0.000000" />
           </div>
-          <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): full-debt helper button -->
+          <!-- COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): full-debt helper button -->
           <p style="margin-top:10px" id="c2-full-wrap" hidden><button class="btn btn-ghost onpanel-btn" id="c2-full-btn" type="button">Send exactly what the full debt needs</button></p>
           <div class="confirm" id="c2-confirm-box">
             <div class="line" id="c2row-send"><span>You send</span><b id="c2-send">—</b></div>
             <div class="line" id="c2row-get"><span>You receive</span><b id="c2-get">—</b></div>
-            <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): fee row label -->
+            <!-- COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): fee row label -->
             <div class="line" id="c2row-fee"><span>One-time minting fee, added to your debt</span><b id="c2-fee">—</b></div>
             <div class="line" id="c2row-refund"><span>Refund if you send more than the debt</span><b id="c2-refund">—</b></div>
             <div class="line" id="c2row-debt"><span>Your debt becomes</span><b id="c2-debt2">—</b></div>
@@ -147,7 +147,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <div class="reveal" data-bank-v2-only>
         <p class="eyebrow sec-eyebrow">Saver</p>
         <h2 class="sec-head">Your savings</h2>
-        <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): v2 saver section sub -->
+        <!-- COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): v2 saver section sub -->
         <p class="sec-sub">Deposits buy shares of the pool. The pool earns 90 percent of every minting fee, so the share price rises as the bank is used; it never falls. This bank has no faucet: WUSD is minted against GNOT collateral in the borrower lane. Withdrawals stay open even while the bank is paused.</p>
       </div>
 
@@ -750,7 +750,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         const isPaused = bankPaused();
 
         // status rail (BaseLayout): v2 sentences, same flip pattern as v1.
-        // COPY-PROPOSAL (Step 9, awaiting owner ratification): rail sentences;
+        // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): rail sentences;
         // they name the refusals and what stays open (voice law).
         const banner = $("freeze-banner");
         if (banner && state.oracle) {
@@ -797,7 +797,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           $("c2-hf-label").textContent = "Health factor not computed while the feed is frozen. Collateral and debt stay visible as evidence.";
         } else if (myDebt() <= 0) {
           bar.style.width = "100%"; bar.className = "z-green";
-          // COPY-PROPOSAL (Step 9, awaiting owner ratification)
+          // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15)
           $("c2-hf-label").textContent = "Health factor: no debt. Green zone starts at 1.25, the 200 percent minimum.";
         } else if (hf == null) {
           bar.style.width = "0%"; bar.className = "";
@@ -806,14 +806,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           const zone = hf < 100 ? "z-red" : hf < 125 ? "z-orange" : "z-green";
           bar.style.width = Math.min(100, hf / 2.5).toFixed(1) + "%";
           bar.className = zone;
-          // COPY-PROPOSAL (Step 9, awaiting owner ratification): zone tails
+          // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): zone tails
           const tail = hf < 100 ? " · below 1.00: liquidatable, anyone may repay part of the debt and seize collateral with a 10 percent bonus"
             : hf < 125 ? " · below the 200 percent minimum: add collateral or repay" : "";
           $("c2-hf-label").textContent = "Health factor " + (hf / 100).toFixed(2) + tail;
         }
 
         const connectMsg = "Connect Adena to use this action.";
-        // COPY-PROPOSAL (Step 9, awaiting owner ratification): refusals mirror
+        // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): refusals mirror
         // the contract panics and name what stays open.
         const reasons = {
           mint: !connected ? connectMsg : isPaused ? "Mint refused while the bank is paused. Repay with WUSD, add collateral and savings stay open." : !answering ? "Mint refused while the price feed is frozen. Repay with WUSD, add collateral and savings stay open." : null,
@@ -829,7 +829,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           b.title = why || "";
           b.setAttribute("aria-pressed", state.cact === act ? "true" : "false");
         });
-        // COPY-PROPOSAL (Step 9, awaiting owner ratification): helper lines
+        // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): helper lines
         const helpers = {
           mint: "Mint locks the GNOT you attach and books WUSD debt in one call. The one-time fee of 1 percent is added to the debt.",
           repaygnot: "Repay with GNOT values the GNOT you attach at the live median. Anything above the full debt is refunded.",
@@ -867,19 +867,19 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           $("s2-mine").textContent = "—";
           $("s2-bal").textContent = "—";
           $("s2-price").textContent = "—";
-          // COPY-PROPOSAL (Step 9, awaiting owner ratification); the failure
+          // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15); the failure
           // sentence is written by pollV2 instead when a read failed.
           if (!state.s2ReadFailed) $("s2-note").textContent = "Reading your savings from the chain.";
         } else {
           $("s2-mine").textContent = c.myShares + " shares ≈ " + fmt(c.mySavingsMicro) + " WUSD";
           $("s2-bal").textContent = fmt(c.myWusdMicro) + " WUSD";
           $("s2-price").textContent = sys.totalShares > 0 ? (sys.poolWusdMicro / sys.totalShares).toFixed(6) + " WUSD per share" : "—";
-          // COPY-PROPOSAL (Step 9, awaiting owner ratification)
+          // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15)
           $("s2-note").textContent = "Share price = pool WUSD / shares outstanding. Minting fees raise it; it never falls.";
         }
         const reasons = {
           deposit: !connected ? "Connect Adena to use this action." : null,
-          // COPY-PROPOSAL (Step 9, awaiting owner ratification)
+          // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15)
           withdraw: !connected ? "Connect Adena to use this action." : (!c || c.myShares <= 0 ? "No savings yet. Deposit WUSD; the borrower lane mints it against GNOT collateral." : null),
         };
         document.querySelectorAll(".s2act").forEach((b) => {
@@ -892,7 +892,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         if (state.s2act) {
           const why = reasons[state.s2act];
           // deposit helper reuses the ratified v1 sentence; withdraw names
-          // the pause rule (COPY-PROPOSAL, Step 9).
+          // the pause rule (COPY-PROPOSAL, Step 9, ratified by owner 2026-12-15).
           $("s2act-note").textContent = why || {
             deposit: "Deposit moves WUSD from your balance into the pool and mints shares at the current price.",
             withdraw: "Withdraw burns shares and pays their WUSD value. Open even while the bank is paused.",
@@ -900,7 +900,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           if (why) $("s2form-area").hidden = true;
           else $("s2form-area").hidden = false;
           $("s2-all-shares-btn").hidden = state.s2act !== "withdraw" || !connected || !c || c.myShares <= 0;
-          // COPY-PROPOSAL (Step 9, awaiting owner ratification): field label
+          // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): field label
           $("s2-amt-label").textContent = state.s2act === "withdraw" ? "Amount to receive (WUSD)" : "Amount (WUSD)";
           if (!$("s2form-area").hidden) refreshS2Confirm();
         } else {
@@ -921,7 +921,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         const wusdIn = act === "mint" || act === "repay";
         $("c2-field-gnot").hidden = !gnotIn;
         $("c2-field-amt").hidden = !wusdIn;
-        // COPY-PROPOSAL (Step 9, awaiting owner ratification): field labels
+        // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): field labels
         $("c2-gnot-label").textContent = act === "mint" ? "GNOT to lock with this mint" : "Amount (GNOT)";
         $("c2-amt-label").textContent = act === "mint" ? "WUSD to mint" : "Amount (WUSD)";
         $("c2-full-wrap").hidden = act !== "repaygnot";
@@ -943,7 +943,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           $("c2-coll2").textContent = fmt(coll2) + " GNOT";
           let fee = null;
           if (wAmt == null) refuse = "Enter the WUSD amount to mint.";
-          // COPY-PROPOSAL (Step 10, awaiting owner ratification): mirrors the
+          // COPY-PROPOSAL (Step 10, ratified by owner 2026-12-15): mirrors the
           // sentUGNOT gate. Mint always takes exactly one coin type, so a mint
           // with zero attached GNOT panics on chain; the owner's Adena simulate
           // caught this on 2026-12-14 before any signature.
@@ -952,7 +952,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             try { fee = Number(cdp.mintingFeeMicroWUSD(BigInt(wAmt))); }
             catch (e) { refuse = "Mint refused: " + strip(e) + "."; }
           }
-          // COPY-PROPOSAL (Step 9, awaiting owner ratification): fee row value
+          // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): fee row value
           $("c2-fee").textContent = fee == null ? "—" : fmt(fee) + " WUSD (1 percent, one time)";
           if (fee != null) {
             debt2 = debt + wAmt + fee;
@@ -1088,7 +1088,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         if (res && res.code === 0 && res.status === "success" && res.data) {
           const h = String(res.data.hash || "");
           const tx = '<code class="txhash">' + h + '</code><button type="button" class="txcheck" data-hash="' + h + '">Check on chain</button><span class="txcheck-out" aria-live="polite"></span>';
-          // COPY-PROPOSAL (Step 9, awaiting owner ratification): confirmations
+          // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): confirmations
           // with six decimals per the voice law.
           let text = "";
           if (act === "mint") text = "Minted " + fmt(wAmt) + " WUSD at " + txHeightSpan(h) + (g > 0 ? " against " + fmt(g) + " GNOT of new collateral" : " against your locked collateral") + ". Transaction " + tx + " Your debt carries the amount plus the one-time fee of 1 percent.";
@@ -1133,7 +1133,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           }
           $("s2c-shares").textContent = shares == null ? "—" : shares + " shares";
           $("s2c-after").textContent = shares == null ? "—" : (c.myShares + Number(shares)) + " shares ≈ " + fmt(c.mySavingsMicro + amt) + " WUSD";
-          // COPY-PROPOSAL (Step 9, awaiting owner ratification): the v2 twin
+          // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): the v2 twin
           // of the ratified v1 balance refusal; it names where WUSD comes
           // from now that there is no faucet.
           if (amt != null && amt > c.myWusdMicro) refuse = "Deposit refused: you hold " + fmt(c.myWusdMicro) + " WUSD. The borrower lane mints WUSD against GNOT collateral.";

@@ -118,7 +118,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <span class="k">The bank</span>
         <h2>WUSD, lent against the weighed number</h2>
         <p class="body" data-bank-v1-only>Deposit WUSD and earn 90% of what borrowers pay, or post GNOT collateral and draw against it. One pool, live on chain: <b id="w-supplied">—</b> WUSD supplied, <b id="w-borrowed">—</b> out the door, <b id="w-collateral">—</b> GNOT held as collateral, borrow APR now <b id="w-apr">—</b>. Your wallet signs every action. The site cannot move a micro.</p>
-        <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): v2 stats
+        <!-- COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): v2 stats
              sentence; the last two sentences reuse ratified v1 copy verbatim -->
         <p class="body" data-bank-v2-only>Deposit WUSD and earn 90 percent of every minting fee, or post GNOT collateral and mint against it. One pool, live on chain: <b id="w2-pool">—</b> WUSD in the savings pool, <b id="w2-debt">—</b> WUSD of debt outstanding, <b id="w2-collateral">—</b> GNOT held as collateral, one-time minting fee <b id="w2-fee">1%</b>. Your wallet signs every action. The site cannot move a micro.</p>
         <div class="steps" data-bank-v1-only>
@@ -126,7 +126,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <div class="step"><span class="no">BORROWERS</span><h3>Post GNOT, draw up to 70%</h3><p>Collateral is valued at the live median, never at a guess. Repay any time. The debt you owe is exact, floors and all, and the chain shows it to everyone.</p></div>
           <div class="step"><span class="no">WATCHERS</span><h3>Any vault, seen by all</h3><p>Every vault publishes its collateral, debt and health factor each block. A vault past 75% is repaired by whoever gets there first, owner included.</p></div>
         </div>
-        <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): v2 step cards -->
+        <!-- COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): v2 step cards -->
         <div class="steps" data-bank-v2-only>
           <div class="step"><span class="no">SAVERS</span><h3>Deposit, earn, leave anytime</h3><p>The pool earns 90 percent of every minting fee, so the share price rises as the bank is used and never falls. Withdraw returns your shares' WUSD, to the micro, even while the bank is paused.</p></div>
           <div class="step"><span class="no">BORROWERS</span><h3>Post GNOT, mint up to 50%</h3><p>Collateral is valued at the live median, never at a guess. Each mint books a one-time fee of 1 percent. There is no interest and no due date, and the debt you owe is exact, floors and all.</p></div>
@@ -145,7 +145,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <div><b>110%</b><p>Seizure value. The liquidator takes collateral worth the repayment plus a tenth. That tenth pays the watchers.</p></div>
           <div><b>300 blocks</b><p>Staleness. Past it the oracle refuses, and Borrow, RemoveCollateral and Liquidate stop cold until fresh prices return.</p></div>
         </div>
-        <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): v2 law cards.
+        <!-- COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): v2 law cards.
              The 50% and 110% cards reuse the ratified v1 sentences verbatim;
              both are exactly true of cdpmath.gno. -->
         <div class="laws" data-bank-v2-only>
@@ -246,7 +246,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     // Bank v2 home card (Step 9): totals straight from the v2 render; the rail
     // shows the pause and frozen-feed sentences, same as bank/watcher pages.
-    // COPY-PROPOSAL (Step 9, awaiting owner ratification): rail sentences.
+    // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): rail sentences.
     function renderBankV2(b) {
       lastBank = b;
       const answering = !!(lastOracle && lastOracle.getPriceStatus === "ANSWERING");
