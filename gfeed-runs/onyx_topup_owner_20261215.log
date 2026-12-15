@@ -1,0 +1,12 @@
+=== onyx top-up: demo-bob -> alice (owner Adena wallet) 20000000ugnot ===
+2026-12-15 21:33:45 +0100
+bob addr: g1upy26dmn7hucg6vreclxzl74tcdp9wst85j78d
+bob   before: data: "21328361ugnot"
+alice before: data: "3180902ugnot"
+sim: GAS USED:   934589  -> gw 1079450 fee 1349ugnot
+OK!
+HEIGHT:     1885418
+TX HASH:    yIaS5/GqAHqJgyu7kvaXYf9Mat9B88n3uAXlA92CsXE=
+bob   after: data: "1327012ugnot"
+alice after: data: "23180902ugnot"
+TOPUP_DONE
