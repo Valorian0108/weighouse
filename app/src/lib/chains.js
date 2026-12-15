@@ -1,6 +1,6 @@
 // Chain profiles for the app. Same realm paths on both chains; the RPC,
 // chain id and capabilities differ. Onyx is the testnet sandbox. Mainnet is
-// real GNOT and, for now, the oracle only: the v2 bank is not live there.
+// real GNOT: oracle v1 and bank v2 have been live there since 2026-12-15.
 
 export const CHAINS = {
   onyx: {
@@ -13,8 +13,9 @@ export const CHAINS = {
     faucet: true,
     real: false,
     // Which bank lane the chain shows. Onyx flipped to "v2" when bank/v2 went
-    // live there (plan Step 10, 2026-12-14); mainnet flips at its deploy
-    // (Step 11). BaseLayout's pre-paint script mirrors this into <html data-bank>.
+    // live there (plan Step 10, 2026-12-14); mainnet flipped when gpao
+    // activated the broadcast packages (Step 11, 2026-12-15). BaseLayout's
+    // pre-paint script mirrors this into <html data-bank>.
     bankVersion: "v2",
   },
   mainnet: {
@@ -23,10 +24,10 @@ export const CHAINS = {
     short: "Mainnet",
     chainId: "gnoland-1",
     rpcUrl: "https://rpc.gno.land:443",
-    bankLive: false,
+    bankLive: true,
     faucet: false,
     real: true,
-    bankVersion: "v1",
+    bankVersion: "v2",
   },
 };
 

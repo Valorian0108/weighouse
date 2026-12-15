@@ -110,15 +110,13 @@ PROPOSAL = [
     "Liquidate · the repair, signed by you",
     # shared verbatim with the bank confirm box (ledged there as DYNAMIC)
     "Adena will ask you to approve one transaction. If you reject it, nothing changes.",
-    # mainnet selector and notices (owner-approved journey O64; copy pending ratification)
-    "WUSD is not on mainnet yet",
-    "The GNOT-backed WUSD v2 is in design. Until it is live, the bank stays on Onyx testnet. Switch the network above to Onyx to use the v1 bank with test GNOT. The oracle above is already live on mainnet.",
+    # mainnet selector and notices (owner-approved journey O64; the three
+    # "not live yet" notices were REMOVED at the Step 11 flip, 2026-12-15,
+    # when gpao activated bank v2 on gnoland-1)
     "Cannot read the chain",
-    "The bank waits for WUSD v2",
-    "The GNOT-backed WUSD v2 is in design. Until it is live, the bank stays on Onyx testnet. Switch the network above to Onyx to use the v1 bank with test GNOT.",
-    "No mainnet vaults yet",
-    "The watcher reads the bank. The GNOT-backed WUSD v2 is not live on mainnet yet, so there are no mainnet vaults to watch. Switch the network above to Onyx to watch the v1 vaults.",
-    "Mainnet: the GNOT/USD oracle is live on gno.land. The bank v1 is a testnet product; the GNOT-backed WUSD v2 is in design.",
+    # COPY-PROPOSAL (Step 11 flip, 2026-12-15, awaiting owner ratification):
+    # about.astro mainnet note, rewritten for the activated bank v2
+    "Mainnet: the GNOT/USD oracle and the WUSD bank v2 are live on gno.land. There is no faucet on mainnet; WUSD there is minted only against real GNOT collateral.",
     # ---- bank v2 lanes (Step 9, awaiting owner ratification) ----
     # home, v2 bank card
     "Deposit WUSD and earn 90 percent of every minting fee, or post GNOT collateral and mint against it. One pool, live on chain:",
@@ -242,9 +240,8 @@ DYNAMIC = [
     # BaseLayout wallet note (mainnet selector, O64)
     ("Adena is on ", "src/layouts/BaseLayout.astro"),
     (". Signing will ask it to switch to ", "src/layouts/BaseLayout.astro"),
-    # bank/watcher mainnet disabled state
-    ("Mainnet · bank v2 not live", "src/pages/bank.astro"),
-    ("Mainnet · bank v2 not live", "src/pages/watcher.astro"),
+    # bank/watcher mainnet disabled state: REMOVED at the Step 11 flip
+    # (2026-12-15); mainnet bank v2 is live, the guards are gone
     # watcher.astro
     ("none liquidatable right now", "src/pages/watcher.astro"),
     ("liquidatable right now", "src/pages/watcher.astro"),

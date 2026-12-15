@@ -96,6 +96,29 @@ them run `railway redeploy -y` (or let a config apply create one).
 - Six variables set: CHAIN=onyx, MODE=once, GNOKEY_PASSWORD (random), and the
   three FEEDER_*_MNEMONIC secrets.
 
+## Current deployment (mainnet, Dec 15 2026)
+- Same project, second service `weighhouse-feeder-mainnet`
+  `f8129ab7-5786-4c1b-abc3-ac42e808afd3`, region iad, declared in
+  `.railway/railway.ts` beside the Onyx service; `railway config plan` showed
+  1 add / 0 change / 0 destroy, then `railway config apply --yes` created it.
+- Deployment `e883137b-cbc2-49a7-88ac-a219a322f7b7` built from the same
+  Dockerfile and binaries via `railway up -y --service weighhouse-feeder-mainnet`.
+- Six variables set with `--service weighhouse-feeder-mainnet --skip-deploys`:
+  CHAIN=mainnet, MODE=once, a fresh random GNOKEY_PASSWORD, and the same three
+  FEEDER_*_MNEMONIC secrets (stdin redirection, values never printed).
+  Plain `KEY value` form is rejected by the CLI; use `KEY=value` or `--stdin`.
+- First cron fires 12:34:42 and 12:35:15 local, both EXITED (11s, 15s); run log
+  shows the three key imports, chain=mainnet, and `cycle 1 (HEALTHY, 12.922s)`
+  with real broadcasts at heights 2302860, 2302861, 2302862.
+- Funding (owner-approved 2026-12-15): alice sent 9 GNOT to each feeder from
+  gnoland-1, heights 2302734 / 2302740 / 2302746, receipt
+  `gfeed-runs/bank_v2_step11_fund_mainnet.log`. 9 GNOT is ~800 cycles at
+  11,250 ugnot, about 2.8 days at a 5-minute cron, which carries past the
+  hackathon deadline; alice kept ~3.77 GNOT. Top up the same way with
+  `build-scripts/bank_v2_step11_fund_mainnet.sh` (edit AMOUNT first).
+- Watch spend with `railway cron list --service weighhouse-feeder-mainnet` and
+  the chain-side probe `build-scripts/bank_v2_step11_postfresh.sh`.
+
 ## Cost and funding (important)
 - Each mainnet SubmitPrice pays the full gas cap, 11250 ugnot. One 3-source cycle
   is about 0.034 GNOT (about $0.0015 at $0.044 per GNOT).
@@ -113,11 +136,11 @@ them run `railway redeploy -y` (or let a config apply create one).
 - You can pause spend at any time by disabling the service in the Railway
   dashboard, then re-enable it before a demo or judging.
 
-## Adding mainnet later
-The Onyx service went first (pilot). The mainnet service is added only once
-bank/v2 is active on gnoland-1 AND the owner has funded the three feeder
-addresses with real GNOT (see the cost math above). Then: create a second
-service in the same project (declare it in `.railway/railway.ts` or use
-`railway add`), same image, CHAIN=mainnet, MODE=once, the same three mnemonics
-and GNOKEY_PASSWORD, and the same cron. The feeder addresses are the same on
-both chains; only the per-chain GNOT balances differ.
+## Adding a third chain or service
+The Onyx service went first (pilot), mainnet second (Dec 15 2026, now live).
+The pattern for any further service: declare it in `.railway/railway.ts`
+(same build and deploy block), `railway config plan` (must show 0 to destroy),
+`railway config apply --yes`, set the six variables with `--service NAME
+--skip-deploys`, then `railway up -y --service NAME` to build and deploy.
+The feeder addresses are the same on every chain; only the per-chain GNOT
+balances differ, so fund them before the first cron fire.

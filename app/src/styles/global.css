@@ -87,7 +87,6 @@ html[data-chain="mainnet"] .chain-btn { box-shadow:inset 0 0 0 1px rgba(238,117,
 html[data-chain="mainnet"] .chain-switch { border-color:rgba(238,117,64,.65); }
 [data-mainnet-only] { display:none !important; }
 html[data-chain="mainnet"] [data-mainnet-only] { display:block !important; }
-html[data-chain="mainnet"] [data-bank-only] { display:none !important; }
 html[data-chain="mainnet"] [data-onyx-only] { display:none !important; }
 /* Bank lane toggles (Step 9): v1 and v2 markup ship side by side; <html
    data-bank> (set pre-paint from chains.js bankVersion) picks the lane, so a
