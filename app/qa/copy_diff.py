@@ -6,8 +6,9 @@
 #   A. extracts every visible text node from the BUILT pages (dist/*.html),
 #   B. auto-classifies a chunk as SPECIMEN when it appears verbatim in the
 #      specimen's own text (parsed from the mock, not from memory),
-#   C. otherwise requires the chunk in an explicit ledger: PROPOSAL (awaiting
-#      owner ratification), LABEL (ui labels, table headers, button names),
+#   C. otherwise requires the chunk in an explicit ledger: PROPOSAL (assistant
+#      prose; every set ratified by owner, latest 2026-12-15), LABEL (ui labels,
+#      table headers, button names),
 #      or a MECHANICAL regex (numbers, addresses, skeletons, status lines),
 #   D. checks every DYNAMIC template (strings the browser injects at runtime)
 #      literally exists in its named source file, so runtime voice is ledged

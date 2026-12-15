@@ -3,8 +3,9 @@
 #   SPECIMEN_TAGGED : strings the code claims are verbatim copy-specimen voice;
 #                     copy_diff.py re-proves each against the mock itself.
 #   PROPOSAL        : prose the assistant invented, listed in the M8.5 receipt
-#                     and in chat; RATIFIED by owner 2026-12-04, so these are
-#                     approved public copy now.
+#                     and in chat; RATIFIED by owner 2026-12-04 (M8.5 set) and
+#                     2026-12-15 (Step 9/10/11 v2 backlog), so every PROPOSAL
+#                     string is approved public copy now.
 #   LABEL           : ui labels: eyebrows of pure naming, table headers, row
 #                     labels, button names, a11y strings. No prose, no voice.
 #   MECHANICAL      : regexes for numbers, skeletons, addresses, status lines.
@@ -68,7 +69,7 @@ PROPOSAL = [
     "shown by Adena at signing",
     "Health factor not computed while the feed is frozen. Collateral and debt stay visible as evidence.",
     "No vault yet. Add collateral first.",
-    # COPY-PROPOSAL mirror of specimen context 5 for the remove button
+    # COPY-PROPOSAL (ratified by owner 2026-12-04) mirror of specimen context 5 for the remove button
     "Remove collateral refused: the feed is stale. No source has published within 300 blocks, so the bank freezes new risk. Repay and withdraw stay open.",
     # ---- bank saver (flagged since M8.4) ----
     "Your savings",
@@ -117,7 +118,7 @@ PROPOSAL = [
     # RATIFIED by owner 2026-12-15 (Step 11 flip): about.astro mainnet note,
     # rewritten for the activated bank v2
     "Mainnet: the GNOT/USD oracle and the WUSD bank v2 are live on gno.land. There is no faucet on mainnet; WUSD there is minted only against real GNOT collateral.",
-    # ---- bank v2 lanes (Step 9, awaiting owner ratification) ----
+    # ---- bank v2 lanes (Step 9, ratified by owner 2026-12-15) ----
     # home, v2 bank card
     "Deposit WUSD and earn 90 percent of every minting fee, or post GNOT collateral and mint against it. One pool, live on chain:",
     "WUSD in the savings pool,",
@@ -259,7 +260,7 @@ DYNAMIC = [
     ("Check failed: ", "src/lib/txcheck.js"),
     # Step 10 fix: Adena answers at broadcast with no height, so receipts print
     # a txHeightSpan placeholder and resolveTxHeights fills the real block from
-    # the chain (COPY-PROPOSAL, awaiting owner ratification).
+    # the chain (COPY-PROPOSAL, ratified by owner 2026-12-15).
     ("block …", "src/lib/txcheck.js"),
     ("block unconfirmed", "src/lib/txcheck.js"),
     # bank/watcher footer status (M8.8 fix, owner-approved)
@@ -288,7 +289,7 @@ DYNAMIC = [
     ("Connect Adena to see your position.", "src/pages/bank.astro"),
     ("Mint refused while the bank is paused. Repay with WUSD, add collateral and savings stay open.", "src/pages/bank.astro"),
     ("Mint refused while the price feed is frozen. Repay with WUSD, add collateral and savings stay open.", "src/pages/bank.astro"),
-    ("Mint refused: the call must attach GNOT. Enter the GNOT to lock with this mint.", "src/pages/bank.astro"),  # Step 10 fix, COPY-PROPOSAL
+    ("Mint refused: the call must attach GNOT. Enter the GNOT to lock with this mint.", "src/pages/bank.astro"),  # Step 10 fix, COPY-PROPOSAL (ratified by owner 2026-12-15)
     ("GNOT repayment refused while the price feed is frozen. Repay with WUSD stays open.", "src/pages/bank.astro"),
     ("Remove collateral refused while the bank is paused. Repay with WUSD, add collateral and savings stay open.", "src/pages/bank.astro"),
     ("Collateral removal refused while the price feed is frozen. Repay with WUSD, add collateral and savings stay open.", "src/pages/bank.astro"),

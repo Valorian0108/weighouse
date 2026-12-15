@@ -19,7 +19,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <!-- Bank v2 watcher headline (Step 9) -->
         <div style="flex:1; min-width:260px" data-bank-v2-only>
           <p class="eyebrow sec-eyebrow">Watcher</p>
-          <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): v2 watcher headline + sub -->
+          <!-- COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): v2 watcher headline + sub -->
           <h2 class="sec-head" style="margin-bottom:6px">Every position, watched in public</h2>
           <p class="sec-sub" style="margin-bottom:0">The bank publishes each position's collateral and debt on every block. This page values them at the live median, the same math the chain runs. Enforcement needs no permission: the rules below are the whole contract.</p>
         </div>
@@ -32,7 +32,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="wrap">
       <div class="panel reveal" data-qa-container="vaults-panel">
         <p class="p-eyebrow" data-bank-v1-only>Vaults · live from chain</p>
-        <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): v2 panel eyebrow -->
+        <!-- COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): v2 panel eyebrow -->
         <p class="p-eyebrow" data-bank-v2-only>Positions · live from chain</p>
         <table class="table" id="vault-table" aria-label="Vaults and health factors" data-bank-v1-only>
           <thead>
@@ -79,7 +79,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <div class="rows">
             <div class="line"><span>You repay</span><b id="liq2-repay">—</b></div>
             <div class="line"><span>You seize at the live median</span><b id="liq2-seize">—</b></div>
-            <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): row label -->
+            <!-- COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): row label -->
             <div class="line"><span>Position debt after</span><b id="liq2-after">—</b></div>
           </div>
           <p class="fine">Adena will ask you to approve one transaction. If you reject it, nothing changes.</p>
@@ -101,7 +101,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <div class="line"><span>Liquidator bonus</span><b>collateral worth 110% of repaid debt</b></div>
           <div class="line"><span>Close factor</span><b>at most 50% of debt per call</b></div>
         </div>
-        <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): v2 rules
+        <!-- COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): v2 rules
              lines, the cdpmath.gno constants in plain words -->
         <div class="rows" data-bank-v2-only>
           <div class="line"><span>Minting limit</span><b>50% of collateral value (200% minimum)</b></div>
@@ -112,7 +112,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <div class="line"><span>Debt caps</span><b>5,000 WUSD system-wide, 1,000 WUSD per position</b></div>
         </div>
         <p class="fine" data-bank-v1-only>These four numbers are the entire enforcement layer. They live in the contract, not in anyone's discretion.</p>
-        <!-- COPY-PROPOSAL (Step 9, awaiting owner ratification): v2 rules fine line -->
+        <!-- COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): v2 rules fine line -->
         <p class="fine" data-bank-v2-only>These numbers are the entire enforcement layer. They are fixed at deploy: the contract has no setter and no reserve withdrawal.</p>
       </div>
       <div class="panel reveal" style="--d:1" data-qa-container="explainer-panel">
@@ -321,7 +321,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       function priceMicro() {
         return state.oracle && state.oracle.medianRaw != null ? state.oracle.medianRaw : null;
       }
-      // COPY-PROPOSAL (Step 9, awaiting owner ratification): rail sentences,
+      // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): rail sentences,
       // shared with the bank page; they name the refusals and what stays open.
       const RAIL = {
         both: "Bank paused and feed frozen. Mint, remove collateral, GNOT repayment and liquidate refuse. Repay with WUSD, add collateral and savings stay open.",
@@ -389,14 +389,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           );
         });
         if (!b.positions.length) {
-          // COPY-PROPOSAL (Step 9, awaiting owner ratification): v2 twin of
+          // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): v2 twin of
           // the ratified v1 zero-vaults row
           tbody.innerHTML = '<tr><td colspan="5">No open positions. The first minter writes the first row.</td></tr>';
         } else {
           tbody.innerHTML = rows.join("");
         }
         const chip = $("liq-chip");
-        // COPY-PROPOSAL (Step 9, awaiting owner ratification): chip states
+        // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): chip states
         chip.textContent = !answering ? "feed frozen" : isPaused ? "liquidations paused" : liqCount === 0 ? "none liquidatable right now" : liqCount + " liquidatable right now";
         chip.className = "chip " + (!answering || isPaused ? "state-frozen" : liqCount === 0 ? "state-ok" : "state-liq");
         const o = state.oracle;
@@ -441,7 +441,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         } catch (_) { repay = null; }
         area.hidden = false;
         if (repay == null || repay <= 0n) {
-          // COPY-PROPOSAL (Step 9, awaiting owner ratification)
+          // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15)
           $("liq2-repay").textContent = "nothing repayable: the collateral cannot cover the bonus at this price";
           $("liq2-seize").textContent = "—";
           $("liq2-after").textContent = fmt(debt) + " WUSD";
@@ -455,7 +455,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           seize = cdp.seizeUgnotForRepayMicroWUSD(repay, BigInt(p));
           if (seize > BigInt(coll)) seize = BigInt(coll); // the chain clamps to the position
         } catch (_) { seize = null; }
-        // COPY-PROPOSAL (Step 9, awaiting owner ratification): confirm lines
+        // COPY-PROPOSAL (Step 9, ratified by owner 2026-12-15): confirm lines
         $("liq2-repay").textContent = fmt(repay) + " WUSD (the most one call may repay here)";
         $("liq2-seize").textContent = seize == null ? "—" : fmt(seize) + " GNOT";
         $("liq2-after").textContent = fmt(debt - Number(repay)) + " WUSD";
