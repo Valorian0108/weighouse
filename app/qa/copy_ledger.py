@@ -114,8 +114,8 @@ PROPOSAL = [
     # "not live yet" notices were REMOVED at the Step 11 flip, 2026-12-15,
     # when gpao activated bank v2 on gnoland-1)
     "Cannot read the chain",
-    # COPY-PROPOSAL (Step 11 flip, 2026-12-15, awaiting owner ratification):
-    # about.astro mainnet note, rewritten for the activated bank v2
+    # RATIFIED by owner 2026-12-15 (Step 11 flip): about.astro mainnet note,
+    # rewritten for the activated bank v2
     "Mainnet: the GNOT/USD oracle and the WUSD bank v2 are live on gno.land. There is no faucet on mainnet; WUSD there is minted only against real GNOT collateral.",
     # ---- bank v2 lanes (Step 9, awaiting owner ratification) ----
     # home, v2 bank card
