@@ -76,19 +76,23 @@ These steps assume a desktop browser with the Adena wallet extension.
 
 **Step 2. Install Adena.** The app signs only through the Adena wallet extension. Install it, then let the app ask Adena to switch to the chain you choose: Onyx (chain id `onyx-1`) for test money, or mainnet (chain id `gnoland-1`) for real GNOT. No key ever leaves the wallet.
 
-**Step 3. Connect.** Open the Bank page and click **Connect Adena**. Approve the connection. The wallet strip shows your address, your GNOT and WUSD balances, and the current chain height.
+**Step 3. Fund the wallet on Onyx.** Onyx GNOT and WUSD are test money with no value. Solve the hcaptcha at https://faucet.gno.land/ to drip test GNOT to your address, and if your IP is rate limited the gno.land Discord faucet drips too. Mainnet has no faucet: real GNOT only arrives by transfer or purchase, so treat every mainnet signature as spending money.
 
-**Step 4. Post collateral.** In Your position, choose **Add collateral**, enter GNOT, and sign. The GNOT is sent with the call and stays yours while the position is healthy.
+**Step 4. Connect.** Open the Bank page and click **Connect Adena**. Approve the connection. The wallet strip shows your address, your GNOT and WUSD balances, and the current chain height.
 
-**Step 5. Mint, if you want the borrower side.** Choose **Mint**, enter WUSD up to half your collateral's value at the live median, and sign. A one-time fee of 1 percent is added to your debt. There is no interest and no due date, so what you owe never grows on its own.
+**Step 5. Read the preview before you sign.** Every lane prints a preview box built from live chain state in your own browser: what you send, what you receive, the fee, and your debt, collateral and health factor after the call. If the call would break a rule, the sign button stays disabled and the reason prints under the box in plain text. Nothing reaches Adena until the check passes, so a refused idea costs no gas.
 
-**Step 6. Save, if you want the saver side.** In Savings, choose **Deposit**, enter WUSD, and sign. Deposits buy shares of the pool. Shares earn 90 percent of every minting fee. Withdraw any time, and withdrawals stay open even while the feed is frozen.
+**Step 6. Post collateral.** In Your position, choose **Add collateral**, enter GNOT, and sign. The GNOT is sent with the call and stays yours while the position is healthy. Adding is open even while the feed is frozen, because it can never make a position riskier.
 
-**Step 7. Repay or withdraw.** Repay in Your position, in WUSD or in GNOT, or withdraw savings in Savings. Both stay open while the feed is frozen. Remove collateral only while the position stays healthy; it refuses while the feed is frozen.
+**Step 7. Mint inside the collateral rule.** Choose **Mint**, enter the GNOT to lock and the WUSD to borrow, and sign once: the call locks and borrows together. Collateral must be worth at least twice the debt, so the most you can mint is the GNOT you lock times the published median, divided by 2, divided by 1.01 for the fee. The smallest mint is 1 WUSD, which at a $0.043 median needs about 47 GNOT locked. The Mint lane prints your exact maximum for the amount you typed, and that maximum moves with the median. A one-time fee of 1 percent is added to your debt. There is no interest and no due date, so what you owe never grows on its own.
 
-**Step 8. Watch the ratio.** A position below 160 percent can be liquidated by any visitor, up to 50 percent of its debt per call, with a 10 percent bonus to the liquidator. The Watcher page lists every position, the rules, and the liquidation lane.
+**Step 8. Save, if you want the saver side.** In Savings, choose **Deposit**, enter WUSD, and sign. Deposits buy shares of the pool. Shares earn 90 percent of every minting fee. Withdraw any time, and withdrawals stay open even while the feed is frozen.
 
-**Step 9. Check any transaction.** Every confirmation shows the full hash and a **Check on chain** button. The button asks the chain for that hash and prints the answer in visible text.
+**Step 9. Repay or withdraw.** Repay in Your position, in WUSD or in GNOT, or withdraw savings in Savings. Both stay open while the feed is frozen. Repay with GNOT sells your locked collateral at the oracle price to clear debt in one click, for the case where you hold no WUSD. Remove collateral only while the position stays healthy; it refuses while the feed is frozen.
+
+**Step 10. Watch the ratio.** A position below 160 percent can be liquidated by any visitor, up to 50 percent of its debt per call, with a 10 percent bonus to the liquidator. The Watcher page lists every position, the rules, and the liquidation lane.
+
+**Step 11. Check any transaction.** Every confirmation shows the full hash and a **Check on chain** button. The button asks the chain for that hash and prints the answer in visible text.
 
 While the feed is frozen, mint, remove collateral, repay in GNOT and liquidate refuse. Repay, withdraw, deposit and add collateral stay open. The rail under the nav says so on every page.
 
