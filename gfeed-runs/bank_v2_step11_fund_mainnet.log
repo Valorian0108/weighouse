@@ -1,0 +1,29 @@
+=== bank v2 step 11 MAINNET feeder funding: alice -> 3 feeders, 9 GNOT each · 2026-12-15 12:26:43 +0100 ===
+alice before: data: "30773160ugnot"
+
+-- fund feeder-coingecko (g1kenddl5kj9x67vu65gp2zx6yfyy9fqgq7nutcw) with 9000000ugnot
+   before: data: "974750ugnot"
+   sim: GAS USED:   934748  -> gw 1079634 fee 1349ugnot
+OK!
+HEIGHT:     2302734
+TX HASH:    55i8wN2qQHRbRpWXDfBMwVIM9pLvbGHYSReO4VxMHq8=
+   after:  data: "9974750ugnot"
+
+-- fund feeder-kraken (g1lhmlntfyxgtax4hwrtwtts80qga5h3m0e892kh) with 9000000ugnot
+   before: data: "977250ugnot"
+   sim: GAS USED:   934748  -> gw 1079634 fee 1349ugnot
+OK!
+HEIGHT:     2302740
+TX HASH:    QXEjZoz8sUCjMxz/3e7l/CN2c67GcgIcz9SHGuR9siw=
+   after:  data: "9977250ugnot"
+
+-- fund feeder-kucoin (g1dg7cgrdevgt80c7m5x3vy6k2dywts9hkrptpw0) with 9000000ugnot
+   before: data: "977250ugnot"
+   sim: GAS USED:   934734  -> gw 1079618 fee 1349ugnot
+OK!
+HEIGHT:     2302746
+TX HASH:    LD2EjXkqUBjU7kxCnzQzYe5eVWIefBH7QP3pl2p4WQQ=
+   after:  data: "9977250ugnot"
+
+alice after:  data: "3769113ugnot"
+OK! all three mainnet feeders funded with 9 GNOT each from alice

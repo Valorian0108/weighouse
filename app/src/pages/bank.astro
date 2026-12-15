@@ -7,14 +7,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title="weighhouse · Bank" current="bank">
-  <section class="sec" data-mainnet-only>
-    <div class="wrap">
-      <p class="eyebrow sec-eyebrow">Mainnet</p>
-      <h2 class="sec-head">The bank waits for WUSD v2</h2>
-      <p class="sec-sub">The GNOT-backed WUSD v2 is in design. Until it is live, the bank stays on Onyx testnet. Switch the network above to Onyx to use the v1 bank with test GNOT.</p>
-    </div>
-  </section>
-
   <div data-bank-only>
   <section class="sec" style="padding-top:34px">
     <div class="wrap">
@@ -666,11 +658,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     // ---- live reads ----
     async function poll() {
-      if (!chain.bankLive) {
-        const foot = document.getElementById("foot-status");
-        if (foot) foot.textContent = "Mainnet · bank v2 not live";
-        return;
-      }
       try {
         const [oText, bText] = await Promise.all([qrender(ORACLE_RENDER_PATH), qrender(BANK_RENDER_PATH)]);
         state.oracle = parseOracleDashboard(oText);
@@ -1234,11 +1221,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       // ---- live reads (v2) ----
       async function pollV2() {
-        if (!chain.bankLive) {
-          const foot = document.getElementById("foot-status");
-          if (foot) foot.textContent = "Mainnet · bank v2 not live";
-          return;
-        }
         try {
           const [oText, bText] = await Promise.all([qrender(ORACLE_RENDER_PATH), qrender(BANK_V2_RENDER_PATH)]);
           state.oracle = parseOracleDashboard(oText);
