@@ -57,7 +57,7 @@ A frozen feed is shown as frozen, with the reason, on every page and mid-page in
 | Debt ceiling | 5,000 WUSD system wide, 1,000 WUSD per position |
 | Interest | none; the debt is fixed at mint |
 
-The first-generation bank, `waag/bank/v1`, is history rather than a live realm: its money-market terms were borrow to 70 percent of collateral value, liquidation at a health factor below 1.00, and an APR from 10 to 100 percent by utilization. It never shipped to a live chain; bank v2 replaced it before the December deploys, and a probe of Onyx on 2026-12-15 confirms the path absent (gnoweb answers 404 and qrender reports package not found). Its rehearsal receipts live in `gfeed-runs/`.
+The first-generation bank, `waag/bank/v1`, still runs on Onyx as a live money market with its own terms: borrow to 70 percent of collateral value, liquidation at a health factor below 1.00, and an APR from 10 to 100 percent by utilization. It keeps its own pool, savers and borrowers beside bank v2 (1,100 WUSD supplied and two borrower rows at the December probe), while the app shows the v2 lane on both chains. A note shipped on 2026-12-15 that called v1 absent was a probing artifact, wrong URL and query path formats, and was retracted on 2026-12-16.
 
 ## What a visitor can do today
 
